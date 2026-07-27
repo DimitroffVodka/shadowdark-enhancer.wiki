@@ -1,6 +1,6 @@
 # Mounts & Boats
 
-[← Wiki home](Home.md)
+[← Wiki home](Home)
 
 Two Actor sub-types with dedicated sheets, for the *Western Reaches* mounts,
 warband units, boats, and siege vehicles.
@@ -194,4 +194,4 @@ or rename the existing one first if you want a fresh import.
 
 ---
 
-**Related:** [Compendium Packs](Compendium-Packs.md) · [Importer Hub](Importer-Hub.md)
+**Related:** [Compendium Packs](Compendium-Packs) · [Importer Hub](Importer-Hub)

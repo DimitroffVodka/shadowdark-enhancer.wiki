@@ -1,6 +1,6 @@
 # Monster Token Art
 
-[← Wiki home](Home.md)
+[← Wiki home](Home)
 
 Re-skin the Shadowdark bestiary with token art you already own — **referenced by
 path, never copied or bundled**.
@@ -119,7 +119,7 @@ re-ordering would change.
 
 The overlay skins the module's own imported-monster pack (`sde-actors`) alongside
 `shadowdark.monsters` — so Cursed Scroll and Western Reaches monsters you import
-through the [Importer Hub](Importer-Hub.md) can carry token art just like the
+through the [Importer Hub](Importer-Hub) can carry token art just like the
 base bestiary.
 
 ### Presentation is inherited
@@ -167,8 +167,8 @@ artwork.
 
 **Imported monsters have no art.**
 Confirm they landed in `sde-actors` (the module's pack) rather than as loose
-world actors. See [Compendium Packs](Compendium-Packs.md).
+world actors. See [Compendium Packs](Compendium-Packs).
 
 ---
 
-**Related:** [Monster Creator](Monster-Creator.md) · [Compendium Packs](Compendium-Packs.md) · [CREDITS.md](../../CREDITS.md)
+**Related:** [Monster Creator](Monster-Creator) · [Compendium Packs](Compendium-Packs) · [CREDITS.md](https://github.com/DimitroffVodka/shadowdark-enhancer/blob/master/CREDITS.md)

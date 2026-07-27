@@ -1,6 +1,6 @@
 # Loot & Treasure
 
-[← Wiki home](Home.md)
+[← Wiki home](Home)
 
 Generate a hoard for a party level, then let the party sort it out — post it as
 a chat card players race to claim, or drop the whole result on the map as
@@ -141,7 +141,7 @@ thresholds:
 | Treasure XP threshold — normal (gp) | `10` | Minimum gold value to grant normal treasure XP |
 | Treasure XP threshold — fabulous (gp) | `150` | Minimum value to count as fabulous (higher XP) |
 
-The resulting value feeds [Party XP](Party-XP.md), where you can drag a loot item
+The resulting value feeds [Party XP](Party-XP), where you can drag a loot item
 in and award its XP to the whole party.
 
 ---
@@ -160,7 +160,7 @@ item links. Run **Set up loot tables**.
 
 **A table is bound but rolls produce plain text, not items.**
 The table's rows aren't linked to compendium items. Tables imported through the
-[Importer Hub](Importer-Hub.md) are auto-enriched with `@UUID` links; a
+[Importer Hub](Importer-Hub) are auto-enriched with `@UUID` links; a
 hand-built table needs the links added.
 
 A row that prints a whole family of objects at once — `Meteorite 1d4: 1. lute,
@@ -196,4 +196,4 @@ bound. Once you bind tables and it has shown once, it stays quiet.
 
 ---
 
-**Related:** [Magic Item Forge](Magic-Item-Forge.md) · [Party XP](Party-XP.md) · [Merchant Shop](Merchant-Shop.md) · [Importer Hub](Importer-Hub.md)
+**Related:** [Magic Item Forge](Magic-Item-Forge) · [Party XP](Party-XP) · [Merchant Shop](Merchant-Shop) · [Importer Hub](Importer-Hub)

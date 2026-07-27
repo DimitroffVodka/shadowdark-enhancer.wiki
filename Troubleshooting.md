@@ -1,6 +1,6 @@
 # Troubleshooting
 
-[← Wiki home](Home.md)
+[← Wiki home](Home)
 
 Symptoms, causes, and fixes. Each feature page also has its own troubleshooting
 section — this page covers what spans features.
@@ -52,8 +52,8 @@ monster creation, XP awards, loot generation, art application.
 
 | Feature | Player access |
 |---|---|
-| [Character Builder](Character-Builder.md) | Full — relayed to the GM if they lack create permission |
-| [Export to PDF](Export-to-PDF.md) | On characters they own |
+| [Character Builder](Character-Builder) | Full — relayed to the GM if they lack create permission |
+| [Export to PDF](Export-to-PDF) | On characters they own |
 | Spending Luck | On characters they own |
 | Claiming loot / buying from a merchant | Yes |
 | Rolling back their own token's movement | Yes — relayed to the GM |
@@ -72,7 +72,7 @@ online.
 They used the file-browser route, which needs `FILES_BROWSE`. Three other routes
 need no permission at all — **Use Suggested Art**, **From URL…**, and the
 curated gallery (which browses on the GM's client). See
-[Character Builder](Character-Builder.md).
+[Character Builder](Character-Builder).
 
 ---
 
@@ -102,7 +102,7 @@ label files content under *Custom*, and the book's node stays at zero.
 
 Watch for a duplicate all-caps folder (`CURSED SCROLL 1` beside `CS1`) — that is
 the signature of a source label that didn't fold to the expected short code. See
-[Compendium Packs](Compendium-Packs.md).
+[Compendium Packs](Compendium-Packs).
 
 ### Re-importing created duplicates
 
@@ -126,7 +126,7 @@ your PDF reader; it is column-aware and produces reading order.
 ### A table parsed into nonsense
 
 It needs a parsing recipe, or has the wrong one. See
-[Table Import & Shapes](Table-Import-and-Shapes.md).
+[Table Import & Shapes](Table-Import-and-Shapes).
 
 ---
 
@@ -201,4 +201,4 @@ with:
 
 ---
 
-**Related:** [Installation & Setup](Installation-and-Setup.md) · [Settings Reference](Settings-Reference.md)
+**Related:** [Installation & Setup](Installation-and-Setup) · [Settings Reference](Settings-Reference)

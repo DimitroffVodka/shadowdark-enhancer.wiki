@@ -1,6 +1,6 @@
 # Monster Creator
 
-[← Wiki home](Home.md)
+[← Wiki home](Home)
 
 Build a Shadowdark creature from scratch, remix an existing one, or roll a new
 one on your own imported Core Rulebook generator tables — then save it as a real
@@ -91,7 +91,7 @@ level; your written level is never changed behind your back.
 HP is applied as **`level × 4.5 + CON`, rounded up**, so ticking **Abilities**
 changes what the HP row promises. For the full rules — where the numbers come
 from, how ability modifiers are clamped, and how to edit the table — see
-[Monster Level Guidelines](Monster-Level-Guidelines.md).
+[Monster Level Guidelines](Monster-Level-Guidelines).
 
 ---
 
@@ -107,7 +107,7 @@ loaded creature usually arrives with its art already attached.
 ### Editing a creature in place
 
 There is a second way in, and it behaves differently. **Open in Creator** on the
-token [Quick Adjust](Monster-Level-Guidelines.md) panel loads that creature *and
+token [Quick Adjust](Monster-Level-Guidelines) panel loads that creature *and
 remembers where it came from*. A banner appears at the top of the Creator:
 
 > **Editing Ogre** *(world actor)*  · **Detach**
@@ -148,7 +148,7 @@ managed pack:
 
 Each set **unlocks independently** once all of its columns are imported and
 valid. Until then the panel shows exactly what is missing, with a one-click
-import that seeds the [Importer Hub](Importer-Hub.md).
+import that seeds the [Importer Hub](Importer-Hub).
 
 Roll or hand-pick a result per column, then either:
 
@@ -179,7 +179,7 @@ instead and writes back to it — see
 
 There is also a **Bulk import** shortcut that jumps to the paste-to-create
 monster importer for when you have a stack of stat blocks rather than one
-creature. See [Importer Hub](Importer-Hub.md).
+creature. See [Importer Hub](Importer-Hub).
 
 ---
 
@@ -196,7 +196,7 @@ The name is empty. It is the only required field.
 **A loaded creature came in without art.**
 Art resolution is name-based and falls back through aliases and fuzzy matching.
 Set it by hand with the FilePicker, or see
-[Monster Token Art](Monster-Token-Art.md) for the full art manager.
+[Monster Token Art](Monster-Token-Art) for the full art manager.
 
 **My draft vanished.**
 Drafts survive tab switches within the roller, but not closing the window. Save
@@ -221,7 +221,7 @@ It shouldn't — **Save as New** breaks the link, and the button reverts to
 It only judges AC, HP, ability modifiers and attack items. Features, spells and
 special attacks carry a lot of a creature's real weight and are not scored. Spells
 at least get a note — see
-[Monster Level Guidelines](Monster-Level-Guidelines.md).
+[Monster Level Guidelines](Monster-Level-Guidelines).
 
 **Apply to draft didn't change my ability modifiers.**
 They were already inside the level's band, so the guideline had nothing to
@@ -229,4 +229,4 @@ correct. Untick nothing and change the level to see them move.
 
 ---
 
-**Related:** [Monster Level Guidelines](Monster-Level-Guidelines.md) · [Random Encounters](Random-Encounters.md) · [Monster Token Art](Monster-Token-Art.md) · [Importer Hub](Importer-Hub.md)
+**Related:** [Monster Level Guidelines](Monster-Level-Guidelines) · [Random Encounters](Random-Encounters) · [Monster Token Art](Monster-Token-Art) · [Importer Hub](Importer-Hub)

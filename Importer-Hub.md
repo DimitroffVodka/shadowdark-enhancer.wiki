@@ -1,6 +1,6 @@
 # Importer Hub
 
-[← Wiki home](Home.md)
+[← Wiki home](Home)
 
 The single front door for getting Shadowdark content into your world. Paste text
 from your own PDF, see what it parsed into, fix anything wrong in place, and
@@ -54,7 +54,7 @@ The type selector has two groups. **Paste & parse here:**
 `Ancestry` · `Compound generator` · `Cartesian table`
 
 **Guided workspaces:** `Spells…` and `Classes…` — picking either opens the
-dedicated [Spell or Class Importer](Class-and-Spell-Importers.md) instead of
+dedicated [Spell or Class Importer](Class-and-Spell-Importers) instead of
 parsing in the hub.
 
 Leave it on **Auto-detect** and the paste is run through a segmenter that splits
@@ -236,7 +236,7 @@ copying from your PDF reader; it is column-aware.
 
 **A table parsed into nonsense rows.**
 Messy PDF tables need a parsing recipe. See
-[Table Import & Shapes](Table-Import-and-Shapes.md).
+[Table Import & Shapes](Table-Import-and-Shapes).
 
 **The Manage tree still shows a gap after I imported it.**
 The census matches on name and source folder. Confirm the source label you
@@ -254,8 +254,8 @@ Manage strip and reopen.
 
 **Class import lost the tables I attached.**
 Use the dedicated class workspace rather than a plain paste — see
-[Class & Spell Importers](Class-and-Spell-Importers.md).
+[Class & Spell Importers](Class-and-Spell-Importers).
 
 ---
 
-**Related:** [Class & Spell Importers](Class-and-Spell-Importers.md) · [Table Import & Shapes](Table-Import-and-Shapes.md) · [Compendium Packs](Compendium-Packs.md) · [Character Builder](Character-Builder.md)
+**Related:** [Class & Spell Importers](Class-and-Spell-Importers) · [Table Import & Shapes](Table-Import-and-Shapes) · [Compendium Packs](Compendium-Packs) · [Character Builder](Character-Builder)

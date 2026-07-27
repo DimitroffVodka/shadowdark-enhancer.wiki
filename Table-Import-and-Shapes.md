@@ -1,6 +1,6 @@
 # Table Import & Shapes
 
-[← Wiki home](Home.md)
+[← Wiki home](Home)
 
 Published tables are laid out for a printed page, not for a parser. This page
 explains how the module turns a messy PDF copy into a correct RollTable, and how
@@ -191,4 +191,4 @@ highlighted rather than the whole card.
 
 ---
 
-**Related:** [Importer Hub](Importer-Hub.md) · [Class & Spell Importers](Class-and-Spell-Importers.md)
+**Related:** [Importer Hub](Importer-Hub) · [Class & Spell Importers](Class-and-Spell-Importers)

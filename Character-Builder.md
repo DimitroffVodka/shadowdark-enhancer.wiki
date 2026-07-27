@@ -1,6 +1,6 @@
 # Character Builder
 
-[← Wiki home](Home.md)
+[← Wiki home](Home)
 
 A guided, ordered character-creation wizard — a step-by-step replacement for the
 system's all-random generator. It builds a **complete level-1 character**,
@@ -140,12 +140,12 @@ Name, Trinket, Background, and Deity rolls draw from installed roll tables
 (Names / Trinkets) or a Background / Deity table. **There is no setting to
 configure.** Imported Western Reaches or homebrew tables just work.
 
-The builder also refreshes **live** when the [Importer Hub](Importer-Hub.md)
+The builder also refreshes **live** when the [Importer Hub](Importer-Hub)
 unlocks new content — import a class while the builder is open and it appears
 without a close-and-reopen.
 
 Imported character content is gated on its `system.source.title` slug, which the
-importer stamps at commit. See [Class & Spell Importers](Class-and-Spell-Importers.md).
+importer stamps at commit. See [Class & Spell Importers](Class-and-Spell-Importers).
 
 ---
 
@@ -162,7 +162,7 @@ with a source label rather than landing under *Custom*.
 **An imported caster class offers no spells.**
 It probably imported as a non-caster — its Spellcasting paragraph got glued into
 the talent table. See
-[Class & Spell Importers](Class-and-Spell-Importers.md#troubleshooting).
+[Class & Spell Importers](Class-and-Spell-Importers#troubleshooting).
 
 **A player has no gallery art to choose from.**
 Either the art-folder setting is blank, or the configured folders don't exist.
@@ -192,4 +192,4 @@ module installs a guard that closes it and logs the underlying error.
 
 ---
 
-**Related:** [Class & Spell Importers](Class-and-Spell-Importers.md) · [Export to PDF](Export-to-PDF.md) · [Settings Reference](Settings-Reference.md)
+**Related:** [Class & Spell Importers](Class-and-Spell-Importers) · [Export to PDF](Export-to-PDF) · [Settings Reference](Settings-Reference)

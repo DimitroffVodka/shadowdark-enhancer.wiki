@@ -1,6 +1,6 @@
 # Monster Level Guidelines & Quick Adjust
 
-[← Wiki home](Home.md)
+[← Wiki home](Home)
 
 What *should* a level-8 Shadowdark monster look like? This page covers the
 answer the module ships, the editor where you change it, and the token button
@@ -40,7 +40,7 @@ Along the bottom, left to right:
 |---|---|
 | **Apply** | Writes the checked rows to the creature. Disabled when nothing would change. |
 | **Create Copy** | Builds a **new** actor at the target level and leaves the original untouched. |
-| **Open in Creator** | Hands the creature to the full [Monster Creator](Monster-Creator.md) for detailed work. |
+| **Open in Creator** | Hands the creature to the full [Monster Creator](Monster-Creator) for detailed work. |
 | **Revert** | Restores the stats saved before your *first* adjustment. Disabled until an adjustment exists. |
 
 ### How each stat is decided
@@ -132,7 +132,7 @@ recalculating will give you a table that matches *your* game.
 ## Level Baseline in the Creator
 
 The same guidelines drive a **Level Baseline** section inside the
-[Monster Creator](Monster-Creator.md), which applies them to a draft rather than
+[Monster Creator](Monster-Creator), which applies them to a draft rather than
 to a live actor. See that page for the walkthrough.
 
 ---
@@ -176,4 +176,4 @@ press **Reset** to return to the shipped table.
 
 ---
 
-**Related:** [Monster Creator](Monster-Creator.md) · [Random Encounters](Random-Encounters.md) · [Settings Reference](Settings-Reference.md)
+**Related:** [Monster Creator](Monster-Creator) · [Random Encounters](Random-Encounters) · [Settings Reference](Settings-Reference)

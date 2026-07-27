@@ -1,6 +1,6 @@
 # Merchant Shop
 
-[← Wiki home](Home.md)
+[← Wiki home](Home)
 
 A GM-run shop that opens for every player at once. Players buy and sell against
 their own `system.coins`, and every transaction is logged.
@@ -109,7 +109,7 @@ Each option is one row: its name, its cost, and a **Gamble** button. The player'
 purse sits in the header, and an option they can't afford is disabled.
 
 A drawn row is turned into loot with **the same rules the
-[Loot Generator](Loot-and-Treasure.md) uses**, so a table gives the same thing
+[Loot Generator](Loot-and-Treasure) uses**, so a table gives the same thing
 however you roll it:
 
 | The row | What the player gets |
@@ -131,7 +131,7 @@ they are told so and **not** charged.
 ## The transaction log
 
 Every purchase and sale is recorded and **exportable to Discord** as markdown.
-Transactions also feed the [Session Recap](Session-Recap.md) automatically.
+Transactions also feed the [Session Recap](Session-Recap) automatically.
 
 ![The Log tab — timestamped rows showing who bought or sold what and for how
 much, with Shop Log and Session Summary export buttons](https://raw.githubusercontent.com/DimitroffVodka/shadowdark-enhancer/master/docs/wiki/images/log-tab.png)
@@ -176,4 +176,4 @@ you want depletion.
 
 ---
 
-**Related:** [Loot & Treasure](Loot-and-Treasure.md) · [Session Recap](Session-Recap.md)
+**Related:** [Loot & Treasure](Loot-and-Treasure) · [Session Recap](Session-Recap)

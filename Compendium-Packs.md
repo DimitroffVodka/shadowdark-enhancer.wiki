@@ -1,6 +1,6 @@
 # Compendium Packs
 
-[← Wiki home](Home.md)
+[← Wiki home](Home)
 
 Where the module keeps content it creates, and the rules it follows about your
 data.
@@ -100,7 +100,7 @@ handled explicitly in the code.
 
 ## Moving content between worlds
 
-Use the [Importer Hub](Importer-Hub.md)'s **bundle export/import** (Tools menu).
+Use the [Importer Hub](Importer-Hub)'s **bundle export/import** (Tools menu).
 It writes the whole suite as one JSON file. On import it validates, **skips
 anything that already exists, and never overwrites** — so it is a way to seed a
 new world, not to sync two worlds.
@@ -135,4 +135,4 @@ nothing is going to remove it for you — and nothing will object if you do.
 
 ---
 
-**Related:** [Importer Hub](Importer-Hub.md) · [Monster Token Art](Monster-Token-Art.md) · [API](../API.md)
+**Related:** [Importer Hub](Importer-Hub) · [Monster Token Art](Monster-Token-Art) · [API](https://github.com/DimitroffVodka/shadowdark-enhancer/blob/master/docs/API.md)

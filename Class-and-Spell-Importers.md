@@ -1,6 +1,6 @@
 # Class & Spell Importers
 
-[← Wiki home](Home.md)
+[← Wiki home](Home)
 
 Classes and spells are the two hardest content types to import, so each gets its
 own workspace rather than sharing the generic paste box.
@@ -43,7 +43,7 @@ it which zone you're filling.
 
 ### What a finished class needs
 
-For a class to work end-to-end in the [Character Builder](Character-Builder.md):
+For a class to work end-to-end in the [Character Builder](Character-Builder):
 
 - the class item, with its level-1 features
 - talents as real Talent items, referenced from `system.talents[]`
@@ -134,4 +134,4 @@ both sides are present.
 
 ---
 
-**Related:** [Importer Hub](Importer-Hub.md) · [Character Builder](Character-Builder.md) · [Table Import & Shapes](Table-Import-and-Shapes.md)
+**Related:** [Importer Hub](Importer-Hub) · [Character Builder](Character-Builder) · [Table Import & Shapes](Table-Import-and-Shapes)

@@ -1,6 +1,6 @@
 # Crawl Strip & Crawl Bar
 
-[← Wiki home](Home.md)
+[← Wiki home](Home)
 
 The always-on party display pinned to the top of the canvas, and the control bar
 every other tool launches from. This is the part of the module you look at all
@@ -46,9 +46,9 @@ The strip hides itself when there is nothing to show.
 | **Next Turn** | Advance the crawl turn. Refills every member's movement budget. | — |
 | **Add Tokens** | Add the selected tokens to the crawl roster | **Reset Initiative** — clear all out-of-combat initiative rolls |
 | **Combat** | Start a combat encounter from the current state | — |
-| **Encounter** | Open the [Encounter Roller](Random-Encounters.md) | Encounter menu: run a check, set the threshold, see/clear the active table |
-| **Forge & Loot** | Menu (same on either click): [Loot Generator](Loot-and-Treasure.md) · [Magic Item Forge](Magic-Item-Forge.md) · [Merchant Shop](Merchant-Shop.md) · [Party XP](Party-XP.md) · [Session Recap](Session-Recap.md) | Same menu |
-| **Importer** | Open the [Importer Hub](Importer-Hub.md) | — |
+| **Encounter** | Open the [Encounter Roller](Random-Encounters) | Encounter menu: run a check, set the threshold, see/clear the active table |
+| **Forge & Loot** | Menu (same on either click): [Loot Generator](Loot-and-Treasure) · [Magic Item Forge](Magic-Item-Forge) · [Merchant Shop](Merchant-Shop) · [Party XP](Party-XP) · [Session Recap](Session-Recap) | Same menu |
+| **Importer** | Open the [Importer Hub](Importer-Hub) | — |
 | **Start / End** | Begin or end the crawl session | — |
 
 You can also **drag a RollTable from the sidebar onto the Encounter button** to
@@ -80,13 +80,13 @@ clearing the defeated marker — brings the card back. PC cards always stay.
 ## Starting and ending a crawl
 
 **Start** begins a crawl session. This also begins (or continues) a
-[Session Recap](Session-Recap.md) — the recap is tied to the crawl, so you get
+[Session Recap](Session-Recap) — the recap is tied to the crawl, so you get
 session tracking for free without a second button to remember.
 
 **End** ends the crawl and offers to save, pause, or discard the recap.
 
 **Next Turn** advances the crawl turn counter and resets every member's
-out-of-combat movement budget. See [Movement Budgets](Movement-Budgets.md).
+out-of-combat movement budget. See [Movement Budgets](Movement-Budgets).
 
 ---
 
@@ -121,7 +121,7 @@ cowled icon.
 
 In crawl mode the **PARTY** plate down the left of the roster carries a shop
 button beneath the word — one click opens the
-[Merchant Shop](Merchant-Shop.md). The GM always sees it; players see it only
+[Merchant Shop](Merchant-Shop). The GM always sees it; players see it only
 while the shop is available to them.
 
 **It disappears in combat** — shopping isn't a combat action, and the strip is
@@ -159,7 +159,7 @@ to put in it:
 
 > **Spend Luck** is the Luck pill on the card itself, not a menu entry.
 > **Rollback to turn start** is a button on Foundry's **token HUD** (right-click
-> the token), not on the strip — see [Movement Budgets](Movement-Budgets.md).
+> the token), not on the strip — see [Movement Budgets](Movement-Budgets).
 
 ## Hidden combatants
 
@@ -196,7 +196,7 @@ above 0 HP or clear its defeated marker and the card returns.
 
 **Two party strips are showing.**
 `shadowdark-crawl-helper` is still enabled. Disable it — see
-[Installation & Setup](Installation-and-Setup.md).
+[Installation & Setup](Installation-and-Setup).
 
 **Initiative order looks wrong at the start of round 1.**
 Foundry re-sorts `combat.turns` as initiative comes in, but keeps the turn
@@ -214,4 +214,4 @@ Your browser is serving a cached copy of the module stylesheet. Hard-reload with
 
 ---
 
-**Related:** [Movement Budgets](Movement-Budgets.md) · [Random Encounters](Random-Encounters.md) · [Session Recap](Session-Recap.md) · [Settings Reference](Settings-Reference.md)
+**Related:** [Movement Budgets](Movement-Budgets) · [Random Encounters](Random-Encounters) · [Session Recap](Session-Recap) · [Settings Reference](Settings-Reference)

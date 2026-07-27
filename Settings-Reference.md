@@ -1,6 +1,6 @@
 # Settings Reference
 
-[← Wiki home](Home.md)
+[← Wiki home](Home)
 
 Every setting the module registers, its real default, and what it actually does.
 
@@ -23,7 +23,7 @@ Gear*) that open their own editor windows.
 | **Enforce out-of-combat movement budget** | **off** | On: refuse moves that exceed the crawl budget. Off: still colours red, but lets the move commit. |
 | **Enforce combat movement budget** | **off** | On: refuse combat moves beyond the remaining movement. Off by default — Shadowdark combat traditionally relies on player honesty. |
 
-See [Movement Budgets](Movement-Budgets.md).
+See [Movement Budgets](Movement-Budgets).
 
 ### Crawl strip
 
@@ -41,7 +41,7 @@ See [Movement Budgets](Movement-Budgets.md).
 | **Auto-roll active table on hit** | on | Draw from the active table automatically on a hit. |
 
 > **The encounter threshold is not here.** Set it on the Crawl Bar —
-> right-click **Encounter**. See [Random Encounters](Random-Encounters.md).
+> right-click **Encounter**. See [Random Encounters](Random-Encounters).
 
 ### Loot & XP
 
@@ -67,7 +67,7 @@ See [Movement Budgets](Movement-Budgets.md).
 |---|---|---|
 | **Monster level guidelines** *(menu)* | *(shipped table)* | GM-only editor — **Edit Guidelines Table**. What a monster of each level is expected to have: AC, HP, attacks, ability-modifier band, Talent DC. Drives the Monster Creator's **Level Baseline** section and the token **Adjust monster level** button. Your edits are stored as a sparse diff, so untouched rows still track future module updates. **Recalculate** rebuilds it from the monsters installed in your world. |
 
-See [Monster Level Guidelines](Monster-Level-Guidelines.md).
+See [Monster Level Guidelines](Monster-Level-Guidelines).
 
 ### Character Builder
 
@@ -80,7 +80,7 @@ See [Monster Level Guidelines](Monster-Level-Guidelines.md).
 | **Fixed starting gold (gp)** | `0` | A fixed amount. `0` rolls the standard `2d6 × 5 gp`. |
 | **Extra gear** *(menu)* | *(empty)* | GM-only picker — **Manage Extra Gear**. Grants the builder's shop items beyond its curated starting stock. Extra weapons and armour still respect each class's usable list. |
 
-See [Character Builder](Character-Builder.md).
+See [Character Builder](Character-Builder).
 
 ---
 
@@ -96,7 +96,7 @@ searching Configure Settings.
 | **Merchant Shop Name** | `The Merchant` | The Merchant Shop window |
 | **Encounter threshold** | `1` | Crawl Bar → right-click **Encounter** |
 | **Active encounter table** | *(none)* | Crawl Bar → drag a table onto **Encounter**, or the roller's **Set as Active** |
-| **Encounter sources** | `["world", "shadowdark.bestiary"]` — **stale on Shadowdark 4.x**, whose pack is `shadowdark.monsters`; see [Random Encounters](Random-Encounters.md#where-encounters-draw-npcs-from) | API only (see below) |
+| **Encounter sources** | `["world", "shadowdark.bestiary"]` — **stale on Shadowdark 4.x**, whose pack is `shadowdark.monsters`; see [Random Encounters](Random-Encounters#where-encounters-draw-npcs-from) | API only (see below) |
 | **Loot tier tables** | *(empty)* | Loot Generator → **Set up loot tables** |
 | **Loot picker tables** | *(empty)* | Loot Setup window |
 | **Magic forge table overrides** | *(empty)* | Magic Item Forge |
@@ -150,4 +150,4 @@ Stored as settings because that is where world-scoped state lives in Foundry.
 
 ---
 
-**Related:** [Installation & Setup](Installation-and-Setup.md) · [Troubleshooting](Troubleshooting.md)
+**Related:** [Installation & Setup](Installation-and-Setup) · [Troubleshooting](Troubleshooting)

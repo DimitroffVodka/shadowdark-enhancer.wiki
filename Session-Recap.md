@@ -1,6 +1,6 @@
 # Session Recap
 
-[← Wiki home](Home.md)
+[← Wiki home](Home)
 
 A session log that fills itself in while you play, and exports to Discord as
 markdown.
@@ -33,9 +33,9 @@ Saved sessions go to a history you can browse later.
 
 | Captured | From |
 |---|---|
-| **Loot claims** | [Loot & Treasure](Loot-and-Treasure.md) |
-| **XP awards** | [Party XP](Party-XP.md) |
-| **Merchant purchases and sales** | [Merchant Shop](Merchant-Shop.md) |
+| **Loot claims** | [Loot & Treasure](Loot-and-Treasure) |
+| **XP awards** | [Party XP](Party-XP) |
+| **Merchant purchases and sales** | [Merchant Shop](Merchant-Shop) |
 | **Encounter checks** | Roll, threshold, hit/miss, and the crawl turn it happened on |
 | **Combats** | Start, end, and participants |
 | **Per-PC roll statistics** | Every roll each character made |
@@ -86,4 +86,4 @@ during combat are recorded without one.
 
 ---
 
-**Related:** [Crawl Strip & Crawl Bar](Crawl-Strip-and-Crawl-Bar.md) · [Party XP](Party-XP.md) · [Merchant Shop](Merchant-Shop.md)
+**Related:** [Crawl Strip & Crawl Bar](Crawl-Strip-and-Crawl-Bar) · [Party XP](Party-XP) · [Merchant Shop](Merchant-Shop)

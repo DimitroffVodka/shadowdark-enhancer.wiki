@@ -1,6 +1,6 @@
 # Movement Budgets
 
-[← Wiki home](Home.md)
+[← Wiki home](Home)
 
 Per-turn movement allowances, a coloured ruler while you drag, optional refusal
 of over-budget moves, and a one-click rollback to where a token started its turn.
@@ -14,7 +14,7 @@ of over-budget moves, and a one-click rollback to where a token started its turn
 
 Every tracked token carries a **remaining movement** figure. Dragging it draws
 Foundry's ruler in **green while the move fits** and **red once it doesn't**. The
-matching pill on the [crawl strip](Crawl-Strip-and-Crawl-Bar.md) card counts down
+matching pill on the [crawl strip](Crawl-Strip-and-Crawl-Bar) card counts down
 as the token moves.
 
 Whether an over-budget move is actually *refused* is a separate, per-mode
@@ -158,4 +158,4 @@ These are deliberate omissions, not oversights:
 
 ---
 
-**Related:** [Crawl Strip & Crawl Bar](Crawl-Strip-and-Crawl-Bar.md) · [Settings Reference](Settings-Reference.md)
+**Related:** [Crawl Strip & Crawl Bar](Crawl-Strip-and-Crawl-Bar) · [Settings Reference](Settings-Reference)

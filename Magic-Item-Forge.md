@@ -1,6 +1,6 @@
 # Magic Item Forge
 
-[← Wiki home](Home.md)
+[← Wiki home](Home)
 
 Roll or hand-build a magic item and create it as a real Foundry item.
 
@@ -47,7 +47,7 @@ Each item type draws on a set of tables:
 | **Item Virtue / Flaw / Personality** | `magic-personality-detail` | `magic-personality-detail` |
 
 Each set reports its own **readiness**. A set you haven't imported shows what's
-missing with a one-click seeded import into the [Importer Hub](Importer-Hub.md).
+missing with a one-click seeded import into the [Importer Hub](Importer-Hub).
 Benefit and Curse are independent — you can roll one without the other.
 
 Per set you can **roll**, **pick**, **re-roll**, or **clear**.
@@ -107,4 +107,4 @@ is selected and, in core mode, that the base recipe set has a result.
 
 ---
 
-**Related:** [Loot & Treasure](Loot-and-Treasure.md) · [Importer Hub](Importer-Hub.md)
+**Related:** [Loot & Treasure](Loot-and-Treasure) · [Importer Hub](Importer-Hub)

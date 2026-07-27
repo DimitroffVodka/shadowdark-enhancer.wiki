@@ -1,6 +1,6 @@
 # Random Encounters
 
-[← Wiki home](Home.md)
+[← Wiki home](Home)
 
 The `1d6` encounter check, and a four-tab Encounter Roller for turning a hit into
 creatures standing on the map.
@@ -11,7 +11,7 @@ creatures standing on the map.
 
 ## The encounter check
 
-Right-click the **Encounter** button on the [Crawl Bar](Crawl-Strip-and-Crawl-Bar.md)
+Right-click the **Encounter** button on the [Crawl Bar](Crawl-Strip-and-Crawl-Bar)
 and choose **Encounter Check**.
 
 ![The Encounter right-click menu — the check, the threshold options, and the active table](https://raw.githubusercontent.com/DimitroffVodka/shadowdark-enhancer/master/docs/wiki/images/encounter-menu.png)
@@ -40,7 +40,7 @@ Three things, each individually toggleable in
 | Roll Encounters as GM-only | on | The check card and roller results are whispered to the GM |
 
 A miss posts a quiet card — *"the dungeon is quiet"* — and does nothing else.
-Every check, hit or miss, is recorded in the [Session Recap](Session-Recap.md)
+Every check, hit or miss, is recorded in the [Session Recap](Session-Recap)
 along with the crawl turn it happened on.
 
 ### The active table
@@ -145,7 +145,7 @@ The browse only loads when you actually open the tab, so the other tabs stay fas
 
 ### 4. Monster Creator
 
-A full NPC authoring panel. See [Monster Creator](Monster-Creator.md).
+A full NPC authoring panel. See [Monster Creator](Monster-Creator).
 
 ---
 
@@ -200,4 +200,4 @@ rebuilding the row in the Build tab.
 
 ---
 
-**Related:** [Monster Creator](Monster-Creator.md) · [Importer Hub](Importer-Hub.md) · [Session Recap](Session-Recap.md)
+**Related:** [Monster Creator](Monster-Creator) · [Importer Hub](Importer-Hub) · [Session Recap](Session-Recap)
