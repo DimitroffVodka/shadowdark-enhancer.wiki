@@ -2,295 +2,247 @@
 
 [← Wiki home](Home)
 
-The single front door for getting Shadowdark content into your world. Paste text
-from your own PDF, see what it parsed into, fix anything wrong in place, and
-commit it into the managed compendium packs.
+The single front door for getting Shadowdark content into your world.
+Upload your official rulebook PDFs, run the one-button batch importer, and
+commit cleanly formatted monsters, spells, items, classes, and roll tables into
+managed compendium packs.
 
 ![The Importer Hub](https://raw.githubusercontent.com/DimitroffVodka/shadowdark-enhancer/master/docs/wiki/images/importer-hub.png)
 
 ---
 
-## Bring your own books
+## Quick start: the fast path
 
-**The module ships no sourcebook prose.** For the *Cursed Scrolls* (CS1–CS6), the
-Core rules, and the *Player's Guide to the Western Reaches*, it knows the
-**structure** of the content you own (entry names, source and page citations,
-dice formulas, and table layout) and nothing else. Nothing is encrypted and
-nothing is hidden. There is no text to ship.
+If you have your book PDFs ready, you do not need to paste hundreds of entries
+by hand.
 
-**You supply every word** by pasting the matching section from your own PDF. The
-module reads what kind of content it is, applies the right recipe, remaps the
-links, and files the result where it belongs.
-
-Two consequences worth knowing:
-
-- Content printed in more than one book (the Delver and Wyrdling classes, the
-  *Cursed Scroll* spells reprinted in *Western Reaches*) can be imported from
-  **either** book's paste.
-- Content the Shadowdark **system already ships** (core spells, the base
-  bestiary, the legacy Bard) is deliberately skipped. You already have it.
-
-## Opening it
-
-| Route | How |
-|---|---|
-| **Crawl Bar** | The **Importer** button |
-| **API** | `game.shadowdarkEnhancer.tables.openHub()` |
-
-One window, one scrolling view, no tabs. Opening it does **not** scan your world.
-The census work is lazy and only runs when you expand the Manage strip.
+1. **Upload your PDFs:** Go to **Tools → Source PDFs** and link your PDF copies
+   of the Core rules, Cursed Scrolls, or Western Reaches.
+2. **Click Import everything:** Expand the **Manage** review tree and click
+   **Import everything (N)** (or **Import all N in <folder>** for a specific
+   book). The runner grabs pages, parses entries, commits clean records,
+   closes background workspaces when finished, and gives you a summary report.
+3. **Handle any exceptions:** If a row in the report says *Needs your attention*
+   or *Import by hand*, click its **Import** button to review the draft in the
+   preview, make any adjustments, and commit it manually.
 
 ---
 
-## Importing: the basic loop
+## Bring your own books
 
-### 1. Choose a type (or don't)
+**The module ships no sourcebook prose.** It knows the structure of the books
+(entry names, citations, dice formulas, and table shapes) but no rules text.
+Nothing is encrypted or hidden.
 
-The type selector has two groups. **Paste & parse here:**
+**You supply the text** from your own purchased PDFs. The module applies the
+correct parsing recipe, enriches internal `@UUID` links, assigns curated
+icons, and files documents into organized world compendiums.
 
-`Auto-detect` · `Monsters` · `Items` · `Tables` · `Boats` · `Backgrounds` ·
-`Talents` · `Ancestry` · `Compound generator` · `Cartesian table` · `Downtime`
+- **Content printed across books** (such as spells reprinted in *Western
+  Reaches*) can be imported from whichever PDF you own.
+- **Content the base Shadowdark system already ships** (core spells, basic
+  bestiary, core gear) is skipped so you never get duplicates.
 
-**Guided workspaces:** `Spells…` and `Classes…`. Picking either opens the
-dedicated [Spell or Class Importer](Class-and-Spell-Importers) instead of
-parsing in the hub.
+---
 
-Leave it on **Auto-detect** and the paste is run through a segmenter that splits
-a mixed dump into typed buckets, or choose a specific type so only that
-recogniser runs, which is what you want when auto guesses wrong.
+## Opening the Hub
 
-Items can additionally be forced to a specific **item subtype**.
+| Route | How |
+|---|---|
+| **Crawl Bar** | Click the **Importer** button. |
+| **API** | `game.shadowdarkEnhancer.tables.openHub()` |
 
-> **`Downtime` is the one type Auto-detect will not find.** It has to be picked
-> by hand, or seeded for you from the Manage tree. Under **Auto-detect** a
-> downtime page lands in **Skipped**.
+Opening the hub is instant; scanning your world compendiums is lazy and only
+runs when you expand the Manage review strip.
 
-### The Downtime type
+---
 
-Downtime is the odd one out, because it doesn't create documents. It unlocks the
-outcome text for the [Downtime](Downtime) window into a world setting, per
-book.
+## The Batch Runner (Import Everything)
 
-Its preview section adds a **Book** picker above the paste box. Switching books
-clears the parse, so pick the book first. Arriving through an **Unlock** button
-also auto-fills the paste box from the book's registered source PDF, the same
-grab the table rows use, so the usual path is just review then Parse.
-**Parse** reports
-`Matched 25 of 25 slots.`, lists **Still unfilled:** and **Lines nothing
-claimed:** underneath, and **Unlock outcomes** writes it, confirming with
-`Downtime (Cursed Scroll 6): 25 of 25 entries unlocked.`
+Once your source PDFs are registered, click **Import everything** on the Manage
+tree toolbar or **Import all N in <folder>** at the top of any folder.
 
-This preview is the only place in the module that prints downtime slot labels,
-and only for someone who has the book open in front of them. A second unlock of
-the same book replaces that book's stored text. The other book is untouched.
+The batch runner executes the same steps you would by hand: it reads cited
+pages, runs the appropriate parser, validates the draft, and commits it.
 
-### 2. Paste
+### Batch runner safety rules
 
-Paste the section from your PDF into the box. Anything the parser can't claim
-lands in a **Skipped** list instead of being silently dropped, so you can see
-what didn't make it.
+Because nobody is supervising every single entry, the batch runner follows
+three strict rules:
+
+1. **It never overwrites and never deletes.** Every name collision defaults to
+   "keep existing", so running a batch over an already-imported library is safe
+   and produces zero duplicates.
+2. **It never commits broken data.** Any draft that fails a quality check is
+   held in the preview or reported for manual review rather than written to your
+   packs.
+3. **Every entry is accounted for.** Rows lacking linked PDFs, page citations,
+   or automated routes are listed clearly in the final report.
+
+### Workspace cleanup and progress
+
+- **Automatic window management:** The runner opens dedicated workspaces
+  (Spell Importer, Class Importer, Item Builder) as needed and **closes them
+  automatically when the batch finishes**, leaving only the final report.
+- **Progress bar:** A visual indicator displays the current entry, with a
+  **Stop** button that safely pauses the run after the active item.
+- **End-of-run report:** Results are grouped into *Imported*, *Already in your
+  library*, *Needs your attention*, and *Import by hand*.
+
+---
+
+## Manual importing: the step-by-step loop
+
+When you want to import a single item, test a homebrew statblock, or resolve a
+row that needs attention:
+
+### 1. Choose a type (or use Auto-detect)
+
+The type selector provides two groups:
+
+- **Universal paste & parse:** `Auto-detect`, `Monsters`, `Items`, `Tables`,
+  `Boats`, `Backgrounds`, `Talents`, `Ancestry`, `Compound generator`,
+  `Cartesian table`, and `Downtime`.
+- **Guided workspaces:** `Spells…` and `Classes…` open dedicated
+  [Class & Spell Importers](Class-and-Spell-Importers).
+
+`Auto-detect` segments mixed text into typed blocks. Choose an explicit type
+when pasting ambiguous text.
+
+> **`Downtime` must be selected explicitly.** Auto-detect will not claim
+> downtime tables; selecting Downtime unlocks outcome text into world settings
+> for the [Downtime](Downtime) sheet.
+
+### 2. Paste or grab text
+
+Paste text directly from your PDF reader, or use **Grab text** if a source PDF
+is registered. Any text the parser cannot match lands in a **Skipped** list so
+nothing is silently dropped.
 
 ### 3. Review the preview
 
-![A parsed table in the preview: its name, dice formula, Replacement toggle and
-folder, above one editable row per result with its range and text](https://raw.githubusercontent.com/DimitroffVodka/shadowdark-enhancer/master/docs/wiki/images/importer-preview.png)
+![A parsed table in the preview](https://raw.githubusercontent.com/DimitroffVodka/shadowdark-enhancer/master/docs/wiki/images/importer-preview.png)
 
-Each parsed entry appears as an editable preview. **Field edits apply in place
-with no re-render**, so the cursor doesn't jump while you're typing. Structural
-changes (adding or removing a row) re-render.
+Parsed entries appear in an editable preview card.
 
-For a table that means the name, the **formula** it rolls on, whether it draws
-with **Replacement**, and the **Folder** it will be filed under. Every result
-row sits below it as an editable range and text, with **×** to drop one.
-Nothing is written until you press **Create** (or **Create tables** for the whole
-section).
+- **In-place editing:** Text edits update without re-rendering, so your cursor
+  never jumps.
+- **Inline review tags:** Any line the parser is uncertain about is highlighted
+  with an inline *review* tag; hover over it to view the explanation.
 
-<!-- TODO screenshot: images/importer-preview-flagged.png — The preview with a flagged row
-     How: Paste content the parser is unsure about (e.g. a table with overlapping
-     ranges) and Parse; screenshot a row carrying its inline review tag. -->
-
-**Rows the parser is unsure about are marked directly on the row**: highlighted,
-with an inline *review* tag and the reason on hover. You are never told "something
-in this card needs review" without being shown which line.
+<!-- TODO screenshot: images/importer-preview-flagged.png — Preview with flagged row -->
 
 ### 4. Commit
 
-Commit is **GM-only**. Each type gets a conflict dialog before anything is
-written, and the result report tells you what was **created**, **replaced**, and
-**skipped**.
+Click **Create** (or **Commit All** to process monsters, items, spells, and
+tables in sequence).
 
-| Content | Lands in |
-|---|---|
-| Monsters | `sde-actors` |
-| Items, spells, character content | `sde-items` |
-| Tables | `sde-tables` |
-| Classes, talents, ancestries, backgrounds | The Character Options packs |
-| Downtime outcomes | The `downtimeContent` world setting, not a pack |
+- **Conflict handling:** If a document with the same name already exists, you
+  can choose to *Rename newcomer*, *Replace existing*, or *Skip*.
+- **Monster Spell protection:** Generated monster spells are protected. If a
+  standard item import shares a name with an existing generated monster spell,
+  *Replace* is automatically downgraded to *Keep both* with an explanatory
+  warning.
 
-**Commit All** runs monsters → items → spells → tables in order.
+---
 
-The **Source** dropdown becomes the per-source folder inside each pack. Its
-options are *— none —*, *Core Rulebook*, *Cursed Scroll 1–6*, and
-*Western Reaches*.
+## After a commit, automatically
 
-> **Nothing is ever silently overwritten or deleted.** Re-importing the same
-> content is idempotent. The conflict dialog's default is to *rename the
-> newcomer*. Choosing *replace* keeps the same document UUID so existing links
-> stay valid, and choosing *skip* leaves the existing document byte-identical.
-
-### After a commit, automatically
-
-- **Table re-linking.** Imported tables get `@UUID` monster/item links and
-  inline roll counts, swept automatically after each commit.
-- **Spell ↔ class linking.** Spells find their caster class whichever was
-  imported first.
-
-There are no manual maintenance buttons to press. This is deliberate: the fix
-belongs in the import flow, not in a repair tool you have to remember.
+- **Table link sweeps:** Roll table results are automatically enriched with
+  `@UUID` links to monsters and items, and dice expressions become inline rolls.
+- **Spell ↔ class wiring:** Spells link to their caster classes regardless of
+  import order.
+- **Art provenance protection:** Custom icons you assign are marked `custom`
+  and protected against overwrites. Untouched module-curated icons upgrade
+  automatically when new maps ship.
+- **Curated item icons:** Mapped weapons, armor, basic gear, and treasure
+  receive reviewed Foundry-native icons.
+- **Mount & property folders:** Mount actors are organized into a `Mounts`
+  folder in `sde-actors`. Canonical Western Reaches weapon properties (*Blast*,
+  *Exploding*, and the Lance *Charge*/*Devastating*/*Mounted* triple) are filed
+  in `Western Reaches / Weapon Properties`.
 
 ---
 
 ## The Manage review tree
 
-**Filter it to what you still need.** The tree's toolbar has **All · Still
-locked · Imported**. *Still locked* hides everything already in your library,
-along with the folders that are now empty, so what's left is your
-to-import list. When there's nothing left it says so outright instead of
-showing you an empty panel.
-
 ![The manage review tree](https://raw.githubusercontent.com/DimitroffVodka/shadowdark-enhancer/master/docs/wiki/images/importer-manage-tree.png)
 
-A collapsible `<details>` strip holding a browsable folder tree that reconciles a
-manifest of what each book contains against what your world actually has.
+A collapsible panel comparing what each supported book contains against what is
+currently in your world packs.
 
-- Every entry is marked **have** or **gap**.
-- **Scanning is lazy.** The first expand triggers the scan, so opening the hub
-  is always instant.
-- Expansion state is tracked per node, so a big tree doesn't collapse on you.
-- Every missing entry carries an **Import** button that **seeds the paste box**
-  with the right type, source label, and entry name, so you paste and commit
-  without configuring anything.
-
-The tree covers monsters, items, and the **character-content unlock** rows:
-the classes, talents, spells, backgrounds, and gear from CS4–CS6 and Western
-Reaches that the core system doesn't ship. The manifest holds names, types and
-sources only. No rules text.
-
-### The Downtime node
-
-One node sits apart from the rest, because it is censused from a world setting
-rather than from a pack. **Downtime** holds one row per book, showing the book,
-its pages, and a state chip: `Unlocked (25/25)`, `Partial (12/25)` or `Locked`.
-
-Counts and nothing else. The row never says what is in the book, before or after
-import. Its button reads **Unlock** instead of Import, and it seeds the paste
-flow the same way every other row does. Double-clicking a row that is already
-unlocked opens the [Downtime](Downtime) window, since there is no document
-behind it to reveal.
-
-Character content committed here is stamped with a `system.source.title` slug
-(e.g. `western-reaches`), because the character builder filters what it offers on
-exactly that field. Import a Western Reaches class and it shows up in the builder.
+- Filter by **All**, **Still locked**, or **Imported**.
+- Every missing row has an **Import** button that pre-seeds the paste box with
+  the correct book, type, and title.
+- The **Downtime** node tracks unlocked book tables in world settings, displaying
+  `Unlocked (25/25)`, `Partial`, or `Locked`.
 
 ---
 
-## The Tools menu
+## Tools menu & Source PDFs
 
-The setup and housekeeping actions live behind **Tools**, out of the way of the
-everyday paste-and-commit loop.
+![The Tools dropdown](https://raw.githubusercontent.com/DimitroffVodka/shadowdark-enhancer/master/docs/wiki/images/tools-dropdown.png)
 
-![The Tools dropdown: Source PDFs and Extract from PDF, then Export bundle and
-Import bundle below a divider](https://raw.githubusercontent.com/DimitroffVodka/shadowdark-enhancer/master/docs/wiki/images/tools-dropdown.png)
+Open the **Tools** dropdown to manage PDFs and world backups:
 
-Two groups: working with your **book PDFs**, then **backing up the whole suite**.
-Each is covered below.
+### Source PDFs
 
----
+![The Source PDFs library](https://raw.githubusercontent.com/DimitroffVodka/shadowdark-enhancer/master/docs/wiki/images/source-pdf.png)
 
-## Source PDFs
+Register uploaded PDF files for Core, Western Reaches, and Cursed Scrolls 1–6.
 
-You can register **your own uploaded PDF** for each book. Once registered:
+- **Deep links:** Import buttons jump directly to cited book pages in Foundry's
+  PDF viewer.
+- **Grab text:** Extracts clean, column-aware page text directly using
+  bundled PDF.js.
+- **Custom & homebrew books:** Select **➕ Another book…** to register
+  third-party supplements or adventure modules.
+- All PDF files remain local to your world on your server.
 
-- **Import buttons deep-link** to the cited page of the cited book, opening in
-  Foundry's native PDF viewer.
-- **Grab text** pulls the text out of the open page for you, using Foundry's own
-  bundled PDF.js. No external tool, and column-aware, so two-column book pages
-  come out in reading order instead of interleaved.
+### Bundle export / import
 
-Your PDFs stay in your world. **Nothing leaves your machine.**
-
-Manage them from the hub's Tools menu → **Source PDFs**. **Double-click any
-linked book there to open it** at page one, for when you just want to read it
-instead of jumping to a cite. The rest of the Open-PDF buttons all need a page.
-
-![The Source PDFs library: each book with the file linked to it, and the Book
-selector set to "Another book…" with its name field showing](https://raw.githubusercontent.com/DimitroffVodka/shadowdark-enhancer/master/docs/wiki/images/source-pdf.png)
-
-Each row is a book and the file currently linked to it. `(default path)` means
-the module's expected filename, checked and found, not something you
-uploaded. When that file isn't there the row says **file not found** and asks
-you to upload your copy.
-
-### Books that aren't Shadowdark's
-
-The list starts with the Core Rulebook, Western Reaches and Cursed Scroll 1–6,
-but you aren't limited to them. Pick **➕ Another book…** in the Book selector,
-name it, and upload: a third-party adventure, a homebrew supplement, anything
-you want to read or pull text from inside Foundry. Your books appear in the
-library alongside the rest, open on double-click, and show up in **Extract from
-PDF**.
-
-Re-uploading under the same name replaces that book instead of adding a second
-entry. To remove one, delete its page from the **Shadowdark Source PDFs**
-journal, which is a real journal on purpose, so the library is yours to edit.
-
----
-
-## Bundle export / import
-
-Also under Tools. Exports the whole suite (every pack the module manages) as a
-single JSON file, and imports it back.
-
-The import **validates, skips anything that already exists, and never
-overwrites**. It is a way to move your imported library to another world, not a
-sync.
+Export your entire managed compendium library to a single JSON file or import a
+bundle into a new world. Imports validate data, preserve existing documents, and
+rebuild all internal `@UUID` links.
 
 ---
 
 ## Troubleshooting
 
-**Auto put my content in the wrong bucket.**
-Set the type explicitly instead of `auto`. The recogniser order is fixed
-(hexcrawl → spell → monster → item → table), so an ambiguous block goes to the
-first that claims it.
+**Auto-detect put my text in the wrong bucket.**  
+Select the content type explicitly from the dropdown before parsing.
 
-**Half my paste ended up in Skipped.**
-Usually a PDF copy artifact: page headers, footers, or column interleaving mixed
-into the text. If you registered a source PDF, use **Grab text** instead of
-copying from your PDF reader. It is column-aware.
+**Half my paste ended up in Skipped.**  
+PDF copy-paste often introduces header and footer artifacts. If your PDF is
+registered, use **Grab text** instead of copying manually.
 
-**A table parsed into nonsense rows.**
-Messy PDF tables need a parsing recipe. See
-[Table Import & Shapes](Table-Import-and-Shapes).
+**I received a "Column check" warning during text extraction.**  
+Advisory notice that a column split was close to text. Check the preview to
+confirm no words crossed column boundaries before committing.
 
-**The Manage tree still shows a gap after I imported it.**
-The census matches on name and source folder. Confirm the source label you
-committed with matches the book. Importing a CS1 monster under a blank source
-files it under *Custom*, and the CS1 node stays at zero.
+**Coin and Gem didn't import with the gear table.**  
+Intended behavior. Currency belongs in character purses or loot rather than as
+inventory items, so the importer logs them as skipped.
 
-**Re-importing created duplicates.**
-It shouldn't. Check the conflict dialog choice. The default *rename the
-newcomer* creates a second copy on purpose. Choose *skip* to leave the existing
-one alone.
+**A Basic Gear description contains text from the next item.**  
+The item boundary parser separates records at known item headers and capitalization
+boundaries, stripping page numbers without breaking multi-page descriptions.
 
-**The hub is slow to open.**
-It shouldn't be. Nothing scans until you expand Manage. If it is, collapse the
-Manage strip and reopen.
+**Spell descriptions swallowed subsequent mishap tables or text.**  
+Spell boundaries cleanly end at page breaks (`joinPageTexts`), ensuring the
+final spell on a page does not swallow following tables or pages.
 
-**Class import lost the tables I attached.**
-Use the dedicated class workspace, not a plain paste. See
-[Class & Spell Importers](Class-and-Spell-Importers).
+**Import everything imported nothing.**  
+Confirm that your book PDFs are registered under **Tools → Source PDFs**. Check
+the report's *Import these by hand* section for entries requiring manual pastes.
+
+**Re-importing created duplicate documents.**  
+Check the conflict dialog selection. The default *Rename newcomer* creates a
+second copy. Choose *Skip* to leave existing items untouched.
 
 ---
 
-**Related:** [Class & Spell Importers](Class-and-Spell-Importers) · [Table Import & Shapes](Table-Import-and-Shapes) · [Compendium Packs](Compendium-Packs) · [Character Builder](Character-Builder)
+**Related:** [Class & Spell Importers](Class-and-Spell-Importers) ·
+[Table Import & Shapes](Table-Import-and-Shapes) ·
+[Compendium Packs](Compendium-Packs) ·
+[Character Builder](Character-Builder)

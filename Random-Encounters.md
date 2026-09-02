@@ -41,7 +41,7 @@ Three things, each individually toggleable in
 
 A miss posts a quiet card, *"the dungeon is quiet"*, and does nothing else.
 Every check, hit or miss, is recorded in the [Session Recap](Session-Recap)
-along with the crawl turn it happened on.
+along with the crawl round it happened on.
 
 ### The active table
 
@@ -88,6 +88,28 @@ button:
 The **CHA modifier** applied to the reaction roll is adjustable on the card with
 up/down arrows. Set it to whichever character is doing the talking.
 
+> **Double 1s are always hostile.** Two 1s on the reaction dice mean a hostile
+> reaction whatever the modifiers add up to, and the card says so when it
+> happens.
+
+### Renown on the reaction roll
+
+Below the CHA stepper sits a **Recognised here** toggle and a picker for whose
+[renown](Renown) applies. The toggle is **off by default** — a character adds
+their renown bonus only where they would plausibly be known, so it stays your
+call per roll. The picker defaults to the party's most renowned character, since
+one reaction roll covers the whole encounter.
+
+With it on, the reaction row shows the added bonus and why, and the same line
+rides along on the posted chat card:
+
+```
+Reaction   2d6+CHA = 7 + (0) + 2   →   Neutral
+           Renown +2 — Eliara is Known name here (9 renown)
+```
+
+The toggle and picker only appear when the world has player characters.
+
 Then:
 
 - **Post** sends the card to chat.
@@ -102,6 +124,21 @@ and Reaction rows, each with its raw roll in the right-hand column:
 Rows that are **flavour-only** (an environmental result with no creature) are
 recognised as such. They get an *Environmental Result* card with a Post button
 and no Place button, because there is nothing to place.
+
+### Contextual check and roll enrichment (Arctic Sea)
+
+Encounter tables imported through the module are automatically enriched with
+`@UUID` monster links and inline dice rolls (`[[/r ...]]`).
+
+When importing or relinking the *Cursed Scroll 3* Arctic Sea Encounters table,
+the importer additionally converts printed ability check requirements (such as
+`DC 15 DEX`) into clickable `[[check 15 dex]]` buttons.
+
+When an encounter result with a check is posted to chat, clicking the
+`[[check]]` button rolls an immediate ability check for your controlled token (or
+a player's assigned character). Bare damage or count dice (like `2d4`) become
+clickable `[[/r 2d4]]` inline rolls. Unrelated encounter tables keep their DC
+notations as unmodified prose.
 
 ### 2. Build Table
 

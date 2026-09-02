@@ -2,14 +2,15 @@
 
 [← Wiki home](Home)
 
-A session log that fills itself in while you play, and exports to Discord as
-markdown.
+An automatic session log that tracks party achievements, treasure, and combat
+statistics while you play, and exports clean markdown summaries directly to
+Discord.
 
 ![The Session Recap window](https://raw.githubusercontent.com/DimitroffVodka/shadowdark-enhancer/master/docs/wiki/images/session-recap.png)
 
 ---
 
-## Opening it
+## Opening Session Recap
 
 | Route | How |
 |---|---|
@@ -18,71 +19,113 @@ markdown.
 
 ---
 
-## It's tied to the crawl
+## Tied to the crawl session
 
-You don't start and stop it separately:
+You do not need to manage recap timers separately:
 
-| Crawl action | Recap effect |
+| Crawl Action | Recap Effect |
 |---|---|
-| **Start Crawl** | Begins a new session, or continues the current one |
-| **End Crawl** | Prompts you to **save**, **pause**, or **discard** |
+| **Start Crawl** | Begins a new session recap or resumes the active one |
+| **End Crawl** | Prompts you to **Save**, **Pause**, or **Discard** the session |
 
-Saved sessions go to a history you can browse later.
+Saved sessions are stored in the **History** tab for future reference.
 
-## What it captures, with no extra clicks
+---
 
-| Captured | From |
-|---|---|
-| **Loot claims** | [Loot & Treasure](Loot-and-Treasure) |
-| **XP awards** | [Party XP](Party-XP) |
-| **Merchant purchases and sales** | [Merchant Shop](Merchant-Shop) |
-| **Encounter checks** | Roll, threshold, hit/miss, and the crawl turn it happened on |
-| **Combats** | Start, end, and participants |
-| **Per-PC roll statistics** | Every roll each character made |
-| **Damage dealt and kills** | Combat tracking |
+## What it captures automatically
 
-## The tabs
+| Event | Source Tool | Details Captured |
+|---|---|---|
+| **Loot claims** | [Loot & Treasure](Loot-and-Treasure) | Items found and claimed per player |
+| **XP awards** | [Party XP](Party-XP) | Awards, reasons, and level-up readiness |
+| **Shop transactions** | [Merchant Shop](Merchant-Shop) | Items bought and sold, coins spent/earned |
+| **Downtime attempts** | [Downtime](Downtime) | Activities attempted, checks, fees, and outcomes |
+| **Carousing** | Shadowdark Extras (optional) | Night outcomes, XP, benefits, mishaps, and renown |
+| **Encounter checks** | [Encounter Roller](Random-Encounters) | Round, die roll, threshold, and hit/miss |
+| **Combat statistics** | Combat Tracker | Rounds, participants, damage dealt, and kills |
+| **Dice rolls** | Chat Log | Per-character d20 and damage roll stats |
 
-**Overview · Combat · Loot · XP · History**
+---
 
-## Exporting
+## The recap tabs
 
-**Copy for Discord** produces a markdown recap ready to paste into a channel.
+The window is organized into six tabs:
+
+**Overview · Combat · Loot · XP & Renown · Downtime & Carousing · History**
+
+### XP & Renown
+
+- **XP Awards:** Lists each XP award granted during the session, grouped by
+  player with subtotal sums.
+- **Renown Changes:** Displays every [Renown](Renown) award or penalty
+  applied this session (time, character, score change, band, and reason), grouped
+  by player with net change totals.
+
+### Downtime & Carousing
+
+- **Downtime attempts:** Shows each downtime activity resolved during the
+  session, grouped by player (newest first) with attempt counts and coin totals
+  (such as `2/3 · 30 gp`).
+- **Permanent log:** Downtime attempts also write permanently to the world
+  `Downtime Log` journal. See [Downtime](Downtime#the-downtime-log).
+
+#### Carousing integration
+
+If you use the optional **Shadowdark Extras** module, carousing sessions
+resolved through its overlay are captured here:
+
+- Each carouse block records the tier purchased, cost, and participant rolls.
+- Subtotals summarize participants, total XP gained, benefits, mishaps, and net
+  renown swings (for example, `4 carousers · 18 XP · 5 benefits · 3 mishaps · renown +2`).
+- Supports both **Expanded** (automated effects) and **Original** carousing
+  modes.
+
+Renown changes from carousing mirror into the character's
+[renown log](Renown#changes-made-outside-the-module) tagged with **Carousing**.
+
+---
+
+## Exporting to Discord
+
+Click **Copy for Discord** to generate a formatted markdown summary copied
+directly to your clipboard.
+
+The export includes:
+
+- Session duration and overview totals.
+- Combat summary with kills and damage leaders.
+- Item claims and gold expenditure.
+- XP awards and Renown changes per player.
+- Downtime and Carousing breakdowns.
 
 ---
 
 ## Multi-GM safety
 
-> **In a world with several GMs, only the *active* GM records.** Nothing is
-> double-counted, and no two GMs write competing session state.
+> In worlds with multiple connected GMs, only the **active GM** client records
+> session activity.
 
-This is the same single-writer pattern the loot claims, merchant transactions,
-and content sweeps use.
+This single-writer model prevents duplicate entries when running bridge
+assistants or co-GM setups.
 
 ---
 
 ## Troubleshooting
 
-**Nothing is being recorded.**
-No session is active. Start a crawl. The recap begins with it. Every logging
-call self-guards on an active session, so it silently does nothing otherwise.
+**Nothing is being recorded.**  
+Ensure an active crawl is running (**End** button shown on Crawl Bar). Session
+logging activates only while a crawl is in progress.
 
-**I ended the crawl and lost the session.**
-The end-crawl prompt offers save / pause / discard. Discard throws it away.
-Choose **pause** if you want to resume the same session later.
+**I ended the crawl and lost the session data.**  
+When ending a crawl, select **Save** to store the recap in the History tab, or
+**Pause** if you plan to resume the crawl later.
 
-**Two GMs are online and entries look duplicated.**
-They shouldn't be. Only the active GM records. If you can reproduce this,
-[report it](https://github.com/DimitroffVodka/shadowdark-enhancer/issues).
+**The Discord export is missing sections.**  
+Sections without recorded activity are omitted from the export automatically.
 
-**The Discord export is missing a section.**
-Sections with no entries are omitted. If you expected combat data, confirm the
-combats ran while the session was active and not before you started the
-crawl.
-
-**Encounter checks aren't showing a turn number.**
-The crawl turn is only stamped when the check happens in crawl mode. Checks made
-during combat are recorded without one.
+**Carousing events are not showing up.**  
+Ensure Shadowdark Extras is active with **Enable Carousing** enabled, and that
+the carouse completed while the crawl session was running.
 
 ---
 

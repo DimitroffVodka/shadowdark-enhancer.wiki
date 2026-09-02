@@ -4,24 +4,25 @@
 
 Every setting the module registers, its real default, and what it actually does.
 
-All settings are **world-scoped**. They are the GM's, not per-player.
+All settings are **world-scoped**. They are configured by the GM for the whole world.
 
 ---
 
 ## Settings you can see
 
-**Configure Settings → Shadowdark Enhancer.** These are the 20 settings with a
-config entry, plus two GM-only menus (*Edit Guidelines Table*, *Manage Extra
-Gear*) that open their own editor windows.
+Go to **Configure Settings → Shadowdark Enhancer**. These are the 26 configurable
+settings, plus two GM-only menus (*Edit Guidelines Table*, *Manage Extra Gear*)
+that open their own editor windows.
 
 ### Movement
 
 | Setting | Default | What it does |
 |---|---|---|
-| **Combat movement default (ft)** | `30` | Default movement budget per combatant turn. The token's ruler turns red past this from the turn-start position. |
-| **Out-of-combat movement budget (ft)** | `90` | Default budget per crawl turn. Reset on **Next Turn**. |
-| **Enforce out-of-combat movement budget** | **off** | On: refuse moves that exceed the crawl budget. Off: still colours red, but lets the move commit. |
-| **Enforce combat movement budget** | **off** | On: refuse combat moves beyond the remaining movement. Off by default, since Shadowdark combat traditionally relies on player honesty. |
+| **Combat movement default (ft)** | `30` | Default movement budget per combatant turn. Rulers turn red past this from turn start. |
+| **Out-of-combat movement budget (ft)** | `90` | Default budget per crawl round. Resets on **Next Round**. |
+| **Enforce out-of-combat movement budget** | **off** | On: refuses moves exceeding crawl budget. Off: flags red, but allows move. |
+| **Enforce combat movement budget** | **off** | On: refuses combat moves past remaining movement. Off relies on player honesty. |
+| **Lock movement out of turn** | **off** | Restricts player moves to active turns (in combat or ordered crawl). GMs and unrostered tokens are never locked. |
 
 See [Movement Budgets](Movement-Budgets).
 
@@ -29,55 +30,127 @@ See [Movement Budgets](Movement-Budgets).
 
 | Setting | Default | What it does |
 |---|---|---|
-| **Game Master avatar** | *(blank)* | Image on the GM card. Blank uses the default cowled icon. You can also click the GM card's portrait in the strip. |
-| **Warn when shadowdark-crawl-helper is enabled** | on | Load-time notice if Crawl Helper is active. Non-blocking. |
+| **Game Master avatar** | *(blank)* | Image on the GM card. Blank uses the cowled icon. Click the portrait to change. |
+| **Warn when shadowdark-crawl-helper is enabled** | on | Non-blocking notice at world load if Crawl Helper is active. |
 
 ### Luck Reroll
 
 | Setting | Default | What it does |
 |---|---|---|
-| **Prevent Luck rerolls on natural 1s** | on | When on, Luck tokens cannot be used to reroll attack rolls, checks, or saves that resulted in a natural 1. |
+| **Prevent Luck rerolls on natural 1s** | on | Prevents spending Luck tokens to reroll natural 1 attack rolls, checks, or saves. |
 
 ### Spell Mishaps
 
 | Setting | Default | What it does |
 |---|---|---|
-| **Auto-roll spell mishap tables** | on | When a spellcasting check results in a natural 1 and fails to meet the spell DC, automatically roll the tier-appropriate mishap table for the casting class: Wizard Mishap for wizards and necromancers, Diabolical Mishap for witches. Divine casters (Priest, Green Knight, Seer) are exempt and simply lose the spell per RAW. Wand and scroll casts use the spell behind them, not the wand. |
+| **Auto-roll spell mishap tables** | on | Automatically rolls mishap tables on natural 1 spell fumbles (Wizard or Diabolical). Divine casters lose the spell per RAW. |
+
+### Scavenger
+
+Automates the Delver's **Scavenger** talent: *when you expend the last of a
+consumable item, roll a d6; on a 5 or 6 you regain one use of that item.*
+
+It fires when the last item in a stack reaches zero, or when an item is consumed
+directly (such as drinking a potion or a torch burning out). Discarding a whole
+stack does not trigger it. Gear, potions, and scrolls are tracked; wands are
+not. The `1d6` rolls automatically and posts a chat card. On success, the item
+returns with one use (restored lights return unlit with full burn duration).
+
+**Master Scavenger** widens the range: one copy improves it to 4–6, a second to
+3–6, where the Delver talent table caps it.
+
+Shadowdark makes no distinction between using up a consumable and discarding or
+selling it. If a Delver sells or drops their last torch, Scavenger may trigger.
+If that happens, deleting the returned item resolves it.
+
+The talent is detected by the flag stamped by the [Class Importer](Class-and-Spell-Importers),
+or by name fallback for existing characters.
+
+| Setting | Default | What it does |
+|---|---|---|
+| **Automate the Delver's Scavenger** | on | Master toggle. Off leaves the talent as plain text. |
+| **Scavenger covers ammunition** | on | Allows spending your last arrow or bolt to trigger Scavenger. Turn off to restrict to gear. |
+
+### Parry
+
+Automates the Duelist's **Parry**: *once per day, an attack of your choice that
+would hit you misses instead.*
+
+When an attack lands on a Duelist, a **Parry this attack** button appears on the
+chat card for the player and GM. Using it consumes a daily use, strikes through
+damage on the original card, and removes damage application buttons.
+
+If the GM already applied the damage, Parry refunds the actual lost HP (taking
+into account the 0 HP floor) and clears unconscious or defeated conditions
+caused by that strike.
+
+Requires the system's **Enable Targeting** setting so the attack roll knows
+which token AC it targeted. Spells targeting a Duelist use caster DCs rather than
+weapon attack rolls, so Parry does not trigger on spells.
+
+| Setting | Default | What it does |
+|---|---|---|
+| **Automate the Duelist's Parry** | on | Master switch for the reaction button and automatic HP refunds. |
+
+### Taunt
+
+Automates the Duelist's **Taunt**: *when an enemy misses you with an attack, you
+have advantage on attacks against that enemy next round.*
+
+When an enemy misses a character with Taunt, that character gains advantage
+against that specific token until the end of their next turn. A chat card logs
+the effect, and attack rolls against that target apply advantage automatically.
+Taunt applies only against the specific attacker, not allied enemies.
+
+Two rules interactions are built in:
+- Advantage and disadvantage cancel out normally per core rules.
+- Attacks turned aside by **Parry** count as misses and arm Taunt.
+
+| Setting | Default | What it does |
+|---|---|---|
+| **Automate the Duelist's Taunt** | on | Master switch for tracking and applying Taunt advantage. |
+
+### Renown
+
+| Setting | Default | What it does |
+|---|---|---|
+| **Starting renown from CHA** | on | Seeds new PC renown from CHA modifier once; never touches non-zero or logged renown. See [Renown](Renown). |
+| **Renown on level-up** | on | Awards 1 renown on level-up (levels 2+). Manual awards stay on the Renown dialog. See [Renown](Renown). |
 
 ### Encounters
 
 | Setting | Default | What it does |
 |---|---|---|
-| **Roll Encounters as GM-only** | on | Whisper check results and roller cards to the GM. |
-| **Pause game on encounter** | on | Auto-pause when a check hits. |
-| **Auto-roll active table on hit** | on | Draw from the active table automatically on a hit. |
+| **Roll Encounters as GM-only** | on | Whispers encounter rolls and roller cards to GM only. |
+| **Pause game on encounter** | on | Automatically pauses game when an encounter check hits. |
+| **Auto-roll active table on hit** | on | Draws from active encounter table automatically on a hit. |
 
-> **The encounter threshold is not here.** Set it on the Crawl Bar by
-> right-clicking **Encounter**. See [Random Encounters](Random-Encounters).
+> **The encounter threshold is set on the Crawl Bar.** Right-click **Encounter**
+> on the bar to adjust it. See [Random Encounters](Random-Encounters).
 
 ### Loot & XP
 
 | Setting | Default | What it does |
 |---|---|---|
-| **Loot drops on combat end** | off | When a combat ends, defeated NPCs have a chance to roll their loot table and post a shared claim card to chat. Per-NPC overrides via the **Loot** button in the NPC sheet header. |
-| **Loot drop mode** | `Per defeated NPC` | **Per defeated NPC**: every defeated monster rolls its own chance and can post its own card. **Per encounter (one card)**: one chance roll and at most one card for the whole combat, at the highest-level defeated NPC's level (its per-NPC overrides apply). |
-| **Loot drop chance (%)** | `50` | Chance to drop loot when combat ends (per NPC or per encounter, depending on the mode). |
-| **Item Drops** | on | Let players drag items from inventory onto the canvas as pickup-able tokens. Light sources are handled by the system and are never dropped this way. |
-| **Treasure XP threshold — normal (gp)** | `10` | Minimum gold value for generated treasure to grant normal treasure XP. |
-| **Treasure XP threshold — fabulous (gp)** | `150` | Minimum value to count as fabulous (higher XP). |
-| **Magic item unique-feature chance (%)** | `100` | Percent chance a generated magic item gains a unique feature. `100` = always. |
+| **Loot drops on combat end** | off | Defeated NPCs roll loot tables and post shared claim cards to chat. Overridden via NPC sheet header. |
+| **Loot drop mode** | `Per defeated NPC` | **Per defeated NPC**: each rolls separately. **Per encounter**: one pooled roll at highest NPC level. |
+| **Loot drop chance (%)** | `50` | Drop percentage chance on combat end (mode-dependent). |
+| **Item Drops** | on | Allows dragging items from sheets onto the canvas as pickup tokens. |
+| **Treasure XP threshold — normal (gp)** | `10` | Minimum gold value for treasure to grant normal XP. |
+| **Treasure XP threshold — fabulous (gp)** | `150` | Minimum gold value for treasure to count as fabulous XP. |
+| **Magic item unique-feature chance (%)** | `100` | Percent chance generated magic items gain unique features. |
 
 ### Monster art
 
 | Setting | Default | What it does |
 |---|---|---|
-| **Monster token-art source module** | `dnd-monster-manual` | Module id whose `assets/tokens` and `assets/portraits` supply monster art. The module must be **installed** under `Data/modules` but does **not** need to be enabled, since art is referenced from disk, never copied. |
+| **Monster token-art source module** | `dnd-monster-manual` | Installed module ID providing token and portrait assets. Referenced directly from disk without copying. |
 
 ### Monsters
 
 | Setting | Default | What it does |
 |---|---|---|
-| **Monster level guidelines** *(menu)* | *(shipped table)* | GM-only editor, **Edit Guidelines Table**. What a monster of each level is expected to have: AC, HP, attacks, ability-modifier band, Talent DC. Drives the Monster Creator's **Level Baseline** section and the token **Adjust monster level** button. Your edits are stored as a sparse diff, so untouched rows still track future module updates. **Recalculate** rebuilds it from the monsters installed in your world. |
+| **Monster level guidelines** *(menu)* | *(shipped table)* | GM-only editor (**Edit Guidelines Table**) defining baseline stats per level. Stored as a sparse diff. |
 
 See [Monster Level Guidelines](Monster-Level-Guidelines).
 
@@ -85,12 +158,12 @@ See [Monster Level Guidelines](Monster-Level-Guidelines).
 
 | Setting | Default | What it does |
 |---|---|---|
-| **Ability roll method** | `3d6, Reroll if None ≥ 14` | GM-dictated. Players roll with whatever is set here and cannot change it. Options: *3d6 Down the Line* · *3d6, Reroll if None ≥ 14* · *3d6, Assign as You Like* · *4d6 Drop Lowest, Down the Line* · *4d6 Drop Lowest, Assign as You Like*. |
-| **Portrait/token art folders** | the module's own `assets/portraits, assets/ancestries` | Comma-separated folders offered to players as a gallery on the Preview step. **The browse runs on the GM's client**, so players need no file permissions and see only these folders. Add your own (e.g. Tokenizer's save locations). Missing folders are skipped. Blank disables it. |
-| **Animate dice (Dice So Nice)** | off | Play the 3D animation for ability, HP, and gold rolls. **The audit chat card posts either way**, and this only adds the dice. |
-| **Max Level-1 HP** | off | Set Level-1 HP to hit-die maximum + CON instead of rolling. |
-| **Fixed starting gold (gp)** | `0` | A fixed amount. `0` rolls the standard `2d6 × 5 gp`. |
-| **Extra gear** *(menu)* | *(empty)* | GM-only picker, **Manage Extra Gear**. Grants the builder's shop items beyond its curated starting stock. Extra weapons and armour still respect each class's usable list. |
+| **Ability roll method** | `3d6, Reroll if None ≥ 14` | GM-dictated method (3d6 down/assign/reroll, 4d6k3 down/assign, Standard Array, Point Buy). |
+| **Portrait/token art folders** | `assets/portraits, assets/ancestries` | Comma-separated paths for the Preview gallery. Proxied through GM; discovers datasheet manifests. |
+| **Animate dice (Dice So Nice)** | off | Plays 3D dice roll animations for builder rolls. Chat audit card posts either way. |
+| **Max Level-1 HP** | off | Sets Level-1 HP to maximum hit die + CON instead of rolling. |
+| **Fixed starting gold (gp)** | `0` | Flat starting gold amount. `0` rolls standard `2d6 × 5 gp`. |
+| **Extra gear** *(menu)* | *(empty)* | GM-only picker (**Manage Extra Gear**) adding custom items to the starting shop. |
 
 See [Character Builder](Character-Builder).
 
@@ -98,23 +171,22 @@ See [Character Builder](Character-Builder).
 
 ## Settings edited elsewhere
 
-These are real settings, but they are **not in the settings window**. They are
-edited through the feature's own UI, which is why you won't find them by
-searching Configure Settings.
+These settings are edited through their feature interfaces rather than the
+main settings menu:
 
 | Setting | Default | Edited in |
 |---|---|---|
-| **Merchant Sell Ratio (%)** | `50` (range 0–100, step 5) | The Merchant Shop window |
-| **Merchant Shop Name** | `The Merchant` | The Merchant Shop window |
+| **Merchant Sell Ratio (%)** | `50` | Merchant Shop window |
+| **Merchant Shop Name** | `The Merchant` | Merchant Shop window |
 | **Encounter threshold** | `1` | Crawl Bar → right-click **Encounter** |
-| **Active encounter table** | *(none)* | Crawl Bar → drag a table onto **Encounter**, or the roller's **Set as Active** |
-| **Encounter sources** | `["world", "shadowdark.bestiary"]`, **stale on Shadowdark 4.x**, whose pack is `shadowdark.monsters`. See [Random Encounters](Random-Encounters#where-encounters-draw-npcs-from) | API only (see below) |
+| **Active encounter table** | *(none)* | Crawl Bar → drag table onto **Encounter** |
+| **Encounter sources** | `["world", "shadowdark.bestiary"]` | Scripting API (use `shadowdark.monsters` on 4.x) |
 | **Loot tier tables** | *(empty)* | Loot Generator → **Set up loot tables** |
 | **Loot picker tables** | *(empty)* | Loot Setup window |
 | **Magic forge table overrides** | *(empty)* | Magic Item Forge |
-| **Token art priority / overrides / picks** | *(empty)* | The Monster Art manager |
+| **Token art priority / overrides / picks** | *(empty)* | Monster Art manager |
 
-Set one from a script if you need to:
+To update encounter sources via script:
 
 ```js
 game.settings.set("shadowdark-enhancer", "encounterSources", ["world", "shadowdark.monsters"]);
@@ -124,43 +196,41 @@ game.settings.set("shadowdark-enhancer", "encounterSources", ["world", "shadowda
 
 ## Internal state
 
-Stored as settings because that is where world-scoped state lives in Foundry.
-**Don't edit these by hand.** They are written and read by the module.
+Stored as world settings for persistence. **Do not edit these manually.**
 
 | Key | Holds |
 |---|---|
-| `crawlState` | The crawl state machine: mode, turn counter, roster, out-of-combat initiative |
-| `sessionRecap` | The live session recap |
-| `sessionHistory` | Saved past sessions |
-| `shopInventory` · `shopLog` · `savedShopConfigs` · `shopAvailableToPlayers` · `shopAvailabilityData` · `gambleOptions` · `shopDefaultApplied` | Merchant shop state |
-| `tokenArtCompendium` | Whether the compendium-art overlay is on |
-| `lootSetupSeen` | Whether the first-run loot nudge has been shown |
-| `backfillVersion` | Last module version whose monster backfill ran in this world |
-| `downtimeContent` | The downtime outcome text you unlocked, per source book. Written by the Importer's **Downtime** import type, read by the [Downtime](Downtime) window |
-| `downtimeSession` | The live downtime session: which book, whether picks are still open, and each character's chosen activity and settled result |
-| `uniqueFeatureTableUuid` | The bound unique-feature table |
+| `crawlState` | Crawl state machine (mode, turn counter, roster, out-of-combat order) |
+| `sessionRecap` | Live session recap log |
+| `sessionHistory` | Saved past session recaps |
+| `shopInventory` · `shopLog` · `savedShopConfigs` · `shopAvailableToPlayers` · `shopAvailabilityData` · `gambleOptions` · `shopDefaultApplied` | Merchant shop state and player permissions |
+| `tokenArtCompendium` | Active state of the compendium art overlay |
+| `lootSetupSeen` | Flag marking whether the first-run loot nudge was shown |
+| `backfillVersion` | Version stamp for legacy monster backfill |
+| `enricherBackfillVersion` | Version stamp for monster text enricher pass in `sde-actors` |
+| `creatureTypeBackfillVersion` | Version stamp for monster taxonomy flags |
+| `monsterSpellSyncVersion` | Version stamp for Monster Spell Library refresh |
+| `downtimeContent` | Unlocked downtime outcome text per book |
+| `downtimeSession` | Live downtime session state |
+| `uniqueFeatureTableUuid` | Bound UUID for unique magic item features |
 
-> **`backfillVersion` is the one worth knowing about.** Clearing it makes the
-> automatic monster backfill re-run on the next world load. That sweep is
-> idempotent and non-destructive, so re-running it is safe if you suspect
-> imported monsters are stale.
+> **Version stamps (`backfillVersion`, `enricherBackfillVersion`, `creatureTypeBackfillVersion`, `monsterSpellSyncVersion`):**
+> These world settings gate automated, active-GM maintenance sweeps on startup.
+> Each sweep is idempotent, preserves existing and custom data, and only
+> advances its stamp after a complete successful run. Partial failures retry
+> automatically on the next world load.
 
 ---
 
 ## Notes
 
-- **Everything is world scope.** There are no client-scoped settings, so a player
-  cannot change any of this for themselves.
-- **`gambleOptions` ships disabled.** Its default sources referenced a loot
-  generator this module has no equivalent for. GMs can enable and configure
-  Gamble themselves from the shop's Manage tab, picking from any world or
-  compendium roll table.
-- **`shopDefaultApplied`** latches the one-time load of the shipped
-  "The Merchant - Base" stock into a new world's shop. Clearing it makes that
-  load happen again on the next world load, but only if the shop is empty at
-  the time, so it will not overwrite a shop you have stocked yourself.
-- Ancestry Name/Trinket and Background/Deity tables are **auto-discovered**, not
-  configured. There is deliberately no setting.
+- **All settings are world-scoped.** Players cannot alter module settings.
+- **`gambleOptions` ships disabled.** Configure and enable Gamble from the
+  shop's Manage tab.
+- **`shopDefaultApplied`** records the initial load of *The Merchant - Base*
+  stock into a new world.
+- Ancestry Name/Trinket and Background/Deity tables are **auto-discovered**
+  from world and compendium tables by name.
 
 ---
 
