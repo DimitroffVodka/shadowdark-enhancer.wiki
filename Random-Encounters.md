@@ -14,7 +14,12 @@ creatures standing on the map.
 Right-click the **Encounter** button on the [Crawl Bar](Crawl-Strip-and-Crawl-Bar)
 and choose **Encounter Check**.
 
-![The Encounter right-click menu: the check, the threshold options, and the active table](https://raw.githubusercontent.com/DimitroffVodka/shadowdark-enhancer/master/docs/wiki/images/encounter-menu.png)
+The same check also runs **by itself as the crawl clock advances** — the *Next
+round* button and the round an out-of-combat turn wrap rolls over. How often is
+yours to set — see [Setting the frequency](#setting-the-frequency); the menu
+entry above is for rolling one off-schedule.
+
+![The Encounter right-click menu: the check, the threshold options, the check frequency, and the active table](https://raw.githubusercontent.com/DimitroffVodka/shadowdark-enhancer/master/docs/wiki/images/encounter-menu.png)
 
 It rolls `1d6` and **hits on a result at or below the threshold**. The roll is
 attached to the chat message as a real Foundry `Roll`, so Dice So Nice animates
@@ -27,16 +32,44 @@ it, the result is inspectable, and it persists in the log.
 Same right-click menu. Choose **1 in 6** through **5 in 6**. `1 in 6` is the
 Shadowdark RAW default and is labelled as such.
 
+### Setting the frequency
+
+Same right-click menu, one block below the threshold. **Check Frequency** sets
+how often the automatic check runs:
+
+| Frequency | The automatic check runs |
+|---|---|
+| **1** (default) | on every crawl round — the module's original behaviour |
+| **2** | 2 rounds after the previous check |
+| **3** | 3 rounds after the previous check |
+| **4 … 10** | that many rounds after the previous check |
+
+The count is from the **last check** — automatic or manual, whichever rolled
+most recently — not from a fixed set of round numbers. So changing it mid-crawl
+takes effect from where you stand: three rounds after the last check, switching
+**3** to **5** owes five rounds and the next check lands on round 8, not on
+round 5 just because 5 divides 5.
+
+The header reads the current setting back (`current: every 3 rounds`), and each
+number's tooltip says the same. A new crawl counts from its own first round
+whatever the previous crawl's last check was, and the count never comes due
+sooner than the interval you picked.
+
+The round counter itself advances every round either way; only the check is
+skipped on the quiet rounds. **Encounter Check** at the top of the same menu
+always rolls immediately, whatever the frequency is set to — and that roll
+restarts the count.
+
 ### What happens on a hit
 
 Three things, each individually toggleable in
-**Configure Settings → Shadowdark Enhancer**:
+**Configure Settings → Shadowdark Enhancer → Encounters**:
 
 | Setting | Default | Effect |
 |---|---|---|
 | Pause game on encounter | on | The game pauses the moment the check hits |
 | *(always)* | — | The Encounter Roller opens on the **Roll Tables** tab |
-| Auto-roll active table on hit | on | The active table is rolled automatically |
+| Auto-roll active table on hit | on | The table for the party's hex is rolled automatically (see *A table per terrain*); anywhere else, the active table |
 | Roll Encounters as GM-only | on | The check card and roller results are whispered to the GM |
 
 A miss posts a quiet card, *"the dungeon is quiet"*, and does nothing else.
@@ -52,6 +85,85 @@ The roller needs to know which table to draw from. Set it either way:
 
 The current active table is shown at the bottom of the Encounter right-click
 menu, with an **×** to clear it.
+
+### A table per terrain
+
+On a hex map tagged with the Hex Tagger (see *Hex Maps*), the scene already
+knows what every hex is, so the check can roll the right table for where the
+party is standing. **Tables by terrain** in the Encounter right-click menu
+lists every terrain on the scene you are viewing, most hexes first, with a
+roll table to pick for each — your world's tables and this module's Roll
+Tables compendium. Terrain you leave at **(none)** falls back to the active
+table, and so does everything else: a scene with no tags, a party off the map,
+or a hex with no terrain.
+
+The party's hex is the token you have selected when you have one, and
+otherwise the hex most of the player characters' tokens stand in. The check's
+chat card names it — *Hex 1210 · arctic sea* — so a check nobody expected is
+traceable to the hex it came from. The mapping is per world and lives beside
+the active table; the menu item shows how many terrains are mapped.
+
+### The book's own table for the hex
+
+A hexcrawl book like the Western Reaches GM Guide prints an *Encounter Zone*
+grid for every region: one column per terrain, sometimes split by the time of
+day, the moon or the northern and southern half of the region. Once you have
+imported those grids (Importer Hub → Tables) and the map's regions are read
+(see [Hex Maps](Hex-Maps)), a hit on a tagged hex map rolls the column the
+book intends for the party's hex, ahead of your **Tables by terrain**:
+
+- **The region comes from the map**, the same answer the map's region picture
+  gives, and **the column from the hex's terrain alone.** A forest with a river
+  running through it rolls Forest; a hex that is all river rolls River.
+- **Coast is the one exception.** In a region whose grid prints a Coast column,
+  a coastal hex rolls on it; in a region without one it rolls on its terrain.
+- **Day and night** (*Swamp, Day* / *Swamp, Night*) are read off the world
+  clock at the moment of the roll: night runs from 18:00 to 06:00. Those hours
+  are fixed and assume a 24-hour day, whatever calendar the world uses. A
+  world whose clock is never advanced sits at 00:00, so it is always night
+  there: advance the time (Foundry's own clock, or a calendar module) and
+  the day columns follow.
+- **North and south** (*N. Ocean* / *S. Ocean*) split the region's own rows in
+  half, the top half north; with an odd number of rows the middle row counts
+  as north.
+- **A moon column** (*New Moon*, *Full Moon*) takes over on a night of that
+  moon, read off the world clock like the hour (see [Time](#time) below). A
+  Myre Swamp hex on a new-moon night rolls *New Moon*; on any other night it
+  rolls *Swamp, Night*. Day and night here keep the fixed 18:00 and 06:00
+  above, which are the book's halves for check hours, not the real sunset.
+
+The chat card then names the column too — *Hex 2849 · forest, coast · Lowland
+Moor: Coast*. When no grid answers (no region, or a terrain the region does not
+print) the check falls back to **Tables by terrain**, then to the active table,
+as before. Other modules can ask for the same table with
+`game.shadowdarkEnhancer.encounter.tableForHex()` (see `docs/API.md`).
+
+### Time
+
+The module reads Foundry's own world clock. Advance time with Foundry's time
+controls or a calendar module; there is no calendar window of the module's
+own. It moves the clock itself in two places: overland travel, where each move
+of the travel token takes its share of the day (see
+[Crawl Strip & Crawl Bar → Overland travel](Crawl-Strip-and-Crawl-Bar#overland-travel)),
+and the off-duty move for downtime, which puts torches out first so they keep
+their time (see
+[Downtime → Moving the clock for downtime](Downtime#moving-the-clock-for-downtime)).
+From the clock it works out:
+
+- **The season**, from the calendar's months: spring is March to May, summer
+  June to August, autumn September to November, winter December to February.
+- **Sunrise and sunset**: 04:30 to 19:30 on 21 June, 07:30 to 16:30 on
+  21 December, and about 06:00 to 18:00 at the equinoxes.
+- **The moon**, new to full and back every 29½ days. The first new moon is at
+  the very start of the world's calendar. To make tonight a new moon instead,
+  run this once as a GM macro:
+  `game.settings.set("shadowdark-enhancer", "moonEpoch", game.time.worldTime)`.
+- **The equinoxes, the solstices and the year's last full moon**, which date
+  the City of Masks holidays. Lastmoon falls on the day of the last full moon.
+
+Session Recap entries also record the in-game date and time. Macros and other
+modules read all of this through `game.shadowdarkEnhancer.time` (see
+`docs/API.md`).
 
 ---
 

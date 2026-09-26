@@ -10,42 +10,94 @@ All settings are **world-scoped**. They are configured by the GM for the whole w
 
 ## Settings you can see
 
-Go to **Configure Settings → Shadowdark Enhancer**. These are the 26 configurable
-settings, plus two GM-only menus (*Edit Guidelines Table*, *Manage Extra Gear*)
-that open their own editor windows.
+Go to **Configure Settings → Shadowdark Enhancer**. Every setting lives in one of nine
+pop-out windows, one per feature, each opened by its own button (**Configure**, or
+**Modes of Play** for that one): Character Builder, Monsters, PC Automation, Modes
+of Play, Movement, Crawl Strip, Overland, Encounters, and Loot & XP. One more
+button, **Edit Rules Data**, opens the Western Reaches rules tables (see
+[Rules data](#rules-data) below).
 
-### Movement
-
-| Setting | Default | What it does |
-|---|---|---|
-| **Combat movement default (ft)** | `30` | Default movement budget per combatant turn. Rulers turn red past this from turn start. |
-| **Out-of-combat movement budget (ft)** | `90` | Default budget per crawl round. Resets on **Next Round**. |
-| **Enforce out-of-combat movement budget** | **off** | On: refuses moves exceeding crawl budget. Off: flags red, but allows move. |
-| **Enforce combat movement budget** | **off** | On: refuses combat moves past remaining movement. Off relies on player honesty. |
-| **Lock movement out of turn** | **off** | Restricts player moves to active turns (in combat or ordered crawl). GMs and unrostered tokens are never locked. |
-
-See [Movement Budgets](Movement-Budgets).
-
-### Crawl strip
+### Character Builder
 
 | Setting | Default | What it does |
 |---|---|---|
-| **Game Master avatar** | *(blank)* | Image on the GM card. Blank uses the cowled icon. Click the portrait to change. |
-| **Warn when shadowdark-crawl-helper is enabled** | on | Non-blocking notice at world load if Crawl Helper is active. |
+| **Ability roll method** | `3d6, Reroll if None ≥ 14` | GM-dictated method (3d6 down/assign/reroll, 4d6k3 down/assign, Standard Array, Point Buy). |
+| **Lock ability rolls** | on | Hides Roll Again, Reset and Random for players once abilities are rolled. The 3d6 under-14 reroll stays. GMs are never locked. |
+| **Lock talent rolls** | on | Hides Reroll for players once a class or bonus talent is rolled. Duplicates the rules say to reroll stay rerollable. GMs are never locked. |
+| **Lock gold rolls** | on | Hides Roll Again and Random for players once starting gold is rolled. GMs are never locked and keep the manual gp box. |
+| **Lock HP rolls** | on | Hides Roll Again, Take Max and Random for players once Level-1 HP is rolled. GMs are never locked. |
+| **Portrait/token art folders** | `assets/portraits, assets/ancestries` | Folders offered as the Preview gallery, picked with Foundry's folder browser. Browsed through the GM; discovers datasheet manifests. |
+| **Animate dice (Dice So Nice)** | off | Plays 3D dice roll animations for builder rolls. Chat audit card posts either way. |
+| **Max Level-1 HP** | off | Sets HP to maximum hit die + CON instead of rolling. Above level 1, every level's die is maxed. |
+| **Fixed starting gold (gp)** | `0` | Flat starting gold amount. `0` rolls standard `2d6 × 5 gp`. |
+| **Random ancestry table** | *(empty)* | A roll table dropped here, such as the Western Reaches *Ancestry (Population)* d100, is what the Ancestry step's Random rolls. The result is matched to an ancestry by name. Empty keeps each ancestry's random weight. |
+| **Extra gear** *(menu)* | *(empty)* | GM-only picker (**Manage Extra Gear**) adding custom items to the starting shop. |
 
-### Luck Reroll
+See [Character Builder](Character-Builder).
+
+---
+
+### Monsters
 
 | Setting | Default | What it does |
 |---|---|---|
-| **Prevent Luck rerolls on natural 1s** | on | Prevents spending Luck tokens to reroll natural 1 attack rolls, checks, or saves. |
+| **Monster Spell library** *(menu)* | *(compendium)* | GM-only (**Build / Refresh Library**) generating a rollable Spell item for every spell embedded in your monsters, filed under Monster Spells in the module's compendium. |
+| **Monster level guidelines** *(menu)* | *(shipped table)* | GM-only editor (**Edit Guidelines Table**) defining baseline stats per level. Stored as a sparse diff. |
 
-### Spell Mishaps
+See [Monster Level Guidelines](Monster-Level-Guidelines).
+
+### PC Automation
+
+Automation for player-character rules. The pop-out keeps each class and the
+renown switches under their own collapsible headings, closed by default, so the
+list stays short as classes are added.
+
+#### Spell Mishaps
 
 | Setting | Default | What it does |
 |---|---|---|
 | **Auto-roll spell mishap tables** | on | Automatically rolls mishap tables on natural 1 spell fumbles (Wizard or Diabolical). Divine casters lose the spell per RAW. |
 
-### Scavenger
+#### Duelist — Taunt
+
+Automates the Duelist's **Taunt**: *when an enemy misses you with an attack, you
+have advantage on attacks against that enemy next round.*
+
+When an enemy misses a character with Taunt, that character gains advantage
+against that specific token until the end of their next turn. A chat card logs
+the effect, and attack rolls against that target apply advantage automatically.
+Taunt applies only against the specific attacker, not allied enemies.
+
+Two rules interactions are built in:
+- Advantage and disadvantage cancel out normally per core rules.
+- Attacks turned aside by **Parry** count as misses and arm Taunt.
+
+| Setting | Default | What it does |
+|---|---|---|
+| **Automate the Duelist's Taunt** | on | Master switch for tracking and applying Taunt advantage. |
+
+#### Duelist — Parry
+
+Automates the Duelist's **Parry**: *once per day, an attack of your choice that
+would hit you misses instead.*
+
+When an attack lands on a Duelist, a **Parry this attack** button appears on the
+chat card for the player and GM. Using it consumes a daily use, strikes through
+damage on the original card, and removes damage application buttons.
+
+If the GM already applied the damage, Parry refunds the actual lost HP (taking
+into account the 0 HP floor) and clears unconscious or defeated conditions
+caused by that strike.
+
+Requires the system's **Enable Targeting** setting so the attack roll knows
+which token AC it targeted. Spells targeting a Duelist use caster DCs rather than
+weapon attack rolls, so Parry does not trigger on spells.
+
+| Setting | Default | What it does |
+|---|---|---|
+| **Automate the Duelist's Parry** | on | Master switch for the reaction button and automatic HP refunds. |
+
+#### Delver — Scavenger
 
 Automates the Delver's **Scavenger** talent: *when you expend the last of a
 consumable item, roll a d6; on a 5 or 6 you regain one use of that item.*
@@ -71,51 +123,81 @@ or by name fallback for existing characters.
 | **Automate the Delver's Scavenger** | on | Master toggle. Off leaves the talent as plain text. |
 | **Scavenger covers ammunition** | on | Allows spending your last arrow or bolt to trigger Scavenger. Turn off to restrict to gear. |
 
-### Parry
-
-Automates the Duelist's **Parry**: *once per day, an attack of your choice that
-would hit you misses instead.*
-
-When an attack lands on a Duelist, a **Parry this attack** button appears on the
-chat card for the player and GM. Using it consumes a daily use, strikes through
-damage on the original card, and removes damage application buttons.
-
-If the GM already applied the damage, Parry refunds the actual lost HP (taking
-into account the 0 HP floor) and clears unconscious or defeated conditions
-caused by that strike.
-
-Requires the system's **Enable Targeting** setting so the attack roll knows
-which token AC it targeted. Spells targeting a Duelist use caster DCs rather than
-weapon attack rolls, so Parry does not trigger on spells.
-
-| Setting | Default | What it does |
-|---|---|---|
-| **Automate the Duelist's Parry** | on | Master switch for the reaction button and automatic HP refunds. |
-
-### Taunt
-
-Automates the Duelist's **Taunt**: *when an enemy misses you with an attack, you
-have advantage on attacks against that enemy next round.*
-
-When an enemy misses a character with Taunt, that character gains advantage
-against that specific token until the end of their next turn. A chat card logs
-the effect, and attack rolls against that target apply advantage automatically.
-Taunt applies only against the specific attacker, not allied enemies.
-
-Two rules interactions are built in:
-- Advantage and disadvantage cancel out normally per core rules.
-- Attacks turned aside by **Parry** count as misses and arm Taunt.
-
-| Setting | Default | What it does |
-|---|---|---|
-| **Automate the Duelist's Taunt** | on | Master switch for tracking and applying Taunt advantage. |
-
-### Renown
+#### Renown
 
 | Setting | Default | What it does |
 |---|---|---|
 | **Starting renown from CHA** | on | Seeds new PC renown from CHA modifier once; never touches non-zero or logged renown. See [Renown](Renown). |
 | **Renown on level-up** | on | Awards 1 renown on level-up (levels 2+). Manual awards stay on the Renown dialog. See [Renown](Renown). |
+
+### Modes of Play
+
+The optional rules from the core rulebook (p.111), and Hard Luck from the Game
+Master's Guide to the Western Reaches (p.30). Each mode is a box of its own
+rules, and every rule switches on by itself: Deadly's death timer of 1 can run
+without its DC 18 stabilize, for example. Each box has a switch that turns all
+of that mode's rules on or off at once; it shows as on only when all of them
+are. There is no switch for every mode together. Players are not told which
+modes are on. [Modes of Play](Modes-of-Play) explains how each mode plays.
+
+| Mode | Setting | Default | What it does |
+|---|---|---|---|
+| Blitz | **Light sources last 30 minutes** | off | Lighting a torch or lantern sets it to 30 minutes left (less if it already had less), and a light spell lasts 30 minutes. The item's own maximum is untouched, so its sheet can read "30 of 60 minutes". Shadowdark Extras' camping campfire keeps its 8 hours. |
+| Chaos | **Reroll initiative every round** | off | At the start of every round after the first, everyone rolls initiative again (the system's roll, with any advantage) and the turn goes to the new top; a defeated monster on top is skipped as usual. One chat card per round lists the new order, without hidden combatants. Does nothing while the system's clockwise initiative is on, and says so once. An effect lasting "until the start of your next turn" can end early or late, because turns move. Whoever was on top before the reroll has their turn start and end once as the order changes, so an effect that ends at the start or end of their turn can end a turn early. |
+| Chaos | **Show Dice So Nice for Chaos rerolls** | off | An option, not a rule, so the Chaos switch leaves it alone: shows the 3D dice for every round's reroll. |
+| Deadly | **Death timers are always 1** | off | A PC at 0 HP has 1 round to live: nothing is rolled, and this beats every timer die and bonus (a Necromancer's d6, Gladiator training's +1). See [Dying and Death Timers](Dying-and-Death-Timers). |
+| Deadly | **Stabilizing is DC 18** | off | The Intelligence check to stabilize a dying PC is DC 18 instead of 15. A helper with a stabilize DC of their own keeps it: a Heath Witch-trained character still needs 12. |
+| Deadly | **Hidden death timers** | off | An option of the dying rule, not one of Deadly's, so the Deadly switch leaves it alone and it works without Deadly's rules. The GM's client rolls each death timer blind (a GM-only roll), and the rounds left are whispered to the GM. Players see *Dying* on the strip with no count. The count is still in the character's data, so this hides it from the table, not from a player who opens the console. |
+| Fatality | **Characters die at 0 HP** | off | There is no dying: a PC reduced to 0 HP by damage or a sheet edit gets the dead status and is marked defeated, and its turn is skipped. A Parry that undoes the blow undoes the death too. |
+| Grinder | Shadowdark Extras' Grinder settings | off | Shown here when Shadowdark Extras has them (`shadowdark-extras.grinderMode`, and `grinderHitDice`, shown only while Grinder is on); its camping rest is where Grinder takes effect. Without them, the box says what is needed. |
+| Hunter | **XP for defeated monsters** | off | When a combat ends, every character in it gets XP (a dead one does not; a dying one does) for each monster still marked defeated or at 0 HP, leaving out friendly and hidden ones: half its level, rounded down, 1 for a level 1 monster, nothing for level 0. One Party XP card per combat, logged in Session Recap. Monsters killed outside a combat aren't counted, and **Delete Encounter** on the Crawl Bar throws the fight away and pays nothing. |
+| Momentum | the system's exploding damage setting | off | Shown here; it is the Shadowdark system's own setting. Advantage on repeating a failed action is granted at the table. |
+| Pulp | the system's Pulp Mode setting | off | Shown here; it is the Shadowdark system's own setting (no maximum on luck tokens). |
+| Pulp | **1d4 luck at the start of each session** | off | Choosing **Start New Session** in Session Recap's prompt when a crawl starts sets each player's character to 1d4 luck tokens (Continue Session doesn't), as the system's own luck macro does, and posts one card with the rolls. |
+| Pulp | **Spend luck to turn a hit into a critical hit** | off | Once an attack card shows a hit, its owner gets a **Luck: critical hit** button. Damage already on the card keeps its dice and gains what a critical hit adds; damage not rolled yet is rolled once as a critical hit. Costs one luck token. |
+| Pulp | **Spend luck to make the GM reroll** | off | A player whose character has luck gets a **Luck: force a reroll** button on a GM's roll they can see (not blind, not whispered to others): a Shadowdark roll card, or a plain roll showing just its total, never initiative. The roll is redone on the same card, which names who forced it; an attack's damage follows the new result. Costs one luck token, logged in Session Recap. |
+| Hard Luck | **No luck rerolls on critical failures** | off | Luck tokens can't reroll a critical failure, by the system's own rule, so an effect that widens the failure range counts too. Damage rerolls and the GM's own rerolls are never refused. Before the Modes of Play window it sat under PC Automation and was on by default. |
+| Hard Luck | **No luck rerolls with luck-granting effects** | off | Luck can't reroll a roll made with Bless, a Bard's Inspire, Trance or a Seer's Omen, whatever the result. Matched by the spell's or ability's name; a spell cast from a scroll or wand counts. Only the chat card's reroll can be checked: luck spent from the crawl strip or Shadowdark Extras isn't tied to a roll. |
+
+### Movement
+
+| Setting | Default | What it does |
+|---|---|---|
+| **Combat movement default (ft)** | `30` | Default movement budget per combatant turn. Rulers turn red past this from turn start. |
+| **Out-of-combat movement budget (ft)** | `90` | Default budget per crawl round. Resets on **Next Round**. |
+| **Enforce out-of-combat movement budget** | **off** | On: refuses moves exceeding crawl budget. Off: flags red, but allows move. |
+| **Enforce combat movement budget** | **off** | On: refuses combat moves past remaining movement. Off relies on player honesty. |
+| **Lock movement out of turn** | **off** | Restricts player moves to active turns (in combat or ordered crawl). GMs and unrostered tokens are never locked. |
+
+See [Movement Budgets](Movement-Budgets).
+
+### Crawl Strip
+
+| Setting | Default | What it does |
+|---|---|---|
+| **Game Master avatar** | `assets/gm-avatar.jpg` (bundled) | Portrait on the Game Master card in the crawl strip. Blank shows a plain cowled icon; click the card's portrait in the strip to change it. |
+| **Warn when shadowdark-crawl-helper is enabled** | on | Non-blocking notice at world load if Crawl Helper is active. |
+
+### Overland
+
+| Setting | Default | What it does |
+|---|---|---|
+| **Weather rule** | Western Reaches | How the crawl bar's **Weather** rolls during overland travel. *Western Reaches*: a d6 each day, where 1 is stormy until the next dawn and 6 is excellent and gives the next roll advantage. *Core rules*: a 1 is a storm lasting 1d4 days, with no roll while it lasts. |
+
+See [Crawl Strip and Crawl Bar](Crawl-Strip-and-Crawl-Bar#overland-travel).
+
+### Loot & XP
+
+| Setting | Default | What it does |
+|---|---|---|
+| **Loot drops on combat end** | off | Defeated NPCs roll loot tables and post shared claim cards to chat. Overridden via NPC sheet header. |
+| **Loot drop mode** | `Per defeated NPC` | **Per defeated NPC**: each rolls separately. **Per encounter**: one pooled roll at highest NPC level. |
+| **Loot drop chance (%)** | `50` | Drop percentage chance on combat end (mode-dependent). |
+| **Monster loot overrides** *(menu)* | — | GM-only list (**Review Monsters**) of every world NPC with its loot table and drop chance, editable inline. |
+| **Item Drops** | on | Allows dragging items from sheets onto the canvas as pickup tokens. |
+| **Treasure XP threshold — normal (gp)** | `10` | Loot worth at least this much is suggested as 1 XP when dragged into Party XP. Nothing is awarded automatically. |
+| **Treasure XP threshold — fabulous (gp)** | `150` | Loot worth at least this much is suggested as 3 XP in Party XP. Magic items count as fabulous regardless of value. |
+| **Magic item unique-feature chance (%)** | `100` | Percent chance generated magic items gain unique features. |
 
 ### Encounters
 
@@ -125,49 +207,17 @@ Two rules interactions are built in:
 | **Pause game on encounter** | on | Automatically pauses game when an encounter check hits. |
 | **Auto-roll active table on hit** | on | Draws from active encounter table automatically on a hit. |
 
-> **The encounter threshold is set on the Crawl Bar.** Right-click **Encounter**
-> on the bar to adjust it. See [Random Encounters](Random-Encounters).
+> **The encounter threshold and check frequency are set on the Crawl Bar.**
+> Right-click **Encounter** on the bar to adjust either. See
+> [Random Encounters](Random-Encounters).
 
-### Loot & XP
-
-| Setting | Default | What it does |
-|---|---|---|
-| **Loot drops on combat end** | off | Defeated NPCs roll loot tables and post shared claim cards to chat. Overridden via NPC sheet header. |
-| **Loot drop mode** | `Per defeated NPC` | **Per defeated NPC**: each rolls separately. **Per encounter**: one pooled roll at highest NPC level. |
-| **Loot drop chance (%)** | `50` | Drop percentage chance on combat end (mode-dependent). |
-| **Item Drops** | on | Allows dragging items from sheets onto the canvas as pickup tokens. |
-| **Treasure XP threshold — normal (gp)** | `10` | Minimum gold value for treasure to grant normal XP. |
-| **Treasure XP threshold — fabulous (gp)** | `150` | Minimum gold value for treasure to count as fabulous XP. |
-| **Magic item unique-feature chance (%)** | `100` | Percent chance generated magic items gain unique features. |
-
-### Monster art
+### Rules data
 
 | Setting | Default | What it does |
 |---|---|---|
-| **Monster token-art source module** | `dnd-monster-manual` | Installed module ID providing token and portrait assets. Referenced directly from disk without copying. |
+| **Rules data** *(menu)* | *(empty)* | GM-only window (**Edit Rules Data**) with the tables the Western Reaches books consult rather than roll: terrain costs and elevation, terrain types, hexes per day, hex visibility, climate by region and season, and carousing and recruiting limits. **Import from GM Guide** fills them from your own linked PDFs and shows anything it would replace first; every value can also be typed in. Nothing from the books ships, so every table starts empty, except that mountain counts as high elevation. Stored as the `rulesData` world setting and read by `game.shadowdarkEnhancer.rules`. |
 
-### Monsters
-
-| Setting | Default | What it does |
-|---|---|---|
-| **Monster level guidelines** *(menu)* | *(shipped table)* | GM-only editor (**Edit Guidelines Table**) defining baseline stats per level. Stored as a sparse diff. |
-
-See [Monster Level Guidelines](Monster-Level-Guidelines).
-
-### Character Builder
-
-| Setting | Default | What it does |
-|---|---|---|
-| **Ability roll method** | `3d6, Reroll if None ≥ 14` | GM-dictated method (3d6 down/assign/reroll, 4d6k3 down/assign, Standard Array, Point Buy). |
-| **Portrait/token art folders** | `assets/portraits, assets/ancestries` | Comma-separated paths for the Preview gallery. Proxied through GM; discovers datasheet manifests. |
-| **Animate dice (Dice So Nice)** | off | Plays 3D dice roll animations for builder rolls. Chat audit card posts either way. |
-| **Max Level-1 HP** | off | Sets Level-1 HP to maximum hit die + CON instead of rolling. |
-| **Fixed starting gold (gp)** | `0` | Flat starting gold amount. `0` rolls standard `2d6 × 5 gp`. |
-| **Extra gear** *(menu)* | *(empty)* | GM-only picker (**Manage Extra Gear**) adding custom items to the starting shop. |
-
-See [Character Builder](Character-Builder).
-
----
+See [Rules Data](Rules-Data).
 
 ## Settings edited elsewhere
 
@@ -179,17 +229,25 @@ main settings menu:
 | **Merchant Sell Ratio (%)** | `50` | Merchant Shop window |
 | **Merchant Shop Name** | `The Merchant` | Merchant Shop window |
 | **Encounter threshold** | `1` | Crawl Bar → right-click **Encounter** |
+| **Encounter check frequency** | `1` (every crawl round) | Crawl Bar → right-click **Encounter** → **Check Frequency** — counted from the last check, so a mid-crawl change applies from where you stand |
 | **Active encounter table** | *(none)* | Crawl Bar → drag table onto **Encounter** |
 | **Encounter sources** | `["world", "shadowdark.bestiary"]` | Scripting API (use `shadowdark.monsters` on 4.x) |
 | **Loot tier tables** | *(empty)* | Loot Generator → **Set up loot tables** |
 | **Loot picker tables** | *(empty)* | Loot Setup window |
 | **Magic forge table overrides** | *(empty)* | Magic Item Forge |
 | **Token art priority / overrides / picks** | *(empty)* | Monster Art manager |
+| **Hex map developer tools** (`hexMapsDevTools`, per client) | `false` | Script only; unlocks `game.shadowdarkEnhancer.hexMaps.compare` for the GM (see [Hex Maps](Hex-Maps)) |
 
 To update encounter sources via script:
 
 ```js
 game.settings.set("shadowdark-enhancer", "encounterSources", ["world", "shadowdark.monsters"]);
+```
+
+To enable the hex-map comparison check on your own client:
+
+```js
+game.settings.set("shadowdark-enhancer", "hexMapsDevTools", true);
 ```
 
 ---
@@ -201,6 +259,7 @@ Stored as world settings for persistence. **Do not edit these manually.**
 | Key | Holds |
 |---|---|
 | `crawlState` | Crawl state machine (mode, turn counter, roster, out-of-combat order) |
+| `overlandState` | Overland travel state (travel token, members, weather, the day's progress) |
 | `sessionRecap` | Live session recap log |
 | `sessionHistory` | Saved past session recaps |
 | `shopInventory` · `shopLog` · `savedShopConfigs` · `shopAvailableToPlayers` · `shopAvailabilityData` · `gambleOptions` · `shopDefaultApplied` | Merchant shop state and player permissions |

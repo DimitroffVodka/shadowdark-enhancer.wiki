@@ -27,7 +27,7 @@ supported books.
 
 ## Shapes
 
-**133 tables** currently carry a recipe. Each recipe specifies a shape kind:
+**158 tables** currently carry a recipe. Each recipe specifies a shape kind:
 
 | Kind | For |
 |---|---|
@@ -51,6 +51,31 @@ Attaching lines to the nearest number fails when multiple wrapped cells
 sit next to each other. The `banded` parser groups lines so each entry is
 centered on its die roll, matching how the page was typeset. It also parses
 bands (`2-4`, `14+`) accurately.
+
+### `prayer` — the eight deity generators, and what to paste
+
+A god's prayer page is not a list of prayers. It is a three-column sentence
+generator: you roll `3d6` — one d6 per column — and read the three cells as one
+prayer ("*Beneath Her verdant boughs, our strength shall never fail!*"). The
+importer commits it as a single table that rolls all three columns at once and
+posts the finished sentence, and the character sheet's prayer icon rolls it from
+the Deity heading.
+
+Two paste formats work:
+
+- **Grab text** from the linked PDF — the recommended route. It extracts in
+  layout mode, so the page's own column positions come through and each cell is
+  read exactly where it sits.
+- **A paste with each row on one line** — what you get copying out of a PDF
+  viewer. The three cells are rebuilt from the row itself (Detail 1 ends at the
+  first comma, Detail 3 begins after the last *shall*/*will*), and a `|` typed
+  between the cells is honored too. The table imports with a warning: check the
+  three cells of each row against the book before you commit.
+
+What cannot be read is a **column-major** copy — all six Detail 1 cells, then
+all six Detail 2, then all six Detail 3 — because nothing in the text says where
+one row ends. That paste is refused rather than committed half-read; re-copy the
+page row by row, or use **Grab text**.
 
 ### `suite` — one unlock, multiple tables
 
@@ -76,10 +101,72 @@ Some recipes include extra tuning options:
   - Pin `\"1\"` for tables requiring each row on a single line.
   - Pin `\"2mid\"` if column detection misplaces the gutter, forcing a midline
     split.
+  - Pin `\"2layout\"` for a page printing **two grids side by side** — it splits
+    at the gutter like `auto` *and* keeps each column's cell spacing like
+    `layout`. Every *Game Master's Guide* region spread needs it
+    (`ENCOUNTER ZONE` on the left, `ENCOUNTERS` on the right).
 
 All seven Core `d20 × 3-column` generator pages (*Tavern*, *Shop*, *Adventure*,
 *Adventuring Site Name*, *NPC Qualities*, *Party Name*, *Magic Item Idea*)
 pin `\"layout\"`.
+
+Every *Game Master's Guide to the Western Reaches* recipe pins its own
+`extractCols`, because that book's pages are more often wrong than right under
+the default. Its 104 rows cover the fifteen region spreads (rumors, the two
+grids, points of interest), the six two-page `d100` terrain spreads, the 21
+trainer benefit tables (read by [Regional Training](Regional-Training)),
+Tal-Yool Jungle, the City of Masks, the trouble generator, and *Caught in
+Danger!* (p. 33), the `d6` for a character still in an adventuring site when
+the session ends. The *Player's Guide*'s *Ancestry (Population)* `d100` (p. 14)
+imports too; the [Character Builder](Character-Builder) can roll it for a
+random ancestry.
+
+*Type of Trouble* (p. 49) prints a second roll inside every row, such as
+"Monster horde. 1d6: 1. … 6. …". When you create it, each of those rolls becomes
+its own table, named after the row (*Type of Trouble: Monster horde*) and
+filed beside it, on the die the row prints: a `d6` for eight types, a `d4`
+for *External faction* and *Power change*. Each row keeps its type and also
+points at its table, so one roll of *Type of Trouble* posts the type and a
+result from its sub-table. The preview shows the rows as printed, and any
+edits you make there carry into the sub-tables. Importing it again asks once,
+about *Type of Trouble* itself, and the ten tables follow your answer:
+**Replace** updates them all in place, **Create as copy** copies them all, and
+**Cancel** leaves everything as it was. A world that imported *Type of
+Trouble* before this change should import it again with **Replace**.
+
+### Importing the GM Guide's Master Hex Key (pp. 73–83)
+
+The Master Hex Key is **not** a roll table and has no manifest row. It is 270
+keyed hexes, and they belong on a hexcrawl journal rather than in a table:
+
+1. **Extract from PDF** → book *Western Reaches GM Guide*, pages `73-83`,
+   columns `layout` (`auto` returns garbage here).
+2. Set **Importing** to *Auto* and press **Parse** — the keyed rows are lifted
+   out before anything else sees the text.
+3. **Create** files them on the crawl entry, where the hex-map tagger reads
+   them.
+
+Pages 73–83 also print 24 Morzomotha hexes keyed `M###`, which are not on the
+numbered grid and do not come through; the page headers can parse as a small
+stray table, so check the preview before committing. Each region's own *local
+hexes* page is a subset of this same key — import the master key, not those.
+
+### Rules data tables
+
+The Western Reaches tables you look things up in rather than roll on (terrain
+costs, hexes per day, hex visibility, climate, carousing and recruiting limits)
+are **not** roll tables either, and have no manifest row or Manage-tree entry.
+They go to [Rules Data](Rules-Data), and its **Import from GM Guide** reads
+them with seven `reference` recipes (`RULES_TABLES` in `table-shapes.mjs`).
+
+A `reference` recipe is a caption, the number of cells in a row, and a pinned
+`extractCols`: `2layout` where the table sits in one column beside prose,
+`layout` for the two full-width tables. The parser takes the header line under
+the caption, then every following line that splits into exactly that many
+cells, and stops at the first that doesn't, so the prose or page number after a
+table never joins it. When a page prints the caption twice (a prose heading and
+the table), the one with a header under it wins. These recipes are not counted
+in the total above.
 
 ---
 

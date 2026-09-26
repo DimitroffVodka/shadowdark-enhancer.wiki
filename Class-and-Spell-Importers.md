@@ -54,6 +54,16 @@ ensure it has:
 Bare table names without standard conventions or explicit `@UUID` links will
 not resolve from the character sheet.
 
+### The Bard
+
+The **Bard** is an unlockable class from either the Western Reaches (pg 34) or
+Cursed Scroll 6 (pg 12) — import it from whichever book you own; the two print
+the same class. The system's own **Bard (Legacy)** is an
+older edition — different talent bands, *Presence* where this one has
+*Fascinate* — so it does not satisfy the unlock. Once you import the Bard, the
+[Character Builder](Character-Builder) hides **Bard (Legacy)** so the two
+never offer themselves side by side.
+
 ---
 
 ## The Spell Importer

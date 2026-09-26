@@ -48,8 +48,8 @@ itself when there are no active members to show.
 | **Next Round** | Advances round and refills movement budgets | — |
 | **Add Tokens** | Adds selected tokens to crawl roster | **Reset Initiative** (clears roll order) |
 | **Combat** | Starts a combat encounter from current state | — |
-| **Encounter** | Opens [Encounter Roller](Random-Encounters) | Encounter menu (check, threshold, table) |
-| **Forge & Loot** | Opens tools menu ([Forge & Loot](Forge-and-Loot), [Shop](Merchant-Shop), [XP](Party-XP), [Downtime](Downtime), [Renown](Renown)) | Same menu |
+| **Encounter** | Opens [Encounter Roller](Random-Encounters) | Encounter menu (check, threshold, frequency, table) |
+| **Forge & Loot** | Opens the tools menu: [Loot Generator](Loot-and-Treasure), [Magic Item Forge](Magic-Item-Forge), [Merchant Shop](Merchant-Shop), [Party XP](Party-XP), [Downtime](Downtime), [Pit Fighting](Pit-Fighting), [Regional Training](Regional-Training), [Renown](Renown), [Session Recap](Session-Recap) | Same menu |
 | **Importer** | Opens [Importer Hub](Importer-Hub) | — |
 | **Start / End** | Starts or ends the crawl session | — |
 
@@ -68,7 +68,7 @@ button** to set it as your active random encounter table.
 |---|---|
 | **Begin / End Encounter** | Starts or ends combat round structure |
 | **Add Tokens** | Adds selected tokens to combat tracker |
-| **Delete Encounter** | Deletes combat encounter without running end-of-combat flow |
+| **Delete Encounter** | Deletes the combat and throws the fight away: no Hunter XP, no loot drops, no Session Recap entry |
 
 In combat, the strip displays one card per combatant in initiative order:
 
@@ -78,8 +78,11 @@ In combat, the strip displays one card per combatant in initiative order:
   are removed from the strip automatically. They remain in the combat tracker so
   loot generators and session recaps can still count them. Healing an enemy
   above 0 HP returns its card.
-- **Downed PCs stay on the strip:** Player characters at 0 HP remain visible
-  with a skull badge.
+- **Downed PCs stay on the strip:** A player character at 0 HP shows a
+  **Dying** badge with its death timer (or **Stable**), and a dead one a skull.
+  See [Dying and Death Timers](Dying-and-Death-Timers).
+- **Dead PCs' turns are skipped:** A dead character keeps its card but no
+  longer takes a turn.
 - **Dead turns are skipped automatically:** When an enemy dies, the module
   skips their turn in the tracker automatically to keep combat moving.
 
@@ -106,7 +109,12 @@ who have not rolled yet**. Characters who already rolled are skipped.
 | **Visibility** | GM only. Players roll using their own card's d20 button. |
 | **When shown** | In crawl mode while at least one member still owes a roll. |
 | **When hidden** | Hides once all roster members have rolled. |
-| **Resetting** | Right-click **Add Tokens** on the bar (**Reset Initiative**) to clear rolls. |
+| **Resetting** | Click **Reset Initiative** (↺) at the bottom of the same column to clear rolls. Right-clicking **Add Tokens** on the bar does the same. |
+
+Once everyone has rolled, the GM's column also gets **Previous player's
+turn** (⏪) above the round number and **Next player's turn** (⏩) below it,
+like Previous Turn and Next Turn in combat. Stepping back past the top of the
+order steps the crawl round back too.
 
 ### The Crawl Order sidebar tab
 
@@ -125,11 +133,113 @@ Clicking a row selects that token; players get a pan-to control on their row.
 
 Differences from combat:
 
-- **Next round** advances the crawl round, rolls wandering encounter checks,
-  and refills movement budgets.
+- **Next round** advances the crawl round, rolls the wandering encounter check
+  when [Check Frequency](Random-Encounters#setting-the-frequency) says the
+  round is due, and refills movement budgets.
 - **Previous round** adjusts the round counter back without reverting rolls.
 
 ---
+
+## Overland travel
+
+On a tagged hex map the Crawl Bar also offers **Travel**. It starts overland
+travel instead of a crawl. Overland is being built in pieces (#192). So far it
+switches the mode, keeps the travel state, rolls the weather, charges each
+move of the travel token against the day's hexes, moving the clock with it,
+rolls the day's encounter checks as the clock reaches them, and ends the day
+with forage and camp.
+
+- **The travel bar.** While travelling on the hex map, everyone gets a slim
+  bar at the top centre, where the Crawl Strip sits during a crawl. It shows
+  the date and time, the sun (and when it sets) or the moon's phase, the
+  weather and the hexes left. Click it to open the details:
+  - a small sky with the sun or moon in its place;
+  - the season and climate, and the travel method;
+  - the day's budget;
+  - each member's rations, and who has foraged today, with a **Forage** button
+    on each character you own.
+
+  The GM also sees the day's check hours and results, and the Start day,
+  Weather, Make camp and End travel buttons. Players never see the check
+  hours. The bar hides during a combat, and on any scene that isn't a tagged
+  hex map.
+- **Which token travels.** The Shadowdark Extras party token, when exactly one
+  is on the map. Otherwise select the one token that travels before pressing
+  **Travel**.
+- **Who travels.** That party's members, or every player-owned character.
+- **While travelling** the Crawl Strip is off and the crawl's movement isn't
+  tracked. The bar shows **Overland**, today's weather once it's rolled, and the
+  hexes left, followed by **Start day**, **Weather** and **End travel**. A combat started while travelling takes over as usual and
+  hands back to travel when it ends.
+- **Weather** rolls today's weather and posts it to chat. It holds until the
+  next dawn, so pressing it again the same day only reminds you what it is.
+  With the Western Reaches rule (the default) a 1 is stormy and a 6 is
+  excellent, which gives the next day's roll advantage. With the core rule a 1
+  is a storm for 1d4 days, with no roll while it lasts. Pick the rule under
+  **Configure Settings → Shadowdark Enhancer → Overland**. A storm makes
+  normal terrain difficult, and a storm in a harsh climate stops travel
+  altogether.
+- **Start day** opens a travel day, and pressing **Travel** opens it for you
+  straight away. Pick walking, mounted or sailing, and a boat actor to sail
+  aboard. Tick **Push on** for half as many hexes again, at the same pace. The
+  weather is rolled first if today's hasn't been.
+- **Hexes today** sets the day's hexes. Leave it empty to use **Edit Rules
+  Data**'s hexes per day (the dialog lists them), or a boat's speed when you
+  sail aboard one. Until you've imported those rules from your GM Guide, type
+  the number in.
+- **Moving the travel token** costs each hex's terrain cost from the day's
+  hexes, and moves the world clock: a travel day is 8 hours, so walking costs
+  2 hours per point. Following a path from one path hex to the next costs 1.
+  A move the day can't pay for bounces, with a message saying why. To
+  reposition the token without spending anything, move it with the
+  **Displace** movement action.
+- **End travel** stops travelling but keeps where the party is and the day's
+  progress, so **Travel** later picks up where it left off.
+- **Start** still begins a crawl, for example when the party reaches a dungeon.
+  To travel again after a crawl, end the crawl first.
+
+- **Encounter checks.** Start day sets four check hours, whispered to you
+  alone: two by day between 06:00 and 17:00, and two at night between 18:00
+  and 05:00. The chance is 1 in 6, or 2 in 6 on a pushed day. When a move's
+  clock passes a check's hour, it's rolled at that hour on the table for the
+  party's hex, day or night columns and the moon included. A hit stops the
+  clock at that hour: run the encounter, then press **Continue** on the bar to
+  finish the rest of the move. The token can't move on until you do, except by
+  **Displace**. A check whose hour had passed before you started the day is
+  rolled at once.
+
+- **Forage** lets travelling characters look for food: tick who forages.
+  - Each character's player rolls INT: DC 12, or 18 in a harsh climate. When
+    the player isn't connected, you roll it.
+  - A success adds a ration to their Rations.
+  - Once a day, only after Start day, never on a pushed day, and nothing is
+    found in a storm in a harsh climate.
+  - A player can forage for their own character from a macro:
+    `game.shadowdarkEnhancer.overland.forage("<actor id>")`.
+- **Make camp** ends the day:
+  - Carried lights go out, keeping their time, as with the off-duty move.
+  - The clock runs to dawn, rolling the rest of the day's checks and the
+    night's. A hit stops the night until you press **Continue**.
+  - At dawn everyone eats a ration, or two after a harsh night. Anyone
+    without one takes 1 CON damage, and mounts eat what's left. When the
+    travel token is a Shadowdark Extras party that offers its camping rest
+    to Overland, that rest opens instead and does the rations.
+  - The next day's weather is rolled, and you press **Start day** when the
+    party sets out.
+- **The sky.** Outdoor scenes darken with the clock:
+  - Darkness is 0 by day. It deepens over the hour after sunset, to a night
+    that a full moon lightens, and lifts over the hour before sunrise.
+  - A storm shows as rain, or as a blizzard in a cold climate.
+  - The tagged hex map counts as outdoors and only darkens to a readable
+    tint. Any other scene joins in when you set **Follows the sky** to Yes in
+    its Scene Configuration, on the Environment tab; dungeons are left alone.
+  - A scene whose darkness is locked is left alone, and so is a weather effect
+    you picked yourself. No calendar module is needed.
+  - On the Isles of Andrik, the summer sun never sets and the winter night
+    never lifts.
+- **Deep tunnels.** When a season changes while the party's last hex is deep
+  tunnels, each member makes a DC 12 CHA check (their player rolls), and a
+  failure costs 1d4 CHA. That happens whether or not they're travelling.
 
 ## The party cards
 
@@ -142,20 +252,25 @@ Each card displays live actor data:
 | **Portrait & name** | Drawn from the actor document |
 | **HP bar** | Current/Max HP with color bands (Green >75%, Yellow ≤75%, Orange ≤50%, Red ≤25%, Black ≤0) |
 | **AC** | Displayed as `AC n` |
-| **Luck pill** | PCs only. Left-click to spend. Right-click (GM) to grant. Click another PC's pill to gift Luck. |
+| **Luck pill** | PCs only. On your own PC: left-click spends a token, right-click adds one (the GM can do both on any PC). On another player's PC: left- or right-click gives them one of yours. Each posts a chat card. |
 | **Movement pill** | `remaining / budget ft`. Turns red when over budget. |
 | **Active effects** | Icons for current effects with hover tooltips for duration |
 | **Light source** | PC cards: click to toggle character light source |
 | **Initiative** | d20 button when unrolled; badge showing result once rolled |
 | **Current turn** | Active combatant card is outlined in accent color; others dim |
-| **Skull** | Marks a downed PC (0 HP) |
+| **Dying badge** | A PC at 0 HP: **Dying** with the rounds left (no count for players under hidden timers) or **Stable**. Click it to stabilize with your selected character, or, as GM, for the dying buttons |
+| **Skull** | Marks a dead PC, or a defeated combatant |
 | **Eye-slash** | Marks a combatant hidden from players |
+
+Players see only the HP bar on a hostile NPC's card: no HP numbers, no AC, and
+no movement pill. The same applies to an NPC whose token disposition is
+**Secret**. The GM always sees the full card.
 
 ### The GM card
 
 The strip includes a **Game Master** card. Click its portrait to open a file
-picker and set your avatar, or configure it under **Configure Settings → Game
-Master avatar**.
+picker and set your avatar, or configure it under **Configure Settings → Shadowdark Enhancer → Crawl Strip →
+Game Master avatar**.
 
 ### The Merchant Shop button
 

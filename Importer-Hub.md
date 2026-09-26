@@ -39,7 +39,23 @@ correct parsing recipe, enriches internal `@UUID` links, assigns curated
 icons, and files documents into organized world compendiums.
 
 - **Content printed across books** (such as spells reprinted in *Western
-  Reaches*) can be imported from whichever PDF you own.
+  Reaches*) can be imported from whichever PDF you own. A reprint is one row,
+  not two: it shows the page in each book that prints it, grabs from whichever
+  book you have linked, and counts as imported no matter which one you used.
+  A table you imported from *Cursed Scroll 1* already satisfies the GM Guide's
+  row for it, and a monster imported from either book satisfies both
+  bestiaries. A monster the GM Guide reprints also keeps the creature type
+  already reviewed under the *Cursed Scroll* that printed it first, and its
+  token art (see [Monster Token Art](Monster-Token-Art)), when every book
+  agrees.
+- **Only genuine reprints are linked, and only after checking.** Where two
+  books print the same table under the same name but changed the text, they
+  stay separate rows: the *Cursed Scroll 6* and *Western Reaches* carousing
+  tables are re-skinned for their setting ("the Duke" becomes "a noble"), and
+  the Player's Guide rewrote three of the Pit Fighter's five talents. The GM
+  Guide's Djurum rumors ARE linked to *Cursed Scroll 2*'s, but only three of
+  the ten lines survived the rewrite — importing from the zine gives you the
+  older list.
 - **Content the base Shadowdark system already ships** (core spells, basic
   bestiary, core gear) is skipped so you never get duplicates.
 
@@ -142,6 +158,29 @@ tables in sequence).
   standard item import shares a name with an existing generated monster spell,
   *Replace* is automatically downgraded to *Keep both* with an explanatory
   warning.
+- **Hex keys:** A pasted hex key (numbered entries such as `1403 Thornmere`,
+  three or more in a run) shows a **Hex key** strip with its own **Create hex
+  pages** button. It files one journal page per hex into the Journals pack
+  under your source, inside a journal entry named after the crawl. The name is
+  prefilled from the heading above the first hex; edit it before committing.
+  References to other hexes in the same paste (`hex 1403`, `(1403)`) become
+  links. Re-pasting the same crawl updates its pages in place and never deletes
+  pages that are missing from the new paste. Hex keys are not part of Commit
+  All.
+- **Keyed summary table:** The keyed-location table some books print ahead of
+  the entries (one line per hex: number, region, terrain, name) is recognised
+  in the same paste or on its own. Its rows are kept out of the page parser and
+  filed on the crawl's journal entry at commit, where they carry each hex's
+  region, terrain and settlement size. When grabbing that table from a PDF,
+  pick **Single column** in the extractor: **Auto-detect** sees the wide table
+  as two columns and separates the names from their rows.
+- **Hex crawl hand-off:** After a hex-key commit the hub shows **Hex pages
+  filed** with a **Download dataset** button, or **Send to Extras** when
+  Shadowdark Extras exposes its hexcrawl builder. Either way the module builds
+  one dataset from the filed pages and keyed rows: the keyed hexes with their
+  descriptions, terrain regions, and river and road hex lists, using published
+  hex numbers only. The download is a JSON file built from your own book text;
+  nothing ships with the module.
 
 ---
 
@@ -171,8 +210,29 @@ A collapsible panel comparing what each supported book contains against what is
 currently in your world packs.
 
 - Filter by **All**, **Still locked**, or **Imported**.
+- **New (N)** appears after a module update that added content you can import —
+  a new book, a bestiary, more roll-table rows. The update is compared against
+  the library this world last saw, so only rows that are genuinely new *and*
+  not yet in your packs are counted; each one also carries a small **new** tag
+  in the tree. The single active GM is asked at world load whether they want to
+  see them — **Show me** opens the Hub with the **New** filter already applied,
+  **Not now** leaves the rows tagged for whenever you come back. You are asked
+  once per module version, so dismissing it costs you nothing.
+  A world importing for the first time is told nothing: with no
+  earlier library to compare against, everything would be "new". Rows drop off
+  the list as you import them, and the list is replaced by the next update's.
+- **Search…** narrows the tree to rows whose name, book, or page cite matches
+  what you type, and opens the folders holding them so the hits are visible
+  without clicking. A folder's own name matches too, so searching *Ancestries*
+  returns that whole branch. The filter still applies alongside the search;
+  clear the box to get the full tree back.
 - Every missing row has an **Import** button that pre-seeds the paste box with
   the correct book, type, and title.
+- An imported Western Reaches patron whose Patron Item has no description yet
+  (imported before 0.17.2) shows **Fill description**, and its folder shows
+  **Fill all N descriptions**. Both read the patron's page from your linked
+  Western Reaches PDF; a description you wrote by hand is left alone. The
+  buttons disappear once the descriptions are filled.
 - The **Downtime** node tracks unlocked book tables in world settings, displaying
   `Unlocked (25/25)`, `Partial`, or `Locked`.
 
@@ -182,13 +242,77 @@ currently in your world packs.
 
 ![The Tools dropdown](https://raw.githubusercontent.com/DimitroffVodka/shadowdark-enhancer/master/docs/wiki/images/tools-dropdown.png)
 
+**Hex map from image** takes a map image, finds its hex grid on its own, creates the aligned scene and opens the tagger on it ([Hex Maps](Hex-Maps)).
+
+**Hex tagger** opens the [Hex Tagger](Hex-Maps) for the active scene: a contact sheet over your hex-map image where you tag terrain and features (river, path, coast), then hand the result to Shadowdark Extras or download it.
+
+**Key locations** reads a book's whole hex key out of your own PDF in one pass.
+Pick the book and it walks the regions, filing each one as its own journal
+entry with a page per keyed hex — the full write-up, not the summary line — and
+the region's summary table on the entry for the map notes and the dataset. The
+Game Master's Guide to the Western Reaches files 270 keyed hexes across 15
+regions this way. Run it again whenever you like: pages are matched by their
+hex number and updated in place, never duplicated.
+
+**Chapter to journal** turns a range of pages from a linked PDF into one
+journal you can read at the table. Pick the book, type the printed pages
+(`16-27`) and a name, then press **Preview**. You'll see the page names and a
+sample of each before anything is written. Press **Create** to file the journal
+in the Journals pack, in the book's folder.
+
+- **Pages** are split at the book's ALL-CAPS headings. Lines are rejoined into
+  paragraphs, words broken across lines are mended, and page numbers are
+  dropped. So is a short title line (four words or fewer) printed straight
+  after a page number, which is where a page's big title lands; the preview
+  lists every line it left out that way, so you can spot one that was prose.
+- **The preset** *Western Reaches GM Guide: the City-States* does it in one
+  click. That chapter prints a city's name as a large title rather than a
+  heading, so the preset gives each city-state its own page (City of Masks,
+  Alkesh, Stonehall, the Kyzian Tribes, Lydonia) plus the introduction before
+  them. The headings inside each city (Overview, History, Factions…) become
+  sub-headings.
+- **The preset** *Cursed Scroll 6: the City of Masks holidays* files pp. 46–47
+  as *City of Masks Holidays*, one page per holiday (Lastmoon, Maytide, the
+  Night of St. Anton, the Duke's Ball). The book's introduction to the spread
+  is left out. Once they're imported, Shadowdark Extras' carousing window can
+  apply each holiday's carousing effects and garb questions on its day in the
+  City of Masks (the module's `holidays` API; see *API.md*). Maytide falls on
+  May 1, the Duke's Ball on June 21 and the Night of St. Anton on September 22,
+  read from the world calendar. Lastmoon falls on the day of the year's last
+  full moon (see [Time](Random-Encounters#time)).
+- **Key locations:** a page whose name matches an imported key location links
+  to that hex's page, and the hex page links back. If the crawl has been
+  pinned on a scene, the link goes to the world copy of the page, so its
+  **Jump to Pin** works. Import the key locations first to get these links.
+  Importing the key locations again rewrites their hex pages and drops the
+  "See also" line; running the chapter import again puts it back.
+- **Running it again** on the same book and range updates the journal in
+  place. Pages you added yourself are left alone, but the pages it imported
+  are rewritten from the book, so **your edits to those pages are lost**. Keep
+  your notes on a page of your own. A preset and a free range over the same
+  pages are separate journals.
+- **Column warnings:** if the column split was uncertain on a page, the
+  preview lists it by printed page number, so you know which pages to check
+  against the book.
+- **What it can't see:** paragraph breaks are worked out from the text, since
+  a PDF doesn't mark them. A paragraph whose last line runs almost the full
+  column width can merge into the next one. A table inside the range comes
+  out as running text.
+- Who can read the journal is up to you, through normal journal ownership.
+
 Open the **Tools** dropdown to manage PDFs and world backups:
 
 ### Source PDFs
 
 ![The Source PDFs library](https://raw.githubusercontent.com/DimitroffVodka/shadowdark-enhancer/master/docs/wiki/images/source-pdf.png)
 
-Register uploaded PDF files for Core, Western Reaches, and Cursed Scrolls 1–6.
+Register uploaded PDF files for Core, both Western Reaches guides, and Cursed
+Scrolls 1–6.
+
+The **Game Master's Guide to the Western Reaches** is its own book row, separate
+from the Player's Guide, because it is its own PDF. Its printed page numbers
+match its PDF pages, and either printing works — the standard one or the
+"Horizontal Pages" edition, which marks 39 of its pages as rotated.
 
 - **Deep links:** Import buttons jump directly to cited book pages in Foundry's
   PDF viewer.
@@ -196,7 +320,22 @@ Register uploaded PDF files for Core, Western Reaches, and Cursed Scrolls 1–6.
   bundled PDF.js.
 - **Custom & homebrew books:** Select **➕ Another book…** to register
   third-party supplements or adventure modules.
-- All PDF files remain local to your world on your server.
+- **One copy serves every world.** **Upload & link** stores the book in
+  `Data/assets/` on your server under its standard filename, and every world
+  there links it on its own (the row reads "default path"). Files you place
+  in that folder yourself under the same names work the same way. Hosts that
+  keep uploads in an asset library (The Forge, S3) put the file there instead.
+  Nothing is sent anywhere else.
+- **Link a file on the server** links a PDF that is already on the server
+  instead of uploading one — the route to use when your host refuses a
+  book-sized upload as "too large" (see
+  [Troubleshooting](Troubleshooting#uploading-a-book-pdf-is-rejected-as-too-large)).
+  Put the file in your Foundry data folder by any route you like, press the
+  button and pick it.
+- **A link is only as good as the file behind it.** Every linked book is
+  checked when the library opens, so one whose file has moved or was never
+  written reads as missing rather than linked. Books in a host's asset library
+  (The Forge, S3) are taken on trust — the browser cannot check them.
 
 ### Bundle export / import
 
@@ -229,9 +368,10 @@ Re-import it. Both gear and spell descriptions used to run past their own entry
 it, which could be several pages of tables. Both are fixed, so a fresh import
 of the same pages gives you clean text.
 
-**Import everything imported nothing.**  
-Confirm that your book PDFs are registered under **Tools → Source PDFs**. Check
-the report's *Import these by hand* section for entries requiring manual pastes.
+**Import everything is missing, or its number is lower than the locked count.**  
+It only counts rows whose book has a linked PDF and a page citation. Link the
+book under **Tools → Source PDFs** and those rows join the count. The report's
+*Import these by hand* section lists the rest.
 
 **Re-importing created duplicate documents.**  
 Check the conflict dialog selection. The default *Rename newcomer* creates a
