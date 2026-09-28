@@ -29,6 +29,7 @@ Tools you run during an active game session.
 
 | Page | What it covers |
 |---|---|
+| [Clock and Calendar](Clock-and-Calendar) | The date, time and sky at the top of the screen; steps, jumps and dates for the GM; the month with its moons and holidays |
 | [Crawl Strip & Crawl Bar](Crawl-Strip-and-Crawl-Bar) | Party HP, movement, and Luck at a glance, marching order, crawl rounds, combat HUD |
 | [Dying and Death Timers](Dying-and-Death-Timers) | 0 HP, the death timer and the rise roll, stabilizing, Deadly and Fatality, class and training modifiers |
 | [Modes of Play](Modes-of-Play) | The core rulebook's optional modes and Hard Luck, one switch per rule: Blitz, Chaos, Hunter, Pulp and the rest |
@@ -38,6 +39,8 @@ Tools you run during an active game session.
 | [Merchant Shop](Merchant-Shop) | A live shop window for the whole party, buying and selling against `system.coins` |
 | [Party XP](Party-XP) | Whole-party XP awards and Shadowdark treasure-XP rules |
 | [Quest Log](Quest-Log) | Quests from rumors, troubles, trainer tasks and the GM: statuses, objectives, rewards paid once, readable by players |
+| [Rumors](Rumors) | Give rumors from the Western Reaches tables, never twice, into a Rumors Heard journal players can read |
+| [Trouble Tracker](Trouble-Tracker) | The weekly trouble check, a named settlement, and a countdown on the world clock (Western Reaches GM Guide) |
 | [Downtime](Downtime) | Between-crawl activities, the DC step-down ladder, per-attempt costs from your books |
 | [Regional Training](Regional-Training) | The Western Reaches' 21 trainers: tasks, the d4 benefit roll, each benefit once, landed on the sheet as a Talent |
 | [Renown](Renown) | The fame track, its four bands, reaction-roll bonuses, awarding and docking points |
