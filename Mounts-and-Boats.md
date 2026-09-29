@@ -3,7 +3,8 @@
 [← Wiki home](Home)
 
 Two Actor sub-types with dedicated sheets, for *Western Reaches* mounts,
-warband units, boats, and siege vehicles.
+boats, and siege vehicles. Warband units have their own: see
+[Warbands](Warbands).
 
 ![The Boat sheet](https://raw.githubusercontent.com/DimitroffVodka/shadowdark-enhancer/master/docs/wiki/images/boat-sheet.png)
 

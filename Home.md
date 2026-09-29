@@ -72,6 +72,7 @@ Tools you use in prep between sessions.
 |---|---|
 | [Character Builder](Character-Builder) | Guided, ordered level-1 character creation wizard with token art gallery |
 | [Export to PDF](Export-to-PDF) | Fill and download official Shadowdark character sheet PDFs directly from an actor |
+| [Warbands](Warbands) | The warband unit actor type: a commander's allowance, upgrades, and making a warband from a creature |
 | [Mounts & Boats](Mounts-and-Boats) | Dedicated Mount and Boat actor types and sheets for Western Reaches travel |
 
 ## Reference
