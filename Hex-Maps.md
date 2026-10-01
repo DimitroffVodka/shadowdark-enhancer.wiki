@@ -124,9 +124,24 @@ file, and the module does the setup itself:
    itself and says so: when all four sit on a printed hex there is nothing
    to do but **Create scene**, and when one does not it names the corner so
    you can compare the crop and fix a count that is off by one.
+   When the blue is on the wrong hexes, or no grid was found at all,
+   press **Set the corners by hand**. Fill in the boxes (columns × rows,
+   which columns sit lower, and whether the lowered columns end one row
+   short), click the middle of the top-left hex on the print, then the middle
+   of the bottom-right hex (the last column, its last row). The pitches follow
+   from those two points and the counts. Click the middle of the hex in the
+   top-left or bottom-right corner picture to nudge it; the other two pictures
+   are the check. Changing a box re-fits the grid; if the counts cannot make a
+   grid between the two corners, the window says so and **Create scene** stays
+   off until they do.
 3. It copies the image into the world's `hex-maps` folder, creates a scene
    whose hex grid sits on the print (the image is stretched to Foundry's hex
-   proportions, so a print with tall hexes lands on a regular grid), stores
+   proportions, so a print with tall hexes lands on a regular grid; a print
+   whose first row is full hexes starts one row of cells below the scene's top
+   edge, because Foundry cuts every other column's first row in half there;
+   the exception is a print Shadowdark Extras can take as it stands, odd
+   columns lowered and numbered from 0000 or 0101, whose first hex stays on
+   the scene's top-left cell because Extras numbers a map from there), stores
    the anchor and map size, then opens the Hex Tagger on it, samples the
    cells and shows the **legend** (next section). Name the pictures and the
    map is tagged.
@@ -136,8 +151,10 @@ hand-calibrated geometry in about five seconds on a laptop. Its lowered
 columns end one row short of the others (the frame cuts the first row of the
 raised columns in half, and the last half cells of the lowered ones hold the
 printed column labels); the detector reports that and the tagger skips those
-cells. Prints with a faint or hand-drawn grid get a message instead; those
-are set up the old way below.
+cells. A print whose grid the detector gets wrong or cannot find (a faint or
+hand-drawn grid, or heavy glyph texture that drowns the outlines) is set up
+in the same window with **Set the corners by hand**; the old way below still
+works for anything else.
 
 ## A whole book's key locations
 
@@ -158,6 +175,64 @@ The **Game Master's Guide to the Western Reaches** files 270 keyed hexes across
 15 regions. Morzomotha is not among them: the book keys that underworld level
 M010, M1004 and so on, which are not coordinates on the surface map, so there
 is nowhere to pin them — paste that chapter by hand if you want its pages.
+
+**The Cursed Scrolls** are offered in the same list. Cursed Scrolls 1 to 5 each
+come with a miniature hexcrawl, and picking one files it as one journal entry
+named for its map and book, with a page per keyed hex, exactly as above:
+
+| Book | Filed as | Keyed hexes | Key pages |
+|---|---|---|---|
+| Cursed Scroll 1: Diablerie | The Gloaming (Cursed Scroll 1) | 25 | 40-44 |
+| Cursed Scroll 2: Red Sands | The Djurum (Cursed Scroll 2) | 22 | 33-38 |
+| Cursed Scroll 3: Midnight Sun | Isles of Andrik (Cursed Scroll 3) | 15 | 39-42 |
+| Cursed Scroll 4: River of Night | The Black River (Cursed Scroll 4) | 36 | 30-39 |
+| Cursed Scroll 5: Dwellers in the Deep | Morzomotha (Cursed Scroll 5) | 23 | 27-32 |
+
+A Cursed Scroll prints only the write-ups, no summary table, so its entry has
+pages and no terrain rows. The book is in the title on purpose: the GM Guide
+has a "The Gloaming" too, and the [Hex Tagger](#keyed-locations-on-the-map)'s
+hex-key picker lists crawls by name. Cursed Scroll 6 (City of Masks) numbers the
+locations of a city, not hexes, so it is not offered here; its districts, and the
+dungeons and sites of every Cursed Scroll, come in through
+[Adventures](Importer-Hub#tools-menu-source-pdfs) instead.
+
+**Their rumors and encounter tables** import from the same books, and so do the
+tables of every adventure site in them: the Hideous Halls of Mugdulblub, the
+Fortress of the Burning Brothers' iron fortress and mines, the Sea Wolf King's caves,
+the Black River's eight sites, the Ghoulish Library of Leng, and the City of Masks.
+That is 48 tables (90 once each grid is split into its columns), one row each under
+**Roll Tables → Cursed Scroll N** in the Importer Hub's Manage tree, and **Import all**
+on a book's folder files them. A map's tables carry the same region name as its key
+locations, so a hex on a Cursed Scroll map finds its own encounter zone: the
+Gloaming's is filed as **The Gloaming (Cursed Scroll 1) Encounter Zone: Forest**, apart
+from the GM Guide's **The Gloaming**, which keeps its own tables.
+
+**Numbering the map to match.** Their hex numbers are the map's: three or four
+digits, column then row. When you make the scene with **Hex map from image**, set
+**Top-left hex is number** so the numbers agree. For The Gloaming, The Djurum and
+the Isles of Andrik it is **0001** (columns count from 0, rows from 1); on all 62
+keyed hexes of those three books, each number lands on the hex the map outlines.
+The Black River and Morzomotha work the same way, but their maps are filled with
+black and the grid finder can't read them: use **Set the corners by hand**, and
+choose the top-left number so a keyed hex you can recognise carries its own page's
+number (the Black River's key starts at column 0 and row 1; Morzomotha's at row 0).
+The Black River map comes in a north and a south half; the south half's rows
+continue from the north's (row 12 on).
+
+If you left the dialog on 0000 and the numbers are off by a row or a column,
+you do not have to start over: open the scene in the Hex Tagger, **More**, type
+the right number into **Anchor hex** and press **Apply**. Every hex follows it.
+Tags, regions, corrections and tile art already made are filed by number, so if there are
+any it asks first. To check, turn on **Show tags** in the tagger and hover a hex:
+its number is the first thing in the label.
+
+The numbers you type here are the ones Shadowdark Extras' **Map Coordinates**
+toggle is meant to write on the map. The tagger hands them over through
+`hexMaps.numberAt` (see the API page), so the two cannot disagree. An Extras that
+does not read it yet guesses instead, from the map's shape (it counts the
+left-most column as a cropped edge), and on a print whose first column is full
+hexes it reads one column off. If the two disagree, the tagger's number is the
+one the hex pages and pins use.
 
 Running it again is safe and is how you pick up a parser improvement: pages are
 matched by the hex number on their flag and updated where they sit, so your own
@@ -258,6 +333,22 @@ by the classifier, so the cards have no boxes for them. Use *village*, *town*,
 glyph often gets two or three cards (a slightly different print position);
 name each. Leave a card you can't name on **(skip)**, and it goes to the
 classifier.
+
+Each picture is labelled with its hex number, and clicking one takes the map
+to that hex and marks it, for you alone (a ping would show the players where
+you are looking). A card of pictures you cannot place on the map is a card
+you cannot judge.
+
+**Terrains on this map** sits above the cards, open until you use it. The
+choices in every dropdown come from one printed list written for the Western
+Reaches (arctic sea, volcano, lava, jungle...), which a hand-drawn map with a
+forest, a lake and a river does not need. Tick the terrains this map has and
+the legend, the review sheets and the brush offer only those, plus the
+settlement sizes and *keyed location*. A terrain that is not on the list
+(hills, marsh) goes in through the box below as a word of your own. Nothing is
+ticked to begin with, which means every terrain is offered; a hex already
+tagged with a terrain you then untick stays selectable as an *other…* word,
+so no tag is lost. The ticks are saved with the map.
 
 When a card's pictures show different things, choose **these are not all the
 same**. The card opens there and then with eight of its hexes, spread across
@@ -441,6 +532,15 @@ time is the wrong shape for that. **Brush** in the tagger's header (or
 terrain once, tick river, path or coast if the hexes have them, then click or
 drag across the wrong hexes on the map. They take what the brush says.
 
+The brush needs a numbered map and nothing else: it is there from the first
+moment, before a single hex is tagged. On a map the classifier reads badly (a
+hand-drawn one, where the hexes are not stamped alike) skip Legend and Classify
+and paint the whole map by hand, a terrain at a time; the terrains it offers are
+the ones ticked in **Terrains on this map**. **Show tags** is there too, and
+hovering a hex with it on gives the hex's number first. What you paint is saved
+as you go, and the tagger takes it in: the counts in its header follow, and
+pressing Apply or answering a sheet does not put an older copy back over it.
+
 The brush also **confirms**. A hex that already says what the brush says still
 takes the stroke when the classifier is the one who said it: it becomes yours,
 leaves the review queue, and is recorded as a confirmation. So a patch the
@@ -467,8 +567,11 @@ Western Reaches print that top half-row is where the column labels (000, 200,
 400 …) are printed — margin, with no terrain in it at all.
 
 The module does not number those cells. **Hex map from image** sets it when it
-finds the lowered columns ending exactly one row short, which is that same
-clip seen from the other end. If your print's first row really is map, untick
+finds the lowered columns ending exactly one row short and the raised columns'
+first row cut to a half cell, which is that same clip seen from both ends. A
+print of full hexes with a jagged top and bottom edge has its lowered columns
+one row short too, but nothing is cut, so its first row is numbered. If your
+print's first row really is map and the box is ticked, untick
 **top row is frame** under **More** and press **Apply**; if a map you already
 tagged is asking you to tag its margin, tick it there instead — the cells stop
 being numbered and any tags they picked up are dropped, which the message

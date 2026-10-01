@@ -183,7 +183,7 @@ See [Movement Budgets](Movement-Budgets).
 
 | Setting | Default | What it does |
 |---|---|---|
-| **Clock bar** | Everyone | Who sees the date, time and sky at the top of the screen: *Everyone*, *GM only* or *Off*. It hides during a combat whatever this says. See [Clock and Calendar](Clock-and-Calendar). |
+| **Clock bar** | Everyone | Who sees the date, time and sky at the top of the screen: *Everyone*, *GM only* or *Off*. It shows on hex maps only, and hides during a combat, whatever this says. See [Clock and Calendar](Clock-and-Calendar). |
 | **Weather rule** | Western Reaches | How the crawl bar's **Weather** rolls during overland travel. *Western Reaches*: a d6 each day, where 1 is stormy until the next dawn and 6 is excellent and gives the next roll advantage. *Core rules*: a 1 is a storm lasting 1d4 days, with no roll while it lasts. |
 | **Travel encounter chance (in 6)** | `1` (the book's) | A travel encounter check hits on this or less on a d6, 1 to 5; a pushed day adds one. Read at each roll, so a new chance counts from the next check. Also set from the Travel panel's Encounters step (**Adjust**). |
 | **Travel encounter checks by day** | `2` (the book's) | How many checks a travel day rolls between 06:00 and 17:00, 0 to 4. A new number starts at the next Start day. Also set from **Adjust**. |
@@ -196,7 +196,7 @@ See [Crawl Strip and Crawl Bar](Crawl-Strip-and-Crawl-Bar#overland-travel).
 
 | Setting | Default | What it does |
 |---|---|---|
-| **Loot drops on combat end** | off | Defeated NPCs roll loot tables and post shared claim cards to chat. Overridden via NPC sheet header. |
+| **Loot drops on combat end** | off | Defeated NPCs roll loot tables and post shared claim cards to chat. Overridden per NPC: right-click it in the Actors sidebar and pick Loot. |
 | **Loot drop mode** | `Per defeated NPC` | **Per defeated NPC**: each rolls separately. **Per encounter**: one pooled roll at highest NPC level. |
 | **Loot drop chance (%)** | `50` | Drop percentage chance on combat end (mode-dependent). |
 | **Monster loot overrides** *(menu)* | — | GM-only list (**Review Monsters**) of every world NPC with its loot table and drop chance, editable inline. |
@@ -221,9 +221,12 @@ See [Crawl Strip and Crawl Bar](Crawl-Strip-and-Crawl-Bar#overland-travel).
 
 | Setting | Default | What it does |
 |---|---|---|
-| **Rules data** *(menu)* | *(empty)* | GM-only window (**Edit Rules Data**) with the tables the Western Reaches books consult rather than roll: terrain costs and elevation, terrain types, hexes per day, hex visibility, climate by region and season, and carousing and recruiting limits. **Import from GM Guide** fills them from your own linked PDFs and shows anything it would replace first; every value can also be typed in. Nothing from the books ships, so every table starts empty, except that mountain counts as high elevation. Stored as the `rulesData` world setting and read by `game.shadowdarkEnhancer.rules`. |
+| **Rules data** *(menu)* | *(empty)* | GM-only window (**Edit Rules Data**) with the tables the Western Reaches books consult rather than roll: terrain costs and elevation, terrain types, hexes per day, hex visibility, climate by region and season, and carousing and recruiting limits. The same tables are a step of the Importer Hub. **Import from GM Guide** fills them from your own linked PDFs and shows anything it would replace first; every value can also be typed in. Nothing from the books ships, so every table starts empty, except that mountain counts as high elevation. Stored as the `rulesData` world setting and read by `game.shadowdarkEnhancer.rules`. |
 
-See [Rules Data](Rules-Data).
+The window keeps one **default** ruleset (the Western Reaches', the `rulesData`
+world setting) and any number of others for other maps (the `rulesSets` world
+setting, not shown in the settings menu); a scene picks its ruleset with its
+`rulesSet` flag. See [Rules Data](Rules-Data).
 
 ## Settings edited elsewhere
 
@@ -277,6 +280,7 @@ Stored as world settings for persistence. **Do not edit these manually.**
 | `monsterSpellSyncVersion` | Version stamp for Monster Spell Library refresh |
 | `downtimeContent` | Unlocked downtime outcome text per book |
 | `downtimeSession` | Live downtime session state |
+| `downtimeSettlement` | The settlement the GM chose for recruiting a warband (empty: the party's hex) |
 | `uniqueFeatureTableUuid` | Bound UUID for unique magic item features |
 
 > **Version stamps (`backfillVersion`, `enricherBackfillVersion`, `creatureTypeBackfillVersion`, `monsterSpellSyncVersion`):**

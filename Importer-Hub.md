@@ -71,6 +71,22 @@ icons, and files documents into organized world compendiums.
 Opening the hub is instant; scanning your world compendiums is lazy and only
 runs when you expand the Manage review strip.
 
+### The Rules Data step
+
+Under the paste box, always visible, is the **Rules Data** step: the Western
+Reaches lookup tables that travel, weather and settlements read (hexes per day,
+terrain costs, hex visibility, climate, carousing and recruiting limits). Each
+table is listed with its book and page (GM Guide p.30, 40, 41 and 43, Player's
+Guide p.249), whether it is **Filled** or **Empty**, and what waits on it.
+
+- **Import from GM Guide** reads the tables from your linked PDFs. It is the
+  same import the settings window has, with the same preview before it replaces
+  a value you already filled in, and it saves what it reads.
+- **Edit Rules Data** opens the window to type the tables in or correct them.
+  The window is also under Configure Settings.
+
+See [Rules Data](Rules-Data).
+
 ---
 
 ## The Batch Runner (Import Everything)
@@ -79,7 +95,11 @@ Once your source PDFs are registered, click **Import everything** on the Manage
 tree toolbar or **Import all N in <folder>** at the top of any folder.
 
 The batch runner executes the same steps you would by hand: it reads cited
-pages, runs the appropriate parser, validates the draft, and commits it.
+pages, runs the appropriate parser, validates the draft, and commits it. When
+the whole library is run, the last step is the [Rules Data](Rules-Data): it
+is imported when a Game Master's Guide or Player's Guide PDF is linked (a value
+it would replace is previewed first, as with the button), and a line says so
+when none is. **Import all** on a single folder does not include it.
 
 ### Batch runner safety rules
 
@@ -254,6 +274,46 @@ the region's summary table on the entry for the map notes and the dataset. The
 Game Master's Guide to the Western Reaches files 270 keyed hexes across 15
 regions this way. Run it again whenever you like: pages are matched by their
 hex number and updated in place, never duplicated.
+
+**Adventures** reads the numbered locations of a Cursed Scroll's adventures out
+of your own PDF. Pick one book, or all six, and each adventure is filed as one
+journal entry with a page per location (`12. Meteorite Room`): the keyed
+description, the bulleted details and the traps, with every "Area 12" reference
+linked to that location's page. Run it again whenever you like: pages are matched
+by number and updated in place, never duplicated. Twenty-five adventure maps are
+covered, 290 locations in all (the City of Masks is filed twice, see below):
+
+| Book | Adventures | Locations |
+|---|---|---:|
+| Cursed Scroll 1 | The Hideous Halls of Mugdulblub | 33 |
+| Cursed Scroll 2 | Fortress of the Burning Brothers: the iron fortress, and the mines | 19 + 16 |
+| Cursed Scroll 3 | Wortwick Monastery; Hoard of the Sea Wolf King | 5 + 29 |
+| Cursed Scroll 4 | The nine mini-adventures: Army Ants, Basilisk Cult, Black Ziggurat, Chanichu, Eclipse Dial, Flooded Ruins, Star Map Temple, The Black Seed, Tsibalba | 9, 9, 9, 9, 8, 9, 8, 3, 10 |
+| Cursed Scroll 5 | The Ghoulish Library of Leng, levels 1 and 2 | 28 + 36 |
+| Cursed Scroll 6 | The City of Masks, one journal per district, and one for the whole city | 6, 6, 6, 6, 6, 6, 7, 7, and all 50 |
+
+The City of Masks is filed as one journal per district and again as one
+journal for the whole city, the same fifty locations in each. Use the whole-city
+journal with the city's overview map to get every pin on a single scene, or a
+district's with that district's map.
+
+The hex crawls of Cursed Scrolls 1 to 5 stay under **Key locations** (they are
+keyed by hex number, not room number). If a read does not give every location
+the book prints, the run says which adventure and which numbers; compare that
+adventure against the book.
+
+**Adventure map** puts those locations on a map. Pick an adventure you have
+imported and the map image that came with the book (the module ships no maps),
+and it builds a scene sized from the image and the book's printed grid, then opens
+the **Place locations** window. The numbers are printed inside your image, so the
+module cannot read where each one sits; you show it once. Press **Place next**,
+click the map where the number is printed, and the pin drops and the next location
+is ready, so a thirty-room dungeon is thirty clicks along the printed numbers.
+Right-click puts the target down. Each row also has **Skip** (a location the map
+does not show) and **Clear** (take its pin off), and a pin can be moved by
+placing it again. Pins and skips are kept on the scene, so you can stop at any
+point and pick the map up later with **Continue placing**. Each pin opens its
+location's journal page.
 
 **Chapter to journal** turns a range of pages from a linked PDF into one
 journal you can read at the table. Pick the book, type the printed pages

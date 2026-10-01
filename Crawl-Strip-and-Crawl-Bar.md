@@ -142,8 +142,10 @@ Differences from combat:
 
 ## Overland travel
 
-On a tagged hex map the Crawl Bar also offers **Travel**. It starts overland
-travel instead of a crawl. Overland is being built in pieces (#192). So far it
+On a hex map the Crawl Bar also offers **Travel**. A hex map is any scene with
+a hex grid, of either orientation: one you drew by hand, one built with
+Shadowdark Extras' hex creator, or a print tagged with the Hex Tagger. Nothing
+has to be tagged first. It starts overland travel instead of a crawl. Overland is being built in pieces (#192). So far it
 switches the mode, keeps the travel state, rolls the weather, charges each
 move of the travel token against the day's hexes, moving the clock with it,
 rolls the day's encounter checks as the clock reaches them, and ends the day
@@ -160,24 +162,39 @@ with forage and camp.
   The GM also sees the day's check hours and results, and the Start day,
   Weather, Make camp, Continue and End travel buttons. Players never see the
   check hours.
+- **Terrain is optional.** A tag from the Hex Tagger, or the terrain Extras
+  records on its hex maps, gives each hex its move cost and its encounter
+  table. A hex map with neither still travels: every hex costs 1 point and
+  encounters use the active table. **Start travel** says so once, when it
+  starts. Without a printed number the hex's region and the hex fog's
+  numbering are not known, so those parts of the encounter check are skipped.
 - **No Crawl Strip on a hex map** outside a combat: the party travels there as
-  one token, and the clock bar holds the top of the screen.
+  one token, and the clock bar holds the top of the screen. The Crawl Strip is
+  for every other scene. During a combat its combat display still takes over
+  on a hex map, as everywhere.
 - **Which token travels.** The party token: the Shadowdark Extras party's, when
   exactly one is on the map, or the module's own **Party**. With no party token
   on the map, Start travel puts the Party in the hex at the centre of your view.
   A player's own token never travels. The travel token wears the black party
-  hex on the hex map (only there: its actor keeps its portrait).
+  hex on the hex map (only there: its actor keeps its portrait). With
+  Shadowdark Extras on and no Extras party of its own, the module's **Party** is
+  made an Extras party too, so it opens Extras' Party sheet (members, light) rather
+  than an NPC sheet; a Party made before that is joined the next time you Start
+  travel with it. It starts with your player characters as members; a Party whose
+  saved members are not characters in your world is not joined, and your player
+  characters keep travelling. An Extras party you made yourself is always the one
+  that travels, and is never joined by the module's.
 - **Click to travel.** Select the party token: hovering a hex draws the
   cheapest route there, each hex with what it costs, and a tooltip gives the
   hexes, miles, points and hours. Click to walk the party there, one hex at a
   time, the clock moving with each. It stops at an encounter, a bounce, or the
   end of the day's points. Dragging the token still works as before.
-- **Hex rules, not light and sight.** On a hex map (a tagged print, or a
-  Shadowdark Extras hexcrawl) no token gives light and no token sees: a torch
-  carried there reveals nothing, and players see the map as a map, with
-  Extras' hex fog hiding what the party hasn't seen. The same character keeps
-  its torch and its sight on a dungeon map. A 5 ft hex battle map is not a hex
-  map in this sense.
+- **Hex rules, not light and sight.** On a hex map (any scene with a hex grid)
+  no token gives light and no token sees: a torch carried there reveals
+  nothing, and players see the map as a map, with Extras' hex fog hiding what
+  the party hasn't seen. The same character keeps its torch and its sight on a
+  dungeon map. A 5 ft hex battle map is a hex map like any other, so it has no
+  token light or sight either.
 - **Who travels.** That party's members, or every player-owned character.
 - **While travelling** the Crawl Strip is off and the crawl's movement isn't
   tracked. The bar shows **Overland**, today's weather once it's rolled, and the
@@ -188,6 +205,8 @@ with forage and camp.
   While you travel the weather rolls at each dawn the clock crosses, by
   itself: one roll and one card, however many days a jump skips (a camp rolls
   its own dawn). You only press it to roll early or to reroll.
+  When the weather changes and the party token is on a hex map whose Shadowdark Extras Hex Fog is on, the
+  hexes around the party are revealed at once for the new day, without a move.
   With the Western Reaches rule (the default) a 1 is stormy and a 6 is
   excellent, which gives the next day's roll advantage. With the core rule a 1
   is a storm for 1d4 days, with no roll while it lasts. Pick the rule under
@@ -196,7 +215,8 @@ with forage and camp.
   altogether. Both come from [Rules Data](Rules-Data): difficult terrain
   from the terrain costs, stopped travel from the climate table. The storm
   card says only what the imported rules give a storm, and says so when they
-  give it nothing.
+  give it nothing; the GM alone also gets a whispered card, once per table per
+  session, saying which table to import and where.
 - **Start day** opens a travel day, and pressing **Travel** opens it for you
   straight away. Nothing is asked: the method is read from the party (mounted
   when every member rides a mount, from the riders on each mount's sheet;
@@ -207,10 +227,12 @@ with forage and camp.
   today as well. The weather is rolled first if today's hasn't been. Every
   mount carrying the party eats a ration at camp.
 - **Hexes today**: only when nothing says how many hexes a day the party
-  makes (no rules data imported, and no boat), Start day asks, with the method
-  and the push to confirm. Once you've imported the rules from your GM Guide
-  (**Edit Rules Data**), or when sailing aboard a boat actor with a speed, it
-  doesn't.
+  makes (Hexes per day isn't in the [Rules Data](Rules-Data) yet, and no
+  boat), Start day asks, with the method and the push to confirm. Its hint says
+  what to press: import it once from your GM Guide (**Importer Hub > Rules Data
+  > Import from GM Guide**), or type today's hexes there. The **Open Rules Data**
+  button under the hint opens that step. Once the table is filled, or when
+  sailing aboard a boat actor with a speed, Start day doesn't ask.
 - **Moving the travel token** costs each hex's terrain cost from the day's
   hexes, and moves the world clock: a travel day is 8 hours, so walking costs
   2 hours per point. Following a path from one path hex to the next costs 1.
@@ -276,7 +298,7 @@ with forage and camp.
 
     Overland only ever changes or clears an effect it put there; one you
     picked on the scene yourself is left alone.
-  - The tagged hex map counts as outdoors and only darkens to a readable
+  - A hex map (any hex grid) counts as outdoors and only darkens to a readable
     tint. Any other scene joins in when you set **Follows the sky** to Yes in
     its Scene Configuration, on the Environment tab; dungeons are left alone.
   - The sky is written to the active scene and to the scene the travel token
