@@ -38,6 +38,9 @@ Tools you run during an active game session.
 | [Loot & Treasure](Loot-and-Treasure) | Hoard rolls, claimable chat cards, opt-in loot drops on combat end, coin piles |
 | [Merchant Shop](Merchant-Shop) | A live shop window for the whole party, buying and selling against `system.coins` |
 | [Party XP](Party-XP) | Whole-party XP awards and Shadowdark treasure-XP rules |
+| [Party](Party) | Explicit roster, formation, deploy/gather/follow and shared items without Extras |
+| [Camping](Camping) | Owner choices, eight tasks, fire, daily PC/mount food and eligible rest |
+| [Carousing](Carousing) | Personal tier payments, imported tables, saved outcomes and Party history |
 | [Quest Log](Quest-Log) | Quests from rumors, troubles, trainer tasks and the GM: statuses, objectives, rewards paid once, readable by players |
 | [Rumors](Rumors) | Give rumors from the Western Reaches tables, never twice, into a Rumors Heard journal players can read |
 | [Trouble Tracker](Trouble-Tracker) | The weekly trouble check, a named settlement, and a countdown on the world clock (Western Reaches GM Guide) |
@@ -74,6 +77,7 @@ Tools you use in prep between sessions.
 | [Export to PDF](Export-to-PDF) | Fill and download official Shadowdark character sheet PDFs directly from an actor |
 | [Warbands](Warbands) | The warband unit actor type: a commander's allowance, upgrades, and making a warband from a creature |
 | [Mounts & Boats](Mounts-and-Boats) | Dedicated Mount and Boat actor types and sheets for Western Reaches travel |
+| [Bastions](Bastions) | The Bastion actor type: House, Outpost, Keep or Castle, twenty upgrades built a week at a time, and a plan drawn from outside or in |
 
 ## Reference
 
