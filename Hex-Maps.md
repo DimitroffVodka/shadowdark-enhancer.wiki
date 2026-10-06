@@ -257,12 +257,16 @@ digits, column then row. When you make the scene with **Hex map from image**, se
 **Top-left hex is number** so the numbers agree. For The Gloaming, The Djurum and
 the Isles of Andrik it is **0001** (columns count from 0, rows from 1); on all 62
 keyed hexes of those three books, each number lands on the hex the map outlines.
-The Black River and Morzomotha work the same way, but their maps are filled with
-black and the grid finder can't read them: use **Set the corners by hand**, and
-choose the top-left number so a keyed hex you can recognise carries its own page's
-number (the Black River's key starts at column 0 and row 1; Morzomotha's at row 0).
-The Black River map comes in a north and a south half; the south half's rows
-continue from the north's (row 12 on).
+The Black River and Morzomotha are numbered from **0001** too, but their maps are
+mostly black, so the grid finder can't read them. The module carries their grids
+instead (the cell size and where the first cell sits, measured once from the books'
+downloads; no part of the picture), and the import wizard sets both up with nothing
+to fill in. Of the 36 keyed hexes of the Black River and the 23 of Morzomotha, every
+one lands on the hex the map outlines. The Black River map comes in a north and a
+south half; the wizard joins them into one scene, 22 rows tall, where the south half's
+rows continue the north's (row 12 on). It only does that for the files as the book
+ships them: a map of another size is not trusted to these numbers, and the wizard says
+it needs a look. **Hex map from image** also knows Morzomotha's file by its size.
 
 If you left the dialog on 0000 and the numbers are off by a row or a column,
 you do not have to start over: open the scene in the Hex Tagger, **More**, type
@@ -367,6 +371,12 @@ trusting a single hex.
 
 ## The legend
 
+The import wizard's last page before Done shows the same cards for each hex map it
+set up, one map at a time (**Apply the names** for a map, **Skip this map** to leave
+it for the tagger), so a first import never needs the tagger at all. A map already
+named on an earlier run is not asked about again. Everything below is the same Legend,
+in the tagger's own window.
+
 The tagger's **Legend** button (the image flow presses it for you) reads
 every cell once and groups the cells by their glyph, without knowing what any
 glyph means. One card per group follows, biggest groups first (48 at most):
@@ -388,8 +398,8 @@ you cannot judge.
 choices in every dropdown come from one printed list written for the Western
 Reaches (arctic sea, volcano, lava, jungle...), which a hand-drawn map with a
 forest, a lake and a river does not need. Tick the terrains this map has and
-the legend, the review sheets and the brush offer only those, plus the
-settlement sizes and *keyed location*. A terrain that is not on the list
+the legend and the review sheets offer only those, plus the settlement sizes
+and *keyed location*; the brush offers only the ticked terrains. A terrain that is not on the list
 (hills, marsh) goes in through the box below as a word of your own. Nothing is
 ticked to begin with, which means every terrain is offered; a hex already
 tagged with a terrain you then untick stays selectable as an *other…* word,
@@ -576,6 +586,16 @@ time is the wrong shape for that. **Brush** in the tagger's header (or
 `game.shadowdarkEnhancer.hexMaps.brush()`) opens a small window: pick the
 terrain once, tick river, path or coast if the hexes have them, then click or
 drag across the wrong hexes on the map. They take what the brush says.
+
+The window shows the terrain you are painting as a big picture, with previous
+and next buttons, and below it one tile per terrain in **Terrains on this map**
+(*other…* takes any word of your own). Each tile is a picture of one of that
+map's own hexes, cut from the map on your computer when the tagger has read it
+(a hex you tagged yourself is preferred), so what you pick is what is printed
+on the map you are tagging. The pictures are kept in memory only and are never
+saved. Until the tagger has read the map, or for a terrain with no tagged hex
+yet, the tile is a coloured circle with an icon in the colour the overlay paints
+that terrain. Tab goes to the tiles and the arrow keys and Space pick one.
 
 The brush needs a numbered map and nothing else: it is there from the first
 moment, before a single hex is tagged. On a map the classifier reads badly (a
