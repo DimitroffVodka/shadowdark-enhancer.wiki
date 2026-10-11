@@ -58,7 +58,7 @@ right. Controls that would do nothing are not drawn.
 | **End** | Ends the crawl session | — |
 
 With no crawl running the bar shows **Add Tokens**, **Tools** and **Start**
-(plus **Travel** on a hex map). **Next Round** and **Combat** appear once the
+(on a hex map, **Start** begins overland travel instead). **Next Round** and **Combat** appear once the
 crawl starts.
 
 ### Tools
@@ -70,9 +70,9 @@ the button.
 
 | Section | Entries |
 |---|---|
-| **This travel day** (overland travel only) | Start day, Forage, Roll weather, Start a crawl |
+| **This travel day** (overland travel only) | Start day, Roll weather, Start a crawl |
 | **At the table** | **Encounter** (opens the [Encounter Roller](Random-Encounters); the button beside it, or a right-click, opens the encounter menu: check, threshold, frequency, tables by terrain), Roll tables, [Loot](Loot-and-Treasure), [Magic items](Magic-Item-Forge), [Merchant](Merchant-Shop), and in a crawl **Reset Initiative** |
-| **Between sessions** | [Party XP](Party-XP), [Downtime](Downtime), [Training](Regional-Training), [Renown](Renown), [Rumors](Rumors), [Recap](Session-Recap), [Pit fighting](Pit-Fighting) |
+| **Between sessions** | [Party XP](Party-XP), [Downtime](Downtime), [Carousing](Carousing), [Training](Regional-Training), [Renown](Renown), [Rumors](Rumors), [Recap](Session-Recap), [Pit fighting](Pit-Fighting) |
 | **Set up** | [Importer](Importer-Hub), and Bastions once the world has one |
 
 ![The Tools panel](https://raw.githubusercontent.com/DimitroffVodka/shadowdark-enhancer/master/docs/wiki/images/crawl-bar-tools.png)
@@ -167,7 +167,13 @@ Differences from combat:
 
 ## Overland travel
 
-On a hex map the Crawl Bar also offers **Travel**. A hex map is any scene with
+On a hex map the Crawl Bar's **Start** begins travel, not a crawl: a hex map
+means overland, and crawl rounds belong to every other scene. A crawl already
+running when you walk onto a hex map becomes travel at the same press, and the
+Session Recap carries on. Pressing **Start** with nothing running asks to track
+a session, as a crawl's Start does. When the table's active scene stops being a
+hex map, travel turns back into a crawl, again without ending the session;
+looking at another map as a GM does not. A hex map is any scene with
 a hex grid, of either orientation: one you drew by hand, one built with
 Shadowdark Extras' hex creator, or a print tagged with the Hex Tagger. Nothing
 has to be tagged first. It starts overland travel instead of a crawl. Overland is being built in pieces (#192). So far it
@@ -178,9 +184,10 @@ with forage and camp.
 
 While you travel the Crawl Bar's badge reads **Terrain · Weather · N of M hexes
 left** (the terrain is left out on a map with no terrain tags; hover the badge
-for the hex number and its features). Then one main button, **Start day**, or
-**Continue** when an encounter stopped the clock partway through a move, then
-**Make camp**, **Tools** and **End travel**. **Forage**, **Roll weather** and
+for the hex number and its features). Then one main button, **Continue** when
+an encounter stopped the clock partway through a move, or **Start day** while no
+day is open (a day opens by itself at travel start; after a camp you press it), then
+**Make camp**, **Tools** and **End travel**. **Roll weather** and
 **Start a crawl** are in Tools under *This travel day*. Add Tokens is not shown:
 the party token travels.
 
@@ -250,13 +257,15 @@ the party token travels.
   card says only what the imported rules give a storm, and says so when they
   give it nothing; the GM alone also gets a whispered card, once per table per
   session, saying which table to import and where.
-- **Start day** opens a travel day, and pressing **Travel** opens it for you
-  straight away. Nothing is asked: the method is read from the party (mounted
+- **Start day** opens a travel day. Pressing **Start** on a hex map opens it for you
+  straight away; after a camp, **Start day** opens the next one at 06:00 (or sunrise, if later), and it is
+  also the restart for a party with no hexes per day set. Nothing is asked: the method is read from the party (mounted
   when every member rides a mount, from the riders on each mount's sheet;
   sailing when every member is aboard one boat; else walking), and the pace is
   the standing one from the Travel panel's **Speed** step, **Normal** or
-  **Push** (half as many hexes again, at the same rate). It holds every dawn
-  until it's changed; changed before the party has moved or foraged, it counts
+  **Push** (half as many hexes again, at the same rate). Any player whose
+  character travels can change it, not only the GM. It holds every dawn
+  until it's changed; changed before the party has moved, it counts
   today as well. The weather is rolled first if today's hasn't been. Every
   mount carrying the party eats a ration at camp.
 - **Hexes today**: only when nothing says how many hexes a day the party
@@ -291,11 +300,14 @@ the party token travels.
   The token can't move on until you do, except by **Displace**. A check whose
   hour had passed before you started the day is rolled at once.
 
-- **Forage** lets travelling characters look for food: tick who forages.
-  - Each character's player rolls INT: DC 12, or 18 in a harsh climate. When
-    the player isn't connected, you roll it.
+- **Forage** looks for food. At a normal pace it happens by itself: the day's
+  first move rolls it for every traveller, with no one asked to stop. The
+  button is for anyone it missed.
+  - The INT roll is DC 12, or 18 in a harsh climate. The automatic roll is made
+    for the character; a button forage is rolled by the character's player, or
+    by you when they aren't connected.
   - A success adds a ration to their Rations.
-  - Once a day, only after Start day, never on a pushed day, and nothing is
+  - Once a day, only on an open day, never on a pushed day, and nothing is
     found in a storm in a harsh climate.
   - A player can forage for their own character from a macro:
     `game.shadowdarkEnhancer.overland.forage("<actor id>")`.
@@ -307,7 +319,7 @@ the party token travels.
     on a harsh night. Anyone without one takes 1 CON damage, and mounts eat
     what's left. Closing Extras' window makes no camp.
   - Then carried lights go out, keeping their time, as with the off-duty move.
-  - The clock runs to dawn, rolling the rest of the day's checks and the
+  - The clock runs to 06:00 (or sunrise, if that is later), rolling the rest of the day's checks and the
     night's. A hit stops the night until you press **Continue**.
   - A creature met in the night's checks interrupts the rest; a rockslide
     doesn't, nor does a creature from a day check still to roll when you
@@ -327,7 +339,7 @@ the party token travels.
     | Today's weather | Winter | Autumn | Spring | Summer |
     |---|---|---|---|---|
     | Stormy | rain storm (blizzard in a cold climate) | same | same | same |
-    | Fair | snow | falling leaves | nothing | nothing |
+    | Fair | nothing | falling leaves | nothing | nothing |
     | Excellent | nothing | nothing | nothing | nothing |
 
     Overland only ever changes or clears an effect it put there; one you
@@ -374,6 +386,39 @@ Each card displays live actor data:
 Players see only the HP bar on a hostile NPC's card: no HP numbers, no AC, and
 no movement pill. The same applies to an NPC whose token disposition is
 **Secret**. The GM always sees the full card.
+
+### Turning the strip off
+
+The strip is optional. The GM can turn it off for everyone with **Turn off the
+crawl strip for everyone** in the Crawl Strip settings, and any player (or the
+GM) can turn it off on their own computer with **Turn off the crawl strip for
+me** in the Crawl Strip settings, which is kept per browser. Either one is enough; a
+player cannot bring back a strip the GM turned off.
+
+The Crawl Bar is a separate piece and keeps working: starting and ending a crawl,
+advancing turns, rolling initiative and Tools are all there. Only the strip's
+cards are not drawn. The slim and GM-avatar options have no effect while it is
+off.
+
+### Slim strip
+
+For a small screen, turn on **Slim crawl strip for me** in the Crawl Strip
+settings, or let the GM turn on **Slim crawl strip for everyone** there. Either one is enough; a player cannot switch back to full cards while
+the GM's is on. The strip drops every portrait. Each character is a short card
+in three rows: the name, then initiative, AC and HP (the number), then Luck,
+movement and the light; a dying character's badge takes a fourth row. There is
+no HP bar: the card's own background fills to the HP fraction in the bar's
+colours (green, yellow, orange, red) and empties as HP drops, and the HP number
+takes the same colour once it is low. A card is never wider than a full one and
+gets narrower as more characters join the strip, just as full cards do (movement
+drops its "ft" to fit); text shrinks with it, and under 90px wide the shield,
+heart and walker icons give way to colour (blue AC, green movement). A name cut
+short shows in full when you hover it. The round and turn buttons shrink to a
+small block, and the **Merchant Shop** button is left off: the GM opens the shop
+from **Tools** on the Crawl Bar, and a player from the button on the shop's chat
+card. Hovering a character opens the same action menu as a full card. A party too
+big for one line wraps onto another. The Game Master card shows only its name, so
+its portrait cannot be changed while the strip is slim.
 
 ### The GM card
 

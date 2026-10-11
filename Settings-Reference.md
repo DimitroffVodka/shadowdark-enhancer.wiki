@@ -11,12 +11,15 @@ Unless noted otherwise, settings are **world-scoped**, configured by the GM for 
 ## Settings you can see
 
 Go to **Configure Settings → Shadowdark Enhancer**. Apart from the per-user hex
-coordinates switch, feature settings live in one of nine
+coordinates switch and the battle map preload switch, feature settings live in one of nine
 pop-out windows, one per feature, each opened by its own button (**Configure**, or
 **Modes of Play** for that one): Character Builder, Monsters, PC Automation, Modes
 of Play, Movement, Crawl Strip, Overland, Encounters, and Loot & XP. One more
 button, **Edit Rules Data**, opens the Western Reaches rules tables (see
 [Rules data](#rules-data) below).
+
+The windows are GM-only except Crawl Strip, which every user can open: a player
+sees only the two switches kept for their own computer there.
 
 ### Hex coordinates (per user)
 
@@ -189,6 +192,10 @@ See [Movement Budgets](Movement-Budgets).
 | Setting | Default | What it does |
 |---|---|---|
 | **Game Master avatar** | `assets/gm-avatar.jpg` (bundled) | Portrait on the Game Master card in the crawl strip. Blank shows a plain cowled icon; click the card's portrait in the strip to change it. |
+| **Turn off the crawl strip for everyone** | off | GM. Hides the strip on every screen, yours included. The Crawl Bar keeps working, and so do turns, initiative and every relay behind the strip; only the strip's cards are not drawn. A player cannot bring it back while this is on. |
+| **Slim crawl strip for everyone** | off | GM. Every screen shows the slim strip: no portraits, a short card per character that is never wider than a full card and narrows as more characters are on the strip, with the name, then initiative, AC and HP, then Luck, movement and light. The card itself fills to the character's HP in the HP bar's colours, so there is no bar. The round and turn buttons shrink to a small block and the Merchant Shop button is left off (the GM has it under Tools on the Crawl Bar; players use the button on the shop's chat card). Same hover menu. A player cannot switch back to full cards while this is on. |
+| **Turn off the crawl strip for me** | off | Everyone, in the Crawl Strip settings (kept per browser). Hides the strip on this computer only; the Crawl Bar and everything behind the strip keep working. Either this or the GM's switch above turns the strip off. |
+| **Slim crawl strip for me** | off | Everyone, in the Crawl Strip settings (kept per browser). Shows the slim strip described above on this computer only. Either this or the GM's switch above turns slim on. |
 | **Warn when shadowdark-crawl-helper is enabled** | on | Non-blocking notice at world load if Crawl Helper is active. |
 
 ### Overland
@@ -229,6 +236,14 @@ See [Crawl Strip and Crawl Bar](Crawl-Strip-and-Crawl-Bar#overland-travel).
 > Open **Tools** and press the options button beside **Encounter** (or right-click
 > **Encounter**) to adjust either. See
 > [Random Encounters](Random-Encounters).
+
+### Battle maps
+
+| Setting | Default | What it does |
+|---|---|---|
+| **Preload battle maps for players** | on | While you set a battle up, loads the map's art on every player's computer and shows who is ready, so the scene is there when you bring the table. Off skips the loading. It sits in the main Configure Settings list, not in a pop-out. |
+
+See [Encounter Battle Maps](Encounter-Battle-Maps).
 
 ### Rules data
 
@@ -294,6 +309,7 @@ Stored as world settings for persistence. **Do not edit these manually.**
 | `downtimeContent` | Unlocked downtime outcome text per book |
 | `downtimeSession` | Live downtime session state |
 | `downtimeSettlement` | The settlement the GM chose for recruiting a warband (empty: the party's hex) |
+| `encounterMapPrefs` | The battle map picker's per-terrain choices: the pinned default (or random) and the maps switched off |
 | `uniqueFeatureTableUuid` | Bound UUID for unique magic item features |
 
 > **Version stamps (`backfillVersion`, `enricherBackfillVersion`, `creatureTypeBackfillVersion`, `monsterSpellSyncVersion`):**

@@ -2,7 +2,7 @@
 
 [← Wiki home](Home) · [Party](Party)
 
-Open Carouse from a native Party, even without a token/map or Shadowdark Extras.
+Open the Carousing tab of the Party, even without a token/map or Shadowdark Extras.
 A Party owner starts/resumes. The Party owner picks one tier for the whole party. Each PC owner confirms only their own participation.
 The tier cost is a group total split between the joining characters in whole gp (the remainder goes one gp at a time to the first in list order). Each pays their share from personal coins: no Party purse subsidy and
 no covering another character's shortfall.
@@ -34,8 +34,9 @@ recap row per outing. Explicitly imported legacy Extras logs are history-only,
 never new unpaid outings or back-pay. The native feed does not watch Extras'
 hidden session journal. Party UUID and legacy history remain intact.
 
-Extras' enabled unguarded Carousing disables native overlap. Explicitly turn its
-feature off for native play; a future cooperating stand-down needs a matching
-integration update. Enhancer
-never toggles Extras settings. Map authoring/unrelated Extras features remain
-available. See [Hex Maps](Hex-Maps#standing-on-its-own-optional-extras-seams).
+With both modules active the native Carousing is the one that runs: Extras
+switches its own Carousing off while the Enhancer is present, and the Enhancer
+never toggles Extras settings. Carousing here will not begin, and a night still
+being set up will not start, while a carouse is under way in Extras, so the same
+characters are never charged in both; finish or reset the Extras carouse first.
+Map authoring/unrelated Extras features remain available. See [Hex Maps](Hex-Maps#standing-on-its-own-optional-extras-seams).

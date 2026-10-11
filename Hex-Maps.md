@@ -18,16 +18,34 @@ its own:
 Everything is built from your own book text and your own map image in your
 browser. Nothing is uploaded, and nothing from a book ships with the module.
 
-## Native coordinates, Hexplorer and fog
+## Native coordinates, Hex Data and fog
 
 These work without Extras. Each user's **Show hex coordinates** setting follows
 `hexMaps.numberAt`, preserving leading zeroes and calibration. Flat-top odd/even
 column grids are supported; unsupported grids and unnumbered cells get no invented
 labels. Eligible scenes adopt native records once; unnumbered adopted maps use
-scene UUID plus offset. Hover for disclosed terrain/public notes; a short click
-keeps the small card with permitted links. GM Edit saves terrain, line features,
-rich locations, notes and discovery; travel prices update immediately. Pins,
-token drags and long-press pings retain their handlers.
+scene UUID plus offset. Hover for disclosed terrain/public notes (the GM's card also names the terrain of hexes the players have not found); a player's
+short click keeps the small card with permitted links. The GM gets no pinned
+card or Edit button: a double click opens Hex Data, which saves terrain,
+line features, rich locations, notes and discovery; travel prices update
+immediately. A hex with a keyed-location pin (see *Keyed locations on the map*)
+is named by its pinned page unless you type a title, and Hex Data lists that page
+with a button to open it. Pins, token drags and long-press pings retain their handlers.
+
+The window also has a **Quests here** card on a numbered hex: the quests tied to
+this hex, each with a button to open it and one to unlink it, and a picker of
+every other quest (one already tied to another hex shows that number, and
+linking it moves it). It writes the quest's own **Hex** at once, not with Save,
+and remembers the scene, so a book number that repeats on another map
+(0101 on each Cursed Scroll map) does not show the quest there and the quest's
+**Jump to pin** goes to this map's pin. A quest whose Hex was typed in the Quest
+Log has no scene and matches that number on any map.
+
+The GM's edit window also has a **Random encounters** card: the table a
+wandering check on this hex would roll now, the same one the check picks (its
+region's printed column for the terrain, else the table mapped to the terrain,
+else the active table), with **Roll** and an open-the-table button. It reads the
+saved cell, so save a terrain change first. Players never see it.
 
 One native fog overlay separates revealed terrain from visited cells. A visible
 mountain does not disclose its dungeon. Committed selected-Party travel visits;
@@ -36,6 +54,18 @@ elevation rules. Tokens, prices/routes, labels, tooltip and pins share disclosur
 with ordinary GM/owner exceptions. GM reveal/conceal can hide a visited location
 without erasing arrival history. Dawn/manual reveal never rerolls first-entry
 tables. Adoption imports legacy fog/rolled history once and reload retains it.
+
+**Each party keeps its own map.** A table that runs several groups on one map
+(a West March) does not leak one group's travels to another. Committed travel and
+dawn reveal write to the travelling party only, and a player sees the hexes of the
+parties that have one of their characters on the roster, plus anything the GM
+revealed to everyone. A party made from a world that held only shared fog starts
+with that shared map: nothing already revealed is lost. The GM sees the map of the
+party they have selected (else the one travelling); selecting another party in the
+Party window redraws it, and Hex Data's Revealed/Visited/Location boxes edit
+that party's entry, not everyone's. A first-entry roll table is rolled once per
+party. **Start travel** asks which party when more than one has a token on the map
+(or exists and has none), and a different party starts a fresh travel day.
 
 Private rich data lives in GM-restricted journals/packs, not public actor/scene
 flags. Player projections are filtered. This is ordinary Foundry spoiler
@@ -48,14 +78,18 @@ Adoption cannot undo data already disclosed by a legacy Extras store.
 native hex gameplay do not require Extras. Map painting/authoring and unrelated
 Extras features remain available; their authoring readers are retained.
 `game.shadowdarkEnhancer.owns('hex.fog', scene)` returns enabled/adopted fog
-ownership; other feature keys currently return false. A cooperating Extras
-must stand down for that scene. Available Extras 6.15.0 has no fog guard:
-native fog stays off with a notice while Extras scene fog is on. Native Parties
-use native camping; pending Extras camps keep their original executor.
-Carousing gates on the Extras Carousing setting; the native
-Hexplorer requires the Extras tooltip to be disabled. Enhancer never toggles
-those settings. Guarded-provider integration is not yet verified; this does
-not prevent native play with Extras disabled.
+ownership, and `game.shadowdarkEnhancer.owns('hex.tooltip', scene)` returns
+true on any numbered or adopted hex scene (Hex Data's hover card and editor);
+other feature keys return false. A cooperating Extras must stand down for that
+scene. Where both modules have the same feature the Enhancer takes priority and
+nothing has to be switched off: native fog, Hex Data's hover card and editor,
+the hex coordinate labels and Carousing all run without waiting for Extras, and
+Extras defers to them (hard-coded, no setting; shadowdark-extras#204). Extras'
+Map Coordinates steps aside only where your **Show hex coordinates** is on for a
+scene the Enhancer has numbered; with it off, or on a scene the Enhancer has not
+numbered, Extras draws as before. Native
+Parties use native camping; pending Extras camps keep their original executor.
+Enhancer never toggles Extras' settings. Native play does not need Extras.
 
 Legacy flagged NPC Parties adopt in place with UUIDs/items/ownership/foreign
 flags retained. SDX `type: Party` documents are not converted. Native hex adoption
@@ -83,6 +117,12 @@ never mixed up. The word *river* is both, which is why this matters:
   encounter check listens to: in a region whose table prints a Coast column, a
   coastal hex rolls on it.
 - **Only terrain chooses an encounter column**, apart from that coast rule.
+- **Keyed locations and settlements stand on the ground their book row names.**
+  They are tagged with what sits on them (keyed location, village, town, city),
+  which is no ground, so for an encounter check, the Hex Data card and the
+  Encounter zones picture such a hex takes the terrain printed on its keyed row
+  ("Mountain", "Swamp, coast"), coast included. A row that prints only features
+  ("Coast, river") names no ground, and that hex finds no column.
 - **A hex that names no ground.** An older tag, or an imported row of
   features only, can hold *coast* or *path* where the terrain goes, and a
   book's keyed row can say only "Coast, river" for a city at a river mouth.
@@ -288,6 +328,33 @@ matched by the hex number on their flag and updated where they sit, so your own
 edits to a page's name are kept and nothing is duplicated. Cross-references
 between hexes become links inside a region; a reference to a hex in another
 region stays as plain text, because the two are separate journal entries.
+
+## The master Key Locations journal
+
+Importing a book's key locations (Importer Hub → Tools → **Key locations**, or the
+import guide) also files **Key Locations: [book]** beside the region entries, in
+the Journals pack. It is one entry with a page per region, in the book's own
+region order, and each page is a table of that region's keyed hexes: the hex
+number, the location's name and its terrain.
+
+- **The name** links to the location's write-up page.
+- **The hex number** takes you to the hex: click it and the map you are viewing
+  pans there. It reads the scene's own numbering, so no pin has to be placed
+  first. If the scene you are viewing belongs to another book (hex numbers repeat
+  between books) or is not numbered, it pans to that hex's map pin on whichever
+  scene holds one, and says so when there is none.
+
+The journal holds nothing but what your import filed (no book text ships with the
+module), and importing again rebuilds it in place. To build it for a book you
+already imported without reading the PDF again, a GM runs:
+
+```js
+await game.shadowdarkEnhancer.hexMaps.buildKeyIndex("GMWR");
+```
+
+It leaves the region entries and their pages alone. Its links open the pack's
+pages, or the world copy of a region where you have pinned it, so rebuild it
+after pinning a region if you want the names to open the copy the map's pins open.
 
 ## Keyed locations on the map
 
@@ -647,9 +714,47 @@ being numbered and any tags they picked up are dropped, which the message
 tells you. Only automatic tags can be affected; nothing you tagged by hand
 sits in the frame.
 
+## The Hex map toolbar
+
+On any scene with hex numbering, the GM's left toolbar has a **Hex map** group (the hexagon icon). Its tools
+are the ones below, without opening the Hex Tagger:
+
+- **See the fog as the players do**: the first button (two people), on any scene where the module draws the fog.
+  The GM normally sees unexplored hexes through a faint veil so the map can be edited; with this on they are solid
+  black, as the players see them. It is kept in this browser.
+- **Hide the fog to review the map**: the button beside it (a sun behind a cloud). It takes the veil off completely, so
+  a freshly painted map can be read in full. It is for your screen only: players' fog and what each party has
+  discovered are not touched, and it is kept in this browser. Press it again to bring the veil back.
+- **Reset the fog**: the button after those two (a cloud with a down arrow), on any scene where the module draws the
+  fog. It puts hexes back to unexplored, which the Hex Data window only does one hex and one party at a time. The window
+  asks whose map (one party, or **Everyone**: every party's map and anything you revealed to all of them), which hexes
+  (**The whole map**, or one region when the scene has them) and whether first-entry tables may roll again. A line under
+  the choices says how many hexes it will hide before you press Reset fog; hexes already hidden are not counted.
+  Terrain, notes, links, pins and roll-table settings are never touched, a location you set to **Hide location (even if
+  visited)** stays hidden, and first-entry history is kept unless you tick
+  **Let first-entry tables roll again**. That clears only the chosen party's own rolls; a table the world had rolled before
+  parties were tracked apart stays rolled until you reset Everyone. The last reset can be undone from the same window
+  (**Undo the last reset**); it puts back exactly the hexes it changed, so anything those hexes gained since is lost, and a
+  second reset replaces the one you could have undone.
+  On a painted scene Extras built, which has no tags of its own, the group shows only the two fog buttons, Reset the fog
+  and the hover-card button.
+- **Show terrain tags**, **Show regions** and **Show encounter zones**: the three pictures of the map. They switch
+  between each other, and pressing the one that is up hides it. Regions and zones appear once the map's borders have
+  been read.
+- **Paint terrain with the brush**: opens the Hex Brush over the tags (see [Fixing a patch at a time](#fixing-a-patch-at-a-time-the-brush)).
+  Pressing it again closes the brush.
+- **Review the hexes most likely wrong**: opens the Hex Tagger on its review sheet.
+- **Open the Hex Tagger**.
+- **Hide the hex hover card**: the last button. It stops the card that follows the mouse over the hex map, for this GM, and stays off across reloads.
+
+When the import wizard has named the Western Reaches terrain, it shows the hexes it was unsure of before it moves on:
+forty at a time, worst guess first, each with its picture and its best guess. Change the wrong ones and press
+**Confirm**; anything you leave alone is accepted as it is. **Skip the rest** keeps the engine's names for the others, and
+the review sheet and the toolbar are there whenever you want to look again.
+
 ## Reviewing the tags on the map
 
-Three pictures of the same map, one button each in the tagger's header.
+Three pictures of the same map, one button each in the tagger's header (and in the Hex map toolbar group).
 Pressing the one that is up hides it; pressing another switches to it.
 
 - **Show tags** — every hex in its terrain colour, with dots for river, path
@@ -663,10 +768,12 @@ Pressing the one that is up hides it; pressing another switches to it.
   stain you can see at the whole-map zoom.
 - **Encounter zones** — which table a wandering check on this hex would roll
   right now, the same one the check itself picks (see
-  [Random Encounters](Random-Encounters)). **Green** rolls: that region
-  prints a column for this terrain, with day or night read off the world clock
-  and the northern or southern half off the region's rows; hovering names the
-  column. A region whose grid prints a *New Moon* or *Full Moon* column shows
+  [Random Encounters](Random-Encounters)). Each region is drawn in its own
+  colour (the Regions picture's, so touching regions differ), **lighter or
+  darker by which of that region's columns the hex rolls**: a region that prints
+  Forest, Mountain and Coast shows three shades. The column comes from the
+  hex's terrain, with day or night read off the world clock and the northern
+  or southern half off the region's rows; hovering names the column. A region whose grid prints a *New Moon* or *Full Moon* column shows
   that column on its nights, since the world clock gives the moon (see
   [Time](Random-Encounters#time)). **Amber** means a check could not decide
   between two columns, and hovering names them. **Grey** means that region has
@@ -812,7 +919,7 @@ better tagged by hand (they are small).
   agree on something else takes their answer. It never turns land into water,
   so the coast survives, and it never overrules your own tags.
 - The terrain's stamp is then subtracted from the cell and whatever ink is left
-  decides the feature: one long stroke reaching two edges is a **river**, a
+  decides the feature: one long stroke reaching an edge of the hex is a **river**, a
   chain of short marks is a **path**. Coast is not read from the ink; it is
   worked out from the water around the hex afterwards.
 - The **Review queue** serves every cell it tagged, the least sure first: a
@@ -921,6 +1028,31 @@ the print over that scene: **Reference tile**, pick the painted scene, and tick
 so its hex field lands exactly on the scene's cells (a print whose hexes are
 taller than regular is squared up in the process). Hide the tile and the
 painted map is back.
+
+The painted scene also takes a copy of the print's tags and region scan the first time the GM opens it, so the
+**Terrain**, **Regions** and **Zones** pictures, the hex numbers and the regions' own encounter columns work there as
+they do on the print. It finds the print by its numbering size and grid, and only when the print's first hex is the
+map's top-left cell (a print numbered from anywhere else would carry Extras' numbers to the wrong hexes) and exactly
+one tagged print fits; with two the same size, nothing is copied. Edits to the print after that are not carried over:
+build the painted map again.
+
+**Update painted map**, also under **More**, fixes a painted map after you
+retag. Correct the hexes the tagger got wrong, press the button, and the tagger
+looks at the painted map it matches (it asks when you have more than one) and
+lists every hex whose terrain you now name differently. Confirm and each of
+those hexes is repainted with the tile for its new terrain, its stored terrain
+is updated, and the beaches around it are redone. Nothing else on the map
+changes: hexes that still agree, their names and descriptions, tokens, pins,
+notes and fog are left alone, which **Build painted map** would not do.
+
+- It only offers painted maps built by **Build painted map**, at this map's size
+  and numbering. The tagged print itself is never repainted.
+- A tile you placed by hand on a listed hex is replaced; that is the point of
+  the correction.
+- A hex whose terrain you cleared in the tagger is skipped: there is nothing to
+  repaint it from.
+- It needs a Shadowdark Extras that can repaint tiles. An older one is told so
+  and nothing is written.
 
 ## The dataset
 
