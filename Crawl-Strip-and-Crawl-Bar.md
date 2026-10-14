@@ -83,7 +83,7 @@ the button.
 | Section | Entries |
 |---|---|
 | **This travel day** (overland travel only) | Start day, Roll weather, Start a crawl |
-| **At the table** | **Encounter** (opens the [Encounter Roller](Random-Encounters); the button beside it, or a right-click, opens the encounter menu: check, threshold, frequency, tables by terrain), Roll tables, [Loot](Loot-and-Treasure), [Magic items](Magic-Item-Forge), [Merchant](Merchant-Shop), and in a crawl **Reset Initiative** |
+| **At the table** | **Encounter** (opens the [Encounter Roller](Random-Encounters); the button beside it, or a right-click, opens the encounter menu: check, threshold, frequency, tables by terrain), [Battle map](Encounter-Battle-Maps) (a battle map with the party only, no encounter needed), Roll tables, [Loot](Loot-and-Treasure), [Magic items](Magic-Item-Forge), [Merchant](Merchant-Shop), and in a crawl **Reset Initiative** |
 | **Between sessions** | [Party XP](Party-XP), [Downtime](Downtime), [Carousing](Carousing), [Training](Regional-Training), [Renown](Renown), [Rumors](Rumors), [Recap](Session-Recap), [Pit fighting](Pit-Fighting) |
 | **Set up** | [Importer](Importer-Hub), and Bastions once the world has one |
 
