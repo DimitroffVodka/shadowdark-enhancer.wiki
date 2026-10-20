@@ -11,14 +11,39 @@ managed compendium packs.
 
 ---
 
+## Getting a map into your world
+
+**Crawl Bar** → **Tools** → **Importer** → **Maps for this world** → **Load**.
+
+Once your books are imported, the quick guide's first page has a **Maps for this
+world** button. It lists every map your books come with, under its book: the
+Western Reaches A0, the Cursed Scroll hex maps (the Gloaming, the Djurum, the
+Isles of Andrik, the Black River, Morzomotha) and every adventure map. Each row
+shows one thing:
+
+| The row shows | What it means |
+|---|---|
+| **In this world** | The map's scene is already here. Right after a Load, a **View** button takes you to it. |
+| **Load** | The map waits in the *Adventures* compendium. One click brings it in, with its pins and the journals they open; only what is missing is created, so anything you already have is left alone. |
+| **Add map file** | The module has never seen this map's picture. Pick it on your computer and it is uploaded, built, numbered and pinned, the same as the guide does. The Black River comes in two halves: pick both pictures together. |
+| *Import its book first* | An adventure map whose book was never imported: its numbered places come from the book, so run the quick guide with it. |
+
+A hex map loaded this way asks **Set up the terrain?**: **Open the quick guide**
+opens the guide's Terrain page on that map (the Western Reaches A0 is numbered
+and made playable first), **Not now** leaves it for later. A hex map built from
+its picture before its book's key locations were imported still loads; its row
+says which book to import so its places get pinned. **Add map file** needs your
+Foundry user to be allowed to upload files; the window says so when it is not.
+**Advanced importer** at the bottom opens the hub.
+
 ## Quick start: the import guide
 
 A world that has imported nothing is asked to run this guide as soon as the
 GM loads it: a prompt, "Run the quick import wizard before anything else",
 with **Open the quick wizard** and **Not now**. **Not now** is remembered until
 the next module release, and the guide stays under **Crawl Bar** → **Tools** →
-**Importer**. The first time you open the importer, it opens this step-by-step
-guide instead of the hub. You add your files once and it does the rest.
+**Importer**, which always opens this step-by-step guide (its **Advanced
+importer** link opens the hub). You add your files once and it does the rest.
 
 1. **Add your files.** Drop in your book PDFs (the Shadowdark rules, the
    Cursed Scrolls, the Western Reaches books) and your map images. You can drop
@@ -30,24 +55,20 @@ guide instead of the hub. You add your files once and it does the rest.
    limit (Forge) names any file that is too big and offers use-once for it.
 3. **Check.** The guide opens each file, tells you which book it is and whether
    it can be read, and lists what it cannot do and why. Nothing is imported yet.
-4. **Import.** One button. The guide imports the library, the adventures, each
+4. **Pick the maps for this world.** The **Ready** page lists every map you
+   added, under its book: the adventures' maps and the hex maps. Nothing is
+   ticked to begin with. Tick the maps you want in this world now (the Western
+   Reaches maps, say, and none of the others); every map left unticked waits in
+   the *Adventures* compendium until you run it.
+5. **Import.** One button. The guide imports the library, the adventures, each
    book's key locations, the site maps and the hex maps, with a progress bar.
    The guide drives the hub for you, out of sight.
-5. **Name the terrain.** For the Western Reaches' A0, the **Terrain** page shows the
-   map's printed pictures sorted into cards. Name each card once (forest,
-   mountains, swamp) and **Apply** names every hex. A card that mixes terrains
-   can be opened ("these are not all the same") to name its hexes one by one.
-   **Skip this map** leaves it for later. Closing the window here asks first when maps are still
-   unnamed; they can be named later in the [Hex Tagger](Hex-Maps)'s Legend step.
-   The other five hex maps are drawings with a grid laid over them, so the same
-   land looks different from hex to hex and their cards come out mixed. They are
-   set up, numbered and pinned, but their terrain is optional: no Terrain page,
-   just a **Name the terrain** button on their row on the Done page.
 
 The last page (**Done**) lists what was set up, what was already there, and
-anything that needs you. Each hex map has its own row there: **Name the terrain** for one whose terrain
-is still to name, and **Set it up** for one the guide could not set up on its own. The other things that
-need you are plain notes saying what to do.
+anything that needs you. Each hex map has its own row there, saying whether it
+is in this world or in the compendium, with **Set it up** for one the guide could
+not set up on its own. The other things that need you are plain notes saying what
+to do.
 
 If monsters were imported and you have token art installed (see
 [Monster Token Art](Monster-Token-Art) for the sources), Done also has a **Monster art**
@@ -55,19 +76,20 @@ card naming what it found. **Apply monster art** does what the manager's Apply d
 art is replaced, tokens you picked yourself are not, and nothing is copied. It is yours to
 click; the guide never applies art on its own.
 
-**Where the adventures go.** When you have added adventure maps, the Ready page asks where the
-adventures should end up. **Load them into this world** (the default) builds each adventure's scene,
-journal and creatures in the world, ready to open. **Keep them in the compendium** builds each one the
-same way, then packs it into the *Adventures* compendium (under Shadowdark Enhancer) and takes the
-world copies away, so the world stays light: fewer documents to load on every join, which matters
-most on a weak device. An adventure waits there until you run it; open it and press **Import**, or run
-the guide again with the world option and it imports it for you. Importing only creates what is
-missing: a creature the world already has, or one you edited, is left as it is. The map pictures are
-not in the compendium, only their place in this world's folder, so an Adventure works in the world
-that holds the pictures. Hex maps are always built in the world, because naming their terrain needs
-the scene.
+**Where the maps go.** A ticked map is built in the world, ready to open. An
+unticked one is built the same way, then packed into the *Adventures* compendium
+(under Shadowdark Enhancer) and its world copies are taken away, so the world
+stays light: fewer documents to load on every join, which matters most on a weak
+device. That covers an adventure's scene, journal and creatures, and a hex map's
+numbered scene with the key-location journals its pins open. A map waits there
+until you run it; press **Load** in [Maps for this world](#getting-a-map-into-your-world)
+(or open the compendium and press **Import**), or run the guide again with it
+ticked and it imports it for you. Importing only creates what is missing: a
+creature the world already has, or one you edited, is left as it is. The map
+pictures are not in the compendium, only their place in this world's folder, so
+an Adventure works in the world that holds the pictures.
 
-**Hex maps need nothing from you but the terrain.** All six hex maps are set up
+**Hex maps need nothing from you.** All six hex maps are set up
 on their own: the Western Reaches A0 and the Cursed Scroll maps (the Gloaming,
 the Djurum, the Isles of Andrik, the Black River, Morzomotha). The guide builds
 the scene, numbers the hexes the way the book prints them, and pins the book's
@@ -76,12 +98,17 @@ joins them. A map it does not recognise (a different size than the print it
 knows) is marked *needs a look*, and a map that could not be built says so; either way its
 row on the Done page has **Set it up**, which opens the [Hex map from image](Hex-Maps)
 window with the grid step. The A0 is a 14043 px picture, so reading it needs a graphics card
-whose texture limit is at least that. See [Hex Maps](Hex-Maps) for the numbering and the Legend.
+whose texture limit is at least that. A map you ticked has its terrain named
+right after the import, on the guide's **Terrain** page (the Western Reaches A0 is
+made playable first; on the drawn Cursed Scroll maps the terrain is a choice, offered
+on the Done page). A map you bring in later from the compendium asks **Set up the
+terrain?**, and **Open the quick guide** opens that same page on it.
+See [Hex Maps](Hex-Maps) for the numbering and the Legend.
 
 **Run it again whenever you like.** The guide is safe to repeat: what is already
 imported is counted as *already had* and left alone (a room or hex page you
 edited after the first import stays as you left it), a hex map found by its
-id is reused, and a map whose terrain you already named is not asked again. A
+id is reused, and one already packed in the compendium is left alone. A
 full first import of every book takes a long time (the library stage alone can run
 to half an hour); leave the window open.
 
@@ -141,9 +168,9 @@ icons, and files documents into organized world compendiums.
 
 | Route | How |
 |---|---|
-| **Crawl Bar** | **Tools** → **Importer** (under *Set up*): the guide the first time, the hub after that. |
+| **Crawl Bar** | **Tools** → **Importer** (under *Set up*): the guide, whose first page opens **Maps for this world** and whose **Advanced importer** link opens the hub. |
 | **From the hub** | **Tools** tab → **Import more books** opens the guide. |
-| **API** | `game.shadowdarkEnhancer.tables.openHub()` (the hub), `openWizard()` (the guide), `openImporter()` (whichever suits) |
+| **API** | `game.shadowdarkEnhancer.tables.openHub()` (the hub), `openWizard()` (the guide), `openImporter()` (the Crawl Bar's Importer: the guide) |
 
 Opening the hub is instant; scanning your world compendiums is lazy and only
 runs when you expand the Manage review strip.

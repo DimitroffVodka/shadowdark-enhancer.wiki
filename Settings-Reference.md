@@ -11,7 +11,7 @@ Unless noted otherwise, settings are **world-scoped**, configured by the GM for 
 ## Settings you can see
 
 Go to **Configure Settings → Shadowdark Enhancer**. Apart from the per-user hex
-coordinates switch and the battle map preload switch, feature settings live in one of nine
+coordinates switch, the battle map preload switch and the rumor quests switch, feature settings live in one of nine
 pop-out windows, one per feature, each opened by its own button (**Configure**, or
 **Modes of Play** for that one): Character Builder, Monsters, PC Automation, Modes
 of Play, Movement, Crawl Strip, Overland, Encounters, and Loot & XP. One more
@@ -207,9 +207,17 @@ See [Movement Budgets](Movement-Budgets).
 | **Travel encounter chance (in 6)** | `1` (the book's) | A travel encounter check hits on this or less on a d6, 1 to 5; a pushed day adds one. Read at each roll, so a new chance counts from the next check. Also set from the Travel panel's Encounters step (**Adjust**). |
 | **Travel encounter checks by day** | `2` (the book's) | How many checks a travel day rolls between 06:00 and 17:00, 0 to 4. A new number starts at the next Start day. Also set from **Adjust**. |
 | **Travel encounter checks by night** | `2` (the book's) | How many checks a travel day rolls between 18:00 and 05:00, 0 to 4. A new number starts at the next Start day. Also set from **Adjust**. |
-| **Show weather effects** (`weatherVisuals`, per client) | on | Draws the scene's weather (rain storm, blizzard, snow, falling leaves) on this device. Turn it off on a slow device such as a Steam Deck: nothing is drawn there, the scene's weather is unchanged and every other client still sees it. It is in Configure Settings under Shadowdark Enhancer for every player, not only the GM, and takes effect at once with no scene redraw. |
+| **Automatic foraging** | on | At a normal pace, the day's first move rolls every member's forage for them: an INT check (DC 12, 18 when harsh) for a ration. Off, each member forages only when they press **Forage** in the Travel panel's Traveling step. |
+| **Pulp luck token max** | `4` | Pulp mode only: an automatic camp's **Entertain** turns to another character once its target already holds this many luck tokens, 1 to 10. Standard mode ignores it, since a character holds one luck token there. |
+| **Show weather effects** (`weatherVisuals`, per client) | on | Draws the scene's weather (rain storm, blizzard, snow, falling leaves) on this device. Turn it off on a slow device such as a Steam Deck: nothing is drawn there, the scene's weather is unchanged and every other client still sees it. It is in Configure Settings under Shadowdark Enhancer for every player, not only the GM, and takes effect at once with no scene redraw. The cloud button on the clock bar flips the same switch. |
 
 See [Crawl Strip and Crawl Bar](Crawl-Strip-and-Crawl-Bar#overland-travel).
+
+### Party
+
+| Setting | Default | What it does |
+|---|---|---|
+| **Party stash** | Free allowance | How the Party sheet's shared inventory gets its slots. *Free allowance*: the party has its own 10 slots. *Donated by members*: the capacity is exactly the slots members reserve on their own sheets; a character carries a locked Party stash item for its share, and a mount spends its free gear room. Open the Party sheet's Items tab to set the reservations. Switching back to *Free allowance* removes every donation and every Party stash item. |
 
 ### Loot & XP
 
@@ -231,6 +239,7 @@ See [Crawl Strip and Crawl Bar](Crawl-Strip-and-Crawl-Bar#overland-travel).
 | **Roll Encounters as GM-only** | on | Whispers encounter rolls and roller cards to GM only. |
 | **Pause game on encounter** | on | Automatically pauses game when an encounter check hits. |
 | **Auto-roll active table on hit** | on | Draws from active encounter table automatically on a hit. |
+| **Chance a non-keyed hex is a point of interest** | `5` | On entering a hex that is not a keyed location, this chance in percent finds a point of interest — from the hex's own table, else its region's printed list. `0` turns it off. Each party rolls it once per hex. |
 
 > **The encounter threshold and check frequency are set on the Crawl Bar.**
 > Open **Tools** and press the options button beside **Encounter** (or right-click
@@ -244,6 +253,14 @@ See [Crawl Strip and Crawl Bar](Crawl-Strip-and-Crawl-Bar#overland-travel).
 | **Preload battle maps for players** | on | While you set a battle up, loads the map's art on every player's computer and shows who is ready, so the scene is there when you bring the table. Off skips the loading. It sits in the main Configure Settings list, not in a pop-out. |
 
 See [Encounter Battle Maps](Encounter-Battle-Maps).
+
+### Rumors
+
+| Setting | Default | What it does |
+|---|---|---|
+| **Draft a quest for each rumor given** | on | When you give rumors, also makes a Hidden quest for each in the Quest Log. Players cannot see Hidden quests; you move one to Available to offer it. Off makes a quest only with a rumor's Promote to quest button. It sits in the main Configure Settings list, not in a pop-out. |
+
+See [Rumors](Rumors).
 
 ### Rules data
 

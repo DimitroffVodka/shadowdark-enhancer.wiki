@@ -18,6 +18,11 @@ its own:
 Everything is built from your own book text and your own map image in your
 browser. Nothing is uploaded, and nothing from a book ships with the module.
 
+**To get a book's hex map into your world:** **Crawl Bar** → **Tools** →
+**Importer** → **Maps for this world** → **Load** (or **Add map file** for a map
+the module has not seen yet). Then answer **Open the quick guide** to name its
+terrain. See [Importer Hub](Importer-Hub#getting-a-map-into-your-world).
+
 ## Native coordinates, Hex Data and fog
 
 These work without Extras. Each user's **Show hex coordinates** setting follows
@@ -29,7 +34,11 @@ the name of a keyed location, marked "not found yet"); a player's
 short click keeps the small card with permitted links. The GM gets no pinned
 card or Edit button: a double click opens Hex Data, which saves terrain,
 line features, rich locations, notes and discovery; travel prices update
-immediately. The header's **To enter** stat prices the hex from the terrain table
+immediately. A token standing in a hex hides the bare hex from the pointer, so
+on a hex map a GM's token HUD carries a **hexagon** button, **Hex Data for this
+hex**, that opens the same window for the cell the token is in — the party's own
+standard is always on the hex you are looking at. It appears on any token where
+Hex Data could open at all; players never see it. The header's **To enter** stat prices the hex from the terrain table
 of that scene's own Rules data ruleset — Normal, Difficult or Impassable with its
 cost, the number travel charges to enter that hex from the same base terrain
 table. It reads that table only, so weather, storms, paths and boats can change
@@ -105,20 +114,48 @@ is a copy of the painted map, so it starts without the play on the scene it stan
 has recorded hexes or tokens the dialog says how many first. Bake before you start
 playing, or keep playing on the scene you have.
 
+**Region** (under Terrain, on a numbered hex) is the region the map puts this hex
+in, as the Regions picture and a wandering check read it: the scanned border, the
+nearest keyed hex when no border holds it, or a correction you made in the Tagger.
+**(as read off the map)** comes first, the names the map already has follow it, and
+**other…** takes a new one. **Save cell** writes the choice as the map's own
+correction on the scene that carries the region scan, so the header, the hover, the
+Regions picture and the encounter table agree; leaving the list alone writes nothing,
+and **(as read off the map)** withdraws a correction the hex carried. An adopted
+offset cell, which has no printed number, shows no region field.
+
 The window also has a **Quests here** card on a numbered hex: the quests tied to
-this hex, each with a button to open it and one to unlink it, and a picker of
-every other quest (one already tied to another hex shows that number, and
-linking it moves it). It writes the quest's own **Hex** at once, not with Save,
-and remembers the scene, so a book number that repeats on another map
-(0101 on each Cursed Scroll map) does not show the quest there and the quest's
-**Jump to pin** goes to this map's pin. A quest whose Hex was typed in the Quest
-Log has no scene and matches that number on any map.
+this hex, each with a button that opens it in the Quest Log and one to unlink it,
+and a picker of every other quest (one already tied to another hex shows that
+number, and linking it moves it). **New quest** makes a Hidden quest already tied to
+this hex and opens it in the Quest Log to name and fill, so the next time you open
+the log the **Hex** column points here. Linking writes the quest's own **Hex** at
+once, not with Save, and remembers the scene, so a book number that repeats on
+another map (0101 on each Cursed Scroll map) does not show the quest there and the
+quest's **Jump to pin** goes to this map's pin. A quest whose Hex was typed in the
+Quest Log has no scene and matches that number on any map.
+
+**Adventures** lists the Adventure documents linked to this hex. An adventure is the
+mechanical bundle behind a site — its scene, its journal and its creature actors —
+packed in a compendium (the module's own *Shadowdark Enhancer — Adventures*, or any
+other pack of Adventure documents) so it is imported only when the party gets there.
+The picker groups every Adventure in your compendiums by pack; **Link adventure**
+adds the chosen one to the card, its book button opens Foundry's import sheet where
+**Import** makes the scene and its documents in the world, and the bin unlinks it.
+The links save with Save cell and are yours alone: players never see them, on a
+found hex or any other.
 
 The GM's edit window also has a **Random encounters** card: the table a
 wandering check on this hex would roll now, the same one the check picks (its
 region's printed column for the terrain, else the table mapped to the terrain,
 else the active table), with **Roll** and an open-the-table button. It reads the
 saved cell, so save a terrain change first. Players never see it.
+
+Its **Points of interest** card names the list this hex finds a point of interest
+on: a roll table dropped on the card (or its UUID pasted), else its region's printed
+*Points of Interest* list. It says how many of that list's places are still to be
+found; **Roll** draws one of those and posts it to the GMs, and the button beside
+it opens the table. An emptied box hands the hex back to its region's list, on Save.
 
 Its **Rolls when the party arrives** card sets what a committed entry rolls in
 this hex: drag a roll table in (or paste its UUID), a chance per cent, and
@@ -569,8 +606,10 @@ trusting a single hex.
 ## The legend
 
 The import wizard's last page before Done shows the same cards for each hex map it
-set up, one map at a time (**Apply the names** for a map, **Skip this map** to leave
-it for the tagger), so a first import never needs the tagger at all. A map already
+brought into the world, one map at a time (**Apply the names** for a map, **Skip this map** to leave
+it for the tagger), so a first import never needs the tagger at all. A hex map brought in
+later (**Load** in Maps for this world, or the compendium's **Import**) asks first, and
+**Open the quick guide** opens the same page on it. A map already
 named on an earlier run is not asked about again. Everything below is the same Legend,
 in the tagger's own window.
 
@@ -795,8 +834,8 @@ map's own hexes, cut from the map on your computer when the tagger has read it
 (a hex you tagged yourself is preferred), so what you pick is what is printed
 on the map you are tagging. The pictures are kept in memory only and are never
 saved. Until the tagger has read the map, or for a terrain with no tagged hex
-yet, the tile is a coloured circle with an icon in the colour the overlay paints
-that terrain. Tab goes to the tiles and the arrow keys and Space pick one.
+yet, the tile is a coloured circle in the colour the overlay paints that terrain,
+with a white icon on a dark colour and a black one on a light colour. Tab goes to the tiles and the arrow keys and Space pick one.
 
 The brush needs a numbered map and nothing else: it is there from the first
 moment, before a single hex is tagged. On a map the classifier reads badly (a
@@ -947,6 +986,15 @@ colour. Terrain the classifier or the legend named itself gets a fixed
 colour; terrain you typed yourself gets a colour of its own, so two invented
 words never look alike.
 
+The fixed colours are the printed legend's own (sampled from the Western
+Reaches colour map's swatches), so a hex tagged right takes the colour the
+colour map gives it, and a wrong tag stands out against its neighbours. On a
+black-and-white print with no Tiles over it (and not baked), the colours are blended into the
+print rather than laid over it: the paper takes the terrain colour and the
+ink stays black, so **Show tags** reads like the colour edition of the map. A
+scene with Tiles, or a baked map, keeps the lighter see-through wash, since the
+painted ground would cover the blended colours.
+
 Hovering a hex names it: the number, its tags, and whether it was tagged
 automatically and how confidently. Clicking one opens a small box — one at a
 time: clicking another hex moves the box to it rather than stacking a second
@@ -959,8 +1007,10 @@ to it. **(clear this hex)** removes its tags, and
 to the scene the same way the tagger does, and the map redraws at once. Tokens and map notes keep their own clicks, and dragging the
 map still pans it. Press the button again to hide the tags.
 
-The fills sit at 45% opacity over the print. If that is too much or too little
-for your map, show them from the console with your own value:
+The region and encounter fills, and the terrain fills on a scene with Tiles or
+a baked map, sit at 45% opacity over the print. On a plain print the terrain
+colours are blended in at full strength and ignore this. If 45% is too much or
+too little for your map, show them from the console with your own value:
 `game.shadowdarkEnhancer.hexMaps.showTags({ alpha: 0.3 })`. It sticks until
 you reload.
 

@@ -6,6 +6,9 @@ Open Camp from the native Party or Overland. A Party owner starts/resumes;
 every PC takes part, and each PC owner chooses at most one optional task.
 Hirelings and mounts have no PC task slots; listed mounts still need food.
 
+The GM also gets **Show camp picture** (see [Camp picture](#camp-picture)), which
+covers the map for everyone with a picture of the camp.
+
 ## Setup and fire
 
 Tasks are Bed Down, Cook, Craft, Entertain, Firewood, Hunt, Keep Watch and
@@ -52,6 +55,18 @@ healing does not recreate spent ones. After one world day any that are left expi
 Temp HP do not stack, so a character who already has more keeps them. Resume/reload
 does not grant another meal.
 
+## Automatic camps
+
+When the party travels with **Auto** on (see [Overland travel](Crawl-Strip-and-Crawl-Bar#automatic-travel-one-click-to-a-far-destination)),
+each evening's camp runs by itself with the last camp's tasks, stats and fire
+choice, and the night starts at once. The camp window opens only when a choice
+is needed: rations short, too few torches for the fire, a Repair item that is
+gone, Hunt in a storm on harsh ground (impossible by the rules, so Hunt is
+greyed out and the camp says why), or an Entertain with nobody left who can
+gain luck. A character added to the party while a camp is being set up joins
+it; one removed drops out. **Camp choices** in the Travel panel opens the
+window to change the saved tasks ahead of time.
+
 ## Resume and Overland
 
 Reopen shows saved choices/results and Resume/Review. After commitment there is
@@ -65,3 +80,19 @@ already-pending Extras camp retains its saved provider path; it is not
 rerouted into native tasks or rest. This is executor selection, not a global
 Extras camping-disable setting or a claimed external ownership guard.
 Enhancer does not change Extras settings. See [Hex Maps](Hex-Maps).
+
+## Camp picture
+
+**Show camp picture** (GM only, in the Camping window and in the Party sheet's
+copy of it) covers the map for every player with a full-screen picture of the
+camp: the camp version of the battle map for the party's terrain (Forest woods
+when the terrain is unknown, water, or has no camp picture of its own). While it
+is up, selected tokens are released so the arrow keys do not move tokens on the
+hidden map. A reload or a late joiner sees it too.
+
+A camp never raises it by itself. The button then reads **Hide camp picture**
+and takes it down. It also goes when:
+
+- the camp it was raised for ends or is cancelled (a picture raised with no camp
+  running stays until you hide it, unless a camp for that party begins while it is up), or
+- you [bring the table](Encounter-Battle-Maps#bring-the-table) to a battle map.

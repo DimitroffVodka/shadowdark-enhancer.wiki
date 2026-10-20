@@ -13,14 +13,18 @@ One band across the top: the party's emblem tile, name and four numbers
 [Marching order](#formation-deploy-and-follow).
 
 The **emblem** is a picture of the party: a game-icons.net icon on a coloured
-tile. A GM clicks the tile to open a picker of 24 icons and 8 colours and the
+tile. Whoever owns the Party (a GM, or a player the GM has made an owner) clicks
+the tile to open a picker of 48 icons, 8 colours and a custom colour, and the
 choice applies as it is made. A party that has chosen nothing wears the lantern
 in amber. It is stored on the Party actor (`flags.shadowdark-enhancer.partyEmblem`,
-`{ icon, color }`), so it survives reloads and is the same for everyone. The icons
-are bundled with the module (credited in CREDITS.md); the picker does not need the
-Game-icons.net module. The pick also dresses the Party: its portrait, its
-prototype token and every Party token already on a scene wear the emblem as a
-hex-shaped picture (one file per emblem, kept in the world's `party-tokens` folder).
+`{ icon, color, iconColor }`), so it survives reloads and is the same for everyone.
+The icons are bundled with the module (credited in CREDITS.md); the picker does not
+need the Game-icons.net module. The pick also dresses the Party: the actor's portrait
+wears the emblem as a hex-shaped tile, and every Party token wears it as a **standard** —
+a pennant on a pole, planted on a stone base, the icon on the cloth (one file per
+emblem and picture, kept in the world's `party-tokens` folder).
+A player's pick writes the emblem at once, and the active GM's client makes those
+pictures, because Foundry does not let a player upload a world file.
 
 Under the header, a thin status bar shows up to three readouts, and each one is
 left out when its data is not available (with none, the bar is hidden):
@@ -55,8 +59,8 @@ for anyone but the GM.
 
 The sheet has a GM view and a player view. A player (anyone who cannot manage
 the party) sees every member's full stats and the same tabs, but not the
-**Place / Recall** pin, remove (x), item and coin editing, or the emblem picker.
-The Marching order switch shows as read-only status. Camping
+**Place / Recall** pin, remove (x) or item and coin editing. The Marching order
+switch shows as read-only status. Camping
 lives under **Travel** and Carousing under **Carousing**, where each PC's owner
 confirms their own choices.
 
@@ -68,8 +72,9 @@ leader, formation and follow choices. Adding a new character
 requires OWNER on that character. Party ownership does not authorize spending
 another PC's coins or selecting their camping/carousing result.
 
-Missing/deleted/compendium references remain visible missing rows, never matched
-by name or silently removed. Removing a member removes only membership/leader/
+Missing/deleted/compendium references are never matched by name or silently
+removed: instead of a card each, the GM sees one note under the members saying how
+many entries are missing, with a button that removes them from the roster. Removing a member removes only membership/leader/
 slot references, not the Actor, token, inventory or history. Characters may be
 in more than one Party; the selected activity uses one explicit Party.
 
@@ -89,10 +94,13 @@ travels on a hex map, and the one Deploy, Recall and the HUD act on.
   never picks the first or makes another; choose one. When exactly one
   Shadowdark Extras party exists, its token is used and no native Party is made.
 - **What it looks like.** A friendly, linked token. On a hex map, Start travel
-  gives it the party's emblem hex (the lantern in amber until one is picked; the stock hex only if that picture cannot be made), one
-  cell wide with no ring and no rotation. The picture is the emblem everywhere: the
-  actor's portrait and prototype token wear it too. A larger token shrinks onto the
-  hex under its old centre. A token already wearing the hex is left alone.
+  gives it the party's standard: the pennant on its pole, in the emblem's colour
+  with the emblem's icon on the cloth (the lantern in amber until one is picked;
+  the stock black hex only if that picture cannot be made), drawn at 85 % of the
+  cell so the map shows around it, one cell wide with no ring and no rotation. The
+  actor's portrait keeps the emblem tile; the standard is the token's picture only.
+  A larger token shrinks onto the hex under its old centre, and a token dressed at
+  an older picture or size is re-dressed when travel starts.
 - **Linked only.** Deploy and Recall need a *linked* Party token on the scene.
   Without one they say so rather than guess; drag the Party actor onto the scene.
 - **HUD.** Selecting it shows **Open Party** (for anyone with that Party)
@@ -109,8 +117,12 @@ the 3×3 grid, which remembers nine slots. Marching order is a dungeon thing, so
 it is a visible switch rather than a setting. Off, the party is "Moving freely"
 and the grid dims; on, the status names who leads. Click a portrait to make that
 member the leader; drag one onto another cell to arrange. Overflow members
-follow behind the grid. Following has no paused state: while the switch is on
-and the members are out, they follow every move the leader makes. A member who
+follow behind the grid. Marching order needs only the characters' tokens on the
+scene: put them there by hand, or with Place. The Crawl Strip shows the same 3x3
+order while the party marches, where it can be rearranged and switched on and
+off too. No party token is required and
+none is made. Following has no paused state: while the switch is on and the
+members are out, they follow every move the leader makes. A member who
 cannot take a step (a wall, a missing token) stays where they are and the rest
 carry on; the next move tries again. The formation holds while the party walks:
 each member goes to their slot around the square the leader stopped on. The
@@ -120,7 +132,9 @@ Hex maps keep the grid north-up. When a wall is in the way they walk round it
 (the search covers the whole scene) to the nearest square they can reach, so
 nobody gets stranded behind a door the leader went through. Nothing follows
 during combat, and the status line says so. The pin button beside the grid is
-**Place / Recall**. If two browser tabs are both the active GM (plain http over
+**Place / Recall**, which works from the party's token on the level you are
+viewing and is greyed out, with the reason as its tooltip, when there is none
+there (a token on another floor does not count). If two browser tabs are both the active GM (plain http over
 a LAN, where the browser has no tab locks), each runs the follower pass and
 every move is sent twice; the end positions are the same, only the animation
 and traffic double.
@@ -138,7 +152,16 @@ gathers eligible linked copies on that scene regardless of distance. Other
 scenes/unlinked tokens stay untouched. The Party token remains selectable.
 Existing token IDs/configurations are reused; repeat Export makes no duplicates.
 
-Placement puts each member in the grid slot around the party token, using
+**Place** lets you choose where each member goes. Press it with the party out of
+the way (not already placed) and the running message names each member in turn:
+click the map where that member should stand and the token lands on that square.
+Escape stops, and the members you already picked stay where you put them. A
+member who is already on the scene is left where they are and joins the march,
+so Place never drags a hand-placed token away. **Shift-click** Place for the old
+automatic placement round the party token. With the party out, the same button
+is **Recall**.
+
+Automatic placement (Shift-click, and the party token's HUD entry) puts each member in the grid slot around the party token, using
 Foundry's own wall test (a clear line from the party token to the slot, inside
 the scene), then the nearest such square, then stacking if cramped. A member
 with no square at all is named and left packed. Native leader
@@ -165,16 +188,30 @@ Party's items of the Shadowdark system's Gem type. A gem is worth its cost
 and value and the total, quantity times value. Gems are kept out of the item list
 and take no Party slots, as in the system. Quantity buttons and **New Item** are
 a manager's. This feature does not add a trade/container transfer subsystem.
+Under the list, each party mount has its own box: its rider, its load against its
+gear slots (a rider and the rider's gear take 10, as in Cursed Scroll 2) and the
+gear it carries. Mount cards on **Members** show the rider and the load too, to
+every member, without the mount's own sheet being opened to them.
+
+The party's slots come from the **Party stash** setting. With *Free allowance*
+(the default) the party has its own 10. With *Donated by members* the capacity is
+what members reserve in the **Party stash** box on the Items tab: a character's
+share is a locked *Party stash* item on their own sheet, so it takes their slots,
+and a mount's share comes out of its free gear room. A donation that would leave
+the party carrying more than it has is refused.
 The **Travel** tab holds [Camping](Camping) and the **Carousing** tab holds
 [Carousing](Carousing), each with its controls in the sheet: select each PC's
 task and ability, confirm their choices, then lock and roll. Results and
 food/fuel decisions stay in the same tab; the `camping.open` / `carousing.open`
 API opens the sheet on the matching tab rather than opening another window.
-The **Quests** tab uses the existing Quest Log's status tabs, objectives and
+The **Quests** tab uses the existing Quest Log's status tabs, steps and
 rewards, scoped to this Party and its PCs. GMs create/edit quests and confirm
 payouts inline; players retain the normal read-only quest permissions. New quests
 remain Hidden until the GM changes their status. **Description** edits and saves
-Party notes inline, with a cancel option.
+Party notes inline, with a cancel option. On the Quests tab a player, even one who
+only observes the party, can switch the status tabs and, on an Available quest,
+press **Accept quest**; the GM sees a prompt (default button **Not now**) and
+approves it or says not yet.
 Selected-party XP, encounters and travel use this roster rather than guessing
 the first Party or auto-enrolling all world PCs.
 

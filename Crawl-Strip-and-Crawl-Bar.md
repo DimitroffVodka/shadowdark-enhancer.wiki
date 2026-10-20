@@ -153,6 +153,33 @@ turn** (⏪) above the round number and **Next player's turn** (⏩) below it,
 like Previous Turn and Next Turn in combat. Stepping back past the top of the
 order steps the crawl round back too.
 
+### Marching order in the strip
+
+While a party's **Marching order** switch is on, its leader and at least one
+follower are on the scene and there is no combat, one person is moving everyone,
+so the strip stops counting feet and turns for them, as in a
+[free movement crawl](Movement-Budgets#free-movement-crawl):
+
+- The **3x3 marching order** appears beside the PARTY plate, the top row the
+  front, and it is the marker that the party is marching. Click a portrait to
+  make that character lead (or focus it and press Enter or Space); drag one onto
+  another cell to rearrange. Whoever
+  may manage the party can do this, so nobody has to open the Party sheet; to
+  everyone else the grid is read-only.
+- The leader's card has a gold outline and a flag; hovering it names the leader.
+- The movement pill, initiative dice, turn arrows and Reset Initiative are
+  hidden, and nobody is locked out of turn.
+- **Next Round** stays: the GM ends each round, and it still advances torches,
+  light and the wandering-encounter check.
+
+The **march switch** (the people icon under PARTY, shown to whoever may manage
+the party whenever the party has a character in the crawl) turns Marching order
+on and off from the strip. A gold icon on a gold fill means the party is
+marching; a gold icon alone means it is on but waits for the leader and a member
+to be on the map; grey is off. It
+writes the same switch as the Party sheet. Switch it off, or start combat, and
+feet and initiative come back as they were.
+
 ### The Crawl Order sidebar tab
 
 During a crawl, a **Crawl Order** tab appears in Foundry's sidebar directly
@@ -196,7 +223,7 @@ with forage and camp.
 
 While you travel the Crawl Bar's badge reads **Terrain · Weather · N of M hexes
 left** (the terrain is left out on a map with no terrain tags; hover the badge
-for the hex number and its features). Then one main button, **Continue** when
+for the hex number and its features). Then one main button, **Resume clock** when
 an encounter stopped the clock partway through a move, or **Start day** while no
 day is open (a day opens by itself at travel start; after a camp you press it), then
 **Make camp**, **Tools** and **End travel**. **Roll weather** and
@@ -212,7 +239,7 @@ the party token travels.
     on each character you own.
 
   The GM also sees the day's check hours and results, and the Start day,
-  Weather, Continue and End travel buttons. Make camp is the GM's and a
+  Weather, Resume clock and End travel buttons. Make camp is the GM's and a
   Party owner's. Players never see the check hours.
 - **Terrain is optional.** A tag from the Hex Tagger, or the terrain Extras
   records on its hex maps, gives each hex its move cost and its encounter
@@ -318,13 +345,14 @@ the party token travels.
   at that hour on the table for the party's hex, day or night columns and the
   moon included. A hit stops the clock at that hour and opens the clock bar's
   [Encounter panel](Clock-and-Calendar#encounters-while-travelling-gm):
-  run the encounter, then press **Continue** to finish the rest of the move.
+  run the encounter, then press **Resume clock** to finish the rest of the move.
   The token can't move on until you do, except by **Displace**. A check whose
   hour had passed before you started the day is rolled at once.
 
 - **Forage** looks for food. At a normal pace it happens by itself: the day's
   first move rolls it for every traveller, with no one asked to stop. The
-  button is for anyone it missed.
+  button is for anyone it missed. With the **Automatic foraging** setting off,
+  nobody forages until they press the button.
   - The INT roll is DC 12, or 18 in a harsh climate. The automatic roll is made
     for the character; a button forage is rolled by the character's player, or
     by you when they aren't connected.
@@ -342,7 +370,7 @@ the party token travels.
     what's left. Closing Extras' window makes no camp.
   - Then carried lights go out, keeping their time, as with the off-duty move.
   - The clock runs to 06:00 (or sunrise, if that is later), rolling the rest of the day's checks and the
-    night's. A hit stops the night until you press **Continue**.
+    night's. A hit stops the night until you press **Resume clock**.
   - A creature met in the night's checks interrupts the rest; a rockslide
     doesn't, nor does a creature from a day check still to roll when you
     made camp early. The
@@ -366,17 +394,27 @@ the party token travels.
 
     Overland only ever changes or clears an effect it put there; one you
     picked on the scene yourself is left alone.
+
+    The Weather list in Scene Configuration also has five looks of the
+    Enhancer's own: Drizzle, Mist, Heavy Fog, Sleet and Dust Storm. They run
+    on Foundry's rain, fog and snow shaders and are for you to pick on any
+    scene; Overland never chooses them.
   - A hex map (any hex grid) counts as outdoors and only darkens to a readable
     tint. Any other scene joins in when you set **Follows the sky** to Yes in
     its Scene Configuration, on the Environment tab; dungeons are left alone.
+  - The weather has its own choice there, **Shows the party's weather**. Set
+    to Yes, a town or a dungeon shows the weather without being darkened; set
+    to No, a hex map keeps its sun and moon but shows no weather. Default does
+    what Follows the sky does, so a scene that never chose is unchanged.
   - The sky is written to the active scene and to the scene the travel token
     is on, so the map darkens and shows the weather even while a dungeon is the
-    world's active scene. Each of the two must follow the sky.
+    world's active scene. Each of the two must follow the sky or show the
+    weather.
   - Weather changes redraw the whole scene on every screen that shows it,
     which is slow on a very large map or a weak device. Each device has a
-    **Show weather effects** setting (see [Settings Reference](Settings-Reference));
-    turned off, that device draws no weather while the scene keeps it for
-    everyone else.
+    **Show weather effects** setting (see [Settings Reference](Settings-Reference)),
+    also the cloud button on the left of the clock bar; turned off, that
+    device draws no weather while the scene keeps it for everyone else.
   - A scene whose darkness is locked is left alone, and so is a weather effect
     you picked yourself. No calendar module is needed.
   - On the Isles of Andrik, the summer sun never sets and the winter night
@@ -384,6 +422,41 @@ the party token travels.
 - **Deep tunnels.** When a season changes while the party's last hex is deep
   tunnels, each member makes a DC 12 CHA check (their player rolls), and a
   failure costs 1d4 CHA. That happens whether or not they're travelling.
+
+### Automatic travel: one click to a far destination
+
+Turn on **Auto** (in the Travel panel, or the **Auto On / Auto Off** button on
+the clock bar) and click a far hex: the party walks there over as many days as
+it takes, without anyone pressing Start day or Make camp.
+
+- **Who can use it.** The GM, or a player who owns the **party sheet** (the
+  Party actor). Owning the party's token is not enough: a player who does not
+  own the sheet cannot drag the party, start its day, set a destination or
+  camp. Give a player Owner on the Party actor when they should run the party.
+- **The route.** Hovering a hex shows a small card with the distance, the
+  movement points it costs, the hours and how many days it takes. A long route
+  is a line with its total on the destination.
+- **Each day.** The party walks until the day's movement cannot pay for the
+  next hex, then camps. The camp repeats the last camp's tasks, stats and fire
+  choice with no window, and the night runs to dawn; the next day opens by
+  itself and the walk goes on.
+- **It stops and tells you why** for an encounter, a camp that needs a choice
+  (short rations, too few torches for the fire, a Repair item that is gone, a
+  storm that forbids Hunt, or an Entertain with nobody left who can gain luck),
+  a paused game, a moved token, or ground it cannot cross. A player's stop is
+  also whispered to the GM. **Resume auto** in the Travel panel picks the
+  journey up again from where the party stands.
+- **Weather and ground.** A storm on harsh ground, or ground closed today, ends
+  the day early and the party waits it out, up to fourteen days. Ground that is
+  never passable stops the journey and drops its destination. A river or pass
+  the party cannot cross is walked around when there is another way.
+- **Entertain.** An automatic camp turns an Entertain aimed at a character
+  whose luck is full to the next one who can still gain it. In Pulp mode the
+  setting **Pulp luck token max** (default 4) says when a character is full.
+- **Camp choices** (Travel panel, step 7) opens the camp window to change the
+  saved tasks without camping.
+- **Resume clock** (it used to say Continue) asks before it clears an
+  encounter that is still waiting, and names it, so a mis-click does not lose it.
 
 ## The party cards
 

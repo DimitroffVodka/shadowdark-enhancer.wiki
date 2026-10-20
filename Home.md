@@ -38,11 +38,12 @@ Tools you run during an active game session.
 | [Encounter Battle Maps](Encounter-Battle-Maps) | A battle map for a travel encounter, one click away, or from Tools with no encounter: the party and the monsters on it, the table brought over when the art is loaded, then back to travel |
 | [Loot & Treasure](Loot-and-Treasure) | Hoard rolls, claimable chat cards, opt-in loot drops on combat end, coin piles |
 | [Merchant Shop](Merchant-Shop) | A live shop window for the whole party, buying and selling against `system.coins` |
+| [Town Landing Page](Town-Landing-Page) | A table the party sits at, one click away: its objects open the market, the Quest Log, games of chance, carousing, the party's map, Downtime, journals and session recaps; players shop on their own characters with no GM connected, plus a sales log |
 | [Party XP](Party-XP) | Whole-party XP awards and Shadowdark treasure-XP rules |
 | [Party](Party) | Explicit roster, formation, deploy/gather/follow and shared items without Extras |
 | [Camping](Camping) | Owner choices, eight tasks, fire, daily PC/mount food and eligible rest |
 | [Carousing](Carousing) | Personal tier payments, imported tables, saved outcomes and Party history |
-| [Quest Log](Quest-Log) | Quests from rumors, troubles, trainer tasks and the GM: statuses, objectives, rewards paid once, readable by players |
+| [Quest Log](Quest-Log) | Quests from rumors, troubles, trainer tasks and the GM: statuses, steps, rewards paid once, readable by players |
 | [Rumors](Rumors) | Give rumors from the Western Reaches tables, never twice, into a Rumors Heard journal players can read |
 | [Trouble Tracker](Trouble-Tracker) | The weekly trouble check, a named settlement, and a countdown on the world clock (Western Reaches GM Guide) |
 | [Downtime](Downtime) | Between-crawl activities, the DC step-down ladder, per-attempt costs from your books |
