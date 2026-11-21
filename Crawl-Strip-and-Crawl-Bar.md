@@ -107,6 +107,11 @@ while you drag) and drop it on **Encounter**.
 | **Add Tokens** | Adds selected tokens to combat tracker |
 | **Delete Encounter** | Deletes the combat and throws the fight away: no Hunter XP, no loot drops, no Session Recap entry |
 
+Only a combat on the active scene, or one tied to no scene (the combat tracker's **+** button makes
+those), puts the strip in combat. A fight left on another map does not:
+the strip returns to the crawl or travel when the table moves away from it, and back into combat
+when the table returns.
+
 In combat, the strip displays one card per combatant in initiative order:
 
 ![The crawl strip in combat mode](https://raw.githubusercontent.com/DimitroffVodka/shadowdark-enhancer/master/docs/wiki/images/crawl-strip-combat.png)
@@ -239,7 +244,7 @@ the party token travels.
     on each character you own.
 
   The GM also sees the day's check hours and results, and the Start day,
-  Weather, Resume clock and End travel buttons. Make camp is the GM's and a
+  Safe rest, Weather, Resume clock and End travel buttons. Make camp is the GM's and a
   Party owner's. Players never see the check hours.
 - **Terrain is optional.** A tag from the Hex Tagger, or the terrain Extras
   records on its hex maps, gives each hex its move cost and its encounter
@@ -347,7 +352,8 @@ the party token travels.
   [Encounter panel](Clock-and-Calendar#encounters-while-travelling-gm):
   run the encounter, then press **Resume clock** to finish the rest of the move.
   The token can't move on until you do, except by **Displace**. A check whose
-  hour had passed before you started the day is rolled at once.
+  hour had passed before you started the day is rolled at once, unless the
+  party is sheltered after a **Safe rest**.
 
 - **Forage** looks for food. At a normal pace it happens by itself: the day's
   first move rolls it for every traveller, with no one asked to stop. The
@@ -379,6 +385,22 @@ the party token travels.
     rolls these checks. Without Extras, the chat reminds you to call for them.
   - The next day's weather is rolled, and you press **Start day** when the
     party sets out.
+- **Safe rest** is the night at an inn or in town, the GM's, in the Travel
+  panel's GM row:
+  - The clock moves to 06:00 (or sunrise, if that is later) the way the
+    off-duty move does, so carried lights go out rather than burn.
+  - The day ends, and each living member gets the rest a camp gives: HP,
+    stat damage, spells, talents and wands back, or Grinder Mode's rolls
+    when it is on. Nobody eats a ration and there is no watch.
+  - A camp whose tasks were rolled but whose night never came goes back to
+    setup with the same choices, as Start over does in the camp window.
+  - The new day starts at once, as Start day starts it: the dialog only
+    asks when nothing says how many hexes a day is.
+  - The party is then **sheltered**: no encounter check rolls, from a move
+    of the clock or at the day's start, until its first move that spends
+    hexes. The checks that fell due while it stayed in town are passed,
+    not rolled on that move; the ones still ahead roll as usual. A different
+    party starting to travel is not sheltered.
 - **The sky.** Outdoor scenes darken with the clock:
   - Darkness is 0 by day. The fades are soft: it eases between day and
     night over the four hours around sunrise and sunset — from an hour
@@ -530,6 +552,23 @@ to open [Merchant Shop](Merchant-Shop). This button disappears in combat.
 
 In combat, each card includes a GM-only button to activate or end that
 combatant's turn manually.
+
+---
+
+### Big fights
+
+When more cards are on the strip than fit at a readable size, the strip stops shrinking them and shows the run of cards around the one acting. The cut ends fade with a count of the cards past them (+4), and the mouse wheel over the strip moves the run one card at a time. A new turn brings it back to the active card. The slim strip at the top still wraps onto a second line instead.
+
+### Position, art and size
+
+**Crawl strip position for me** puts the strip across the top or as a column down the left or right side. In a column the round buttons and the PARTY plate sit above the cards and the hover menu opens beside a card. **Crawl strip art for me** picks token art or the character sheet's portrait, and **Crawl strip size for me** scales the whole strip. The GM can set position and art for everyone, which wins over each player's choice.
+
+### Turns in combat
+
+- **Up next:** the player whose character acts next gets a banner, and the next token on the map wears an UP NEXT tag. Dead monsters whose turns are skipped are never announced.
+- **Pan to each turn for me:** Never, My turns (your own characters; for the GM, the monsters) or Every turn you can see.
+- **Combat splash screen:** when a combat starts, every screen shows both sides in turn order for a few seconds, the same monster on the same initiative counted once. Click it to close it.
+- **Roll monster initiative automatically**, **Focus mode for players** and **Hide monsters until seen** are the GM's, under Combat in the Crawl Strip settings. See [Settings Reference](Settings-Reference#crawl-strip).
 
 ---
 
