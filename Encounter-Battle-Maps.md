@@ -175,10 +175,21 @@ A scene from your world is used as it is, so these go quiet while one is chosen.
 On a river, lake, ocean or arctic sea the party is in a boat, so the characters
 start on the boat's deck.
 
+When the party is aboard a ship (boarded from the [party sheet](Party)), the
+deck is that ship's, by its boat type (PGWR p.118): a Raft, Canoe or Rowboat
+fights on a rowboat, a Longboat on a longship, a Sailboat, Sloop, Junk or
+Galleon on a galleon. The water is the hex's: every deck has a map on every
+water, except that there is no galleon on the river (it would fill the river
+from bank to bank), so a galleon on a river hex fights on the open sea. The NPC
+actors in the ship's Passengers tab stand on deck after the characters, as
+friendly tokens; anyone aboard without an actor stays off the map. A party not
+aboard a ship gets the terrain's default below. A map you pick yourself is
+always the one used.
+
 ### A default for each terrain
 
 Until you say otherwise, **Battle map** opens the first map on the list for a
-terrain. On that list the GM has three controls:
+terrain (on the water, a party aboard a ship gets its ship's deck instead, as above). On that list the GM has three controls:
 
 - the **pin** on a map makes it the default for that terrain;
 - the **eye** switches a map off for that terrain;

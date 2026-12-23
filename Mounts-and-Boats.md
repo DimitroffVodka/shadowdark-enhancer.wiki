@@ -6,7 +6,7 @@ Two Actor sub-types with dedicated sheets, for *Western Reaches* mounts,
 boats, and siege vehicles. Warband units have their own: see
 [Warbands](Warbands).
 
-![The Boat sheet](https://raw.githubusercontent.com/DimitroffVodka/shadowdark-enhancer/master/docs/wiki/images/boat-sheet.png)
+![The ship sheet on the Weapons tab: a damaged galleon with a ballista ready to fire and a dismantled trebuchet](https://raw.githubusercontent.com/DimitroffVodka/shadowdark-enhancer/master/docs/wiki/images/boat-sheet.png)
 
 ---
 
@@ -101,56 +101,164 @@ travels overland. Riding on the map doesn't change it.
 
 ## Boat
 
-A party-like vehicle container featuring five tabs:
+The ship sheet follows your light or dark theme. Its header holds the ship's
+type, cost and properties, then the hull: HP with a bar and the ship's state
+(Afloat, Damaged, Sinking with rounds left, Sunk), AC, speed as hexes a day and
+feet a round, passengers against capacity (its HP), and crew against required
+with a warning when short. Five tabs below:
 
 | Tab | Contents |
 |---|---|
-| **Overview** | Vessel stats (HP, AC, Speed, Cost, Capacity), Command roster, and sinking tracker. |
-| **Passengers & Crew** | Occupant roster with role selectors (Passenger, Captain, Gunner, Crew). |
-| **Cargo** | Inventory tracked against cargo slots. |
-| **Weapons** | Mounted siege weapons (up to 2) with inline roll buttons. |
-| **Description** | Free-form notes rendered on high-contrast parchment. |
+| **Overview** | Repairs, sinking tracker, Command roster with Right the ship, crew and cargo numbers, properties, weather notes. |
+| **Deck** | Everyone aboard, with a role each (Passenger, Captain, Gunner, Crew). |
+| **Weapons** | In combat, the In the fight card with Move. One card per mounted siege weapon: assembled, loaded, operator, Fire. |
+| **Hold** | Cargo against gear slots; ammunition at 2 a piece, a dismantled weapon at 30. |
+| **Notes** | Free-form notes. |
 
 ### Crew roles
 
-Assign each occupant a role on the **Passengers & Crew** tab. The role displays
-as a badge (⚓ Captain, 🎯 Gunner) and enables vehicle actions:
+Assign each occupant a role on the **Deck** tab with the drop-down beside
+their name. The role enables vehicle actions:
 
 - **Captain:** Controls the vessel. The Overview Command box displays the
   captain and a **Right the ship (CS3)** button. (Righting a capsized vessel is
   an optional Cursed Scroll 3 rule using DC 20 STR; Sea Wolf captains roll with
   advantage automatically).
-- **Gunner:** Operates siege weapons. Firing a weapon on the Weapons tab
-  pre-selects the assigned gunner.
+- **Gunner:** Operates siege weapons. A weapon with no operator picked uses
+  the gunner.
 - **Crew:** Trained hands operating the vessel.
 
 **Crew requirements:** WR's *Crew (C)* property requires 4+ trained crew to
-move. The **Crew aboard** counter tallies Captains, Gunners, Crew, and the
-**Hired crew** field. Plain Passengers do not count toward crew requirements.
+move (PGWR p.118). The header's **Crew** reads aboard / required: aboard tallies
+Captains, Gunners, Crew, and the **Hired crew** field. Plain Passengers do not
+count toward crew requirements. A ship with Crew that is short can't sail:
+**Start day** refuses and says why, and boarding it warns (boarding still works,
+so a party can step onto a ship in port). The party's own characters count only
+when they are on the ship's Deck with a crew role.
 
 ### Boat types
 
-Canoe · Galleon · Junk · Longboat · Raft · Rowboat · Sailboat · Sloop · Custom
+Canoe · Galleon · Junk · Longboat · Raft · Rowboat · Sailboat · Sloop
+
+Picking a type in the header fills cost, speed, AC, HP, gear slots and
+properties from that row of the PGWR p.118 BOATS table. The numbers come from
+the boats you imported from your own Player's Guide (see below); before that
+import, picking a type sets only the type and you fill the stats in by hand.
+
+### Repairs
+
+Damage shows as "1 week, X gp" (1 gp per HP, PGWR p.118). **Repair** restores
+full HP, ends any sinking (a sunk ship repaired is afloat again), and posts the
+cost to chat.
 
 ### Siege weapons
 
-Mount up to **two** siege weapons (trebuchets restricted to galleons) on the
-**Weapons** tab by dragging them from a compendium.
+A ship with the **Weapons** property mounts up to **two** siege weapons, and a
+trebuchet only on a galleon (PGWR p.118). The sheet refuses a mount that breaks
+those rules. Drag a weapon onto the **Weapons** tab; it arrives dismantled and
+empty. By PGWR p.119:
+
+- **Assemble / Dismantle:** instant outside combat; in combat it takes 10
+  rounds and the card counts them down.
+- **Reload:** the operator's full turn. In combat the weapon can't fire that
+  same round.
+- **Fire:** the operator's attack (DEX plus attack bonuses, with a Normal /
+  Advantage / Disadvantage (untrained) choice) and the damage in one chat card.
+  Exploding dice are rolled out, Blast is noted. The weapon is then empty and one
+  Siege Weapon Ammunition leaves the hold.
+- **Targets:** target creatures or another ship (its token) before Fire. The
+  attack is against the first target's AC. A hit damages that target, and with
+  Blast every target, since Blast hits everything in a near cube around the
+  point of impact; target what stands there. The card lists each target as a
+  hit or a miss. Damage to a ship lowers its HP; damage to a creature goes
+  through the system's own damage, when you own it (otherwise the card says the
+  GM applies it). With nothing targeted, Fire rolls as before and applies nothing.
+- Fire refuses, and says why, when the weapon isn't assembled, isn't loaded,
+  has no operator, the hold has no ammunition, or the ship moved this round.
+
+A weapon mounted before this sheet keeps working: it reads as assembled and
+loaded.
+
+### In the fight
+
+In combat the ship acts on its captain's turn (PGWR p.118). When the captain's
+turn comes up, a chat line says the ship may move. The Weapons tab's **In the
+fight** card has **Move**: the ship moves near (30 ft), or double near (60 ft)
+with the Fast property, once a round, and only on the captain's turn; Move says
+why when it can't. A ship that moved can't fire its siege weapons that round:
+Fire refuses with the reason until the next round. A ship needs someone on its
+Deck with the Captain role to move.
+
+### The ship on the map
+
+A ship's token is the ship. Pick a boat type on the sheet and its token takes
+that type's picture, and on a battle map its real size in squares: Canoe 8 by 3,
+Rowboat 10 by 4, Sloop and Sailboat (a schooner) 15 by 6, Longboat (a longship)
+18 by 4, Galleon 22 by 7. The Raft uses the rowboat's picture and the Junk the
+galleon's.
+A picture you chose yourself is left alone. On a hex map a ship is one hex.
+
+**Drag or turn the ship and everyone standing on it goes along**, keeping their
+place on the deck; it costs them no movement. Whoever is in the water, or flying
+above, stays behind. Drag a crew member by themselves to walk the deck.
+Where two ships overlap, each keeps its own crew: someone changes ships by stepping
+to where only the other ship is.
+A ship keeps its heading as it sails, whatever Foundry's Automatic Token Rotation
+says. To turn it, select it and turn the mouse wheel holding Ctrl (15
+degrees a step) or Shift (45).
+
+In a fight, dragging the ship is its move (PGWR p.118): on the captain's turn, 30
+ft a round (60 ft when Fast), in as many drags as you like, and the siege weapons
+can't fire that round. Turning on the spot is free. Move on the sheet still
+records a move by hand. A player's drag past the limit is refused with the feet
+left; the GM's goes through as placing the ship, with a note. Undoing a move
+gives its feet back.
+
+A water encounter while the party is aboard opens on open water, with the ship
+as a token and the party on its deck. In the encounter panel, **Enemy ship...**
+asks for a boat type and brings that ship alongside, at the distance rolled, with
+the foes on its deck and the first of them its captain. It is there until the
+table is brought, and only on an open water map. The maps with a boat painted on
+them are still in the map picker.
+
+A ship takes part in a fight when it has a token on the combat's scene, or
+someone in its Passengers, or a member of a party aboard it, is in the combat.
+
+A boat's tokens are linked to its actor, so a ship's token and its sheet are
+one ship. Boats made before this are linked once, when the GM next loads the
+world; a boat you unlink yourself afterwards stays unlinked.
+A ship token already on a scene from before, not linked, is a ship of its own:
+open it from the token to see its HP and sinking, as with any unlinked token.
+In a fight on that scene the token stands for its ship, so the ship is never
+counted twice.
 
 ### Sinking countdown
 
-The Overview tab provides controls for taking on water: **begin sinking**,
-**advance countdown**, **stop sinking**, and **sink chance** rolls.
+Sinking runs itself (PGWR p.118). When the ship's HP reaches 0, by a siege
+hit, the sheet or a macro, it starts sinking: 1d4 rounds, rolled to chat. In
+combat each new round counts it down with a chat line, and at 0 it is **Sunk**.
+Going back a round doesn't count. A ship that isn't in the running fight keeps
+the Overview's **Next round**, which counts a round by hand; **Begin sinking
+(1d4)**, **Stop sinking** and **Sink chance (1:6)** stay for the GM. A ship at
+0 HP can't sail or Move, whether it is sinking, its countdown stopped, or sunk:
+**Repair** it first.
+
+**Unseaworthy** (PGWR p.118): when a travel day starts in a storm with the ship
+on an ocean or arctic sea hex, its sinking chance is rolled: 1 in 6 the first
+storm, 2 in 6 the second, and so on to 6 in 6. A storm of several days (the
+core weather rule's 1d4) counts once. A ship that founders is Sunk and the day
+doesn't open. The **sink chance** button rolls a plain 1:6 by hand.
+**Right the ship** and capsizing stay an optional Cursed Scroll 3 rule (CS3
+p.21).
 
 ### Capacity
 
 Passengers do not consume cargo slots. They are tracked against the vessel's
 **HP-derived passenger capacity**, reported separately from cargo slot limits.
 
-### Description
+### Notes
 
-The **Description** tab provides a notes area for vessel lore and port history,
-styled on high-contrast parchment for light and dark theme readability.
+The **Notes** tab is a free-form area for vessel lore and port history.
 
 ---
 
@@ -212,10 +320,9 @@ Each weapon includes damage, range, cost, 30-slot bulk, and **Blast** /
 To arm a boat, open its **Weapons** tab and drag a siege weapon from the
 compendium onto the sheet.
 
-Each mounted weapon includes **Attack** and **Damage** buttons:
-- **Attack:** Selects the operator and roll mode (**Normal / Advantage /
-  Disadvantage (untrained)**). Rolls `1d20 +` the operator's ranged attack bonus.
-- **Damage:** Rolls the weapon's damage dice (e.g. `5d6` for trebuchet).
+Each mounted weapon is a card with **Assemble**, **Reload** and **Fire** (see
+[Siege weapons](#siege-weapons) above). Put the ammunition in the ship's
+**Hold**.
 
 ---
 
@@ -227,7 +334,13 @@ browser reload.
 
 **A dropped actor did not become an occupant.**
 Drop the actor token or sheet directly onto the **Riders** (mount) or
-**Passengers & Crew** (boat) tab rather than the Overview tab.
+**Deck** (boat) tab rather than the Overview tab.
+
+**The ship won't sail, or stops mid-day.**
+Start day, a move under sail and Fast travel all say why: the ship has the Crew
+property and fewer than 4 trained crew aboard (fill **Hired crew** on the
+Overview, or give people on its Deck a crew role), or it is at 0 HP, sinking or
+sunk (**Repair** it). Boarding such a ship works and warns.
 
 **The mount sheet looks like a plain NPC sheet.**
 The extra Riders, Inventory, and Mount tabs appear alongside standard NPC tabs.
